@@ -1,13 +1,39 @@
-name: reference-model
-on: [push, pull_request]
+name: Convene pilot
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24.22.3
+      - run: npm ci --ignore-scripts
       - run: npm test
+      - run: bash scripts/ci-tools.sh
+      - run: sha256sum --check evidence/deployments/flap-source.sha256
+      - run: npm run build
+      - name: Rebuild verification keys and verify generated sources
+        run: |
+          mkdir -p "$RUNNER_TEMP/crs"
+          cp dist/g1.bin "$RUNNER_TEMP/crs/bn254_g1_compressed.dat"
+          cp dist/g2.bin "$RUNNER_TEMP/crs/bn254_g2.dat"
+          CONVENE_CRS_DIR="$RUNNER_TEMP/crs" bash scripts/build-verifiers.sh
+          git diff --exit-code -- contracts/src/generated evidence/proofs
+          CONVENE_CRS_DIR="$RUNNER_TEMP/crs" npm run build
+      - run: nargo test --program-dir circuits/experiments/threshold_decision
+      - run: node scripts/test-local-prover.js
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Browser proof generation and clean profile recovery
+        run: |
+          export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          node scripts/test-proof-browser.cjs
+          node scripts/test-studio.cjs
+      - run: forge test --root contracts --match-contract VerifierTest -vv
+      - run: forge test --root circuits/experiments/threshold_decision/evm -vv
+      - name: Read-only fork of BSC Testnet
+        if: github.event_name == 'workflow_dispatch'
+        run: forge test --root contracts --fork-url https://data-seed-prebsc-1-s1.bnbchain.org:8545 --match-contract '.*ForkTest' -vv
