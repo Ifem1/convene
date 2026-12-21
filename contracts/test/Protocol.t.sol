@@ -92,7 +92,7 @@ contract VerifierTest is Fixtures {
     }
 }
 
-contract ProtocolForkTest is Fixtures {
+abstract contract RoundFork is Fixtures {
     Wrapped constant legacy = Wrapped(0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd);
     address constant issuer = address(0xabc123);
     address constant creator = address(0xabc124);
@@ -105,20 +105,21 @@ contract ProtocolForkTest is Fixtures {
         address factory, address launcher, address token, address pool, uint256 quote, uint256 reserve, uint256 locked
     );
 
-    function setUp() public {
+    function initializeRound(string memory variant) internal {
         emit Measurement("fork block", block.number);
         require(block.chainid == 97 && address(PORTAL).code.length > 0, "chain 97 fork required");
         install();
         IPoseidon2 hasher = IPoseidon2(address(new Poseidon2Yul_BN254()));
         vm.prank(deployer, deployer);
         factory = new ConveneFactory(hasher, suite, address(legacy), creator);
-        bytes memory data = file("policy");
+        bytes memory data = file(string.concat(variant, "policy"));
+        uint256 unit = abi.decode(data, (Policy)).unit;
         vm.prank(creator, creator);
         round = Convene(PORTAL.newLauncher(address(factory), data));
         require(PORTAL.getLauncher(address(round)).launcherFactory == address(factory));
         vm.prank(creator, creator);
         round.attestLegacy(bytes32(uint256(42)));
-        uint256[11] memory leaves = abi.decode(file("deposits"), (uint256[11]));
+        uint256[11] memory leaves = abi.decode(file(string.concat(variant, "deposits")), (uint256[11]));
         vm.prank(issuer, issuer);
         round.publishRoot(leaves[0]);
         for (uint256 i; i < 10; i++) {
@@ -133,15 +134,53 @@ contract ProtocolForkTest is Fixtures {
                 round.deposit(1, leaves[i + 1]);
             } else {
                 vm.prank(participant, participant);
-                round.deposit{value: 2 ether}(0, leaves[i + 1]);
+                round.deposit{value: unit}(0, leaves[i + 1]);
             }
         }
-        require(address(round).balance == 14 ether && legacy.balanceOf(address(round)) == 3 ether);
+        require(address(round).balance == 7 * unit && legacy.balanceOf(address(round)) == 3 ether);
         vm.warp(cutoff - 2000);
     }
 
     function _enroll(string memory prefix, uint256 count) internal {
         for (uint256 i; i < count; i++) round.enroll(evidence(string.concat(prefix, "enroll", vm.toString(i))));
+    }
+}
+
+contract EconomicsForkTest is RoundFork {
+    event Observed(uint256 blockNumber, uint256 quote, address token, address pool, bytes reason);
+
+    function checkFloor(string memory variant, bool expected) internal {
+        initializeRound(variant);
+        _enroll(variant, 8);
+        round.substitute(evidence(string.concat(variant, "replace")), evidence(string.concat(variant, "consent")));
+        vm.warp(cutoff);
+        round.freeze();
+        for (uint256 i; i < 8; i++) round.submitDecision(evidence(string.concat(variant, "d0-", vm.toString(i))));
+        require(round.phase() == Convene.Phase.Cleared);
+        (bool ok, bytes memory reason) =
+            address(round).call(abi.encodeCall(Convene.executeLaunch, (round.policy(), round.frozen(), uint256(255))));
+        emit Observed(block.number, round.acceptedQuote(), round.token(), round.pool(), reason);
+        require(ok == expected);
+        if (!ok) {
+            require(bytes4(reason) == bytes4(keccak256("LaunchLiquidityTooLow(uint256,uint256)")));
+            require(round.phase() == Convene.Phase.Cleared && round.legacyLocked() == 0);
+        } else {
+            require(round.phase() == Convene.Phase.Launched);
+        }
+    }
+
+    function testMinimum() public {
+        checkFloor("floor", true);
+    }
+
+    function testBelowMinimum() public {
+        checkFloor("below", false);
+    }
+}
+
+contract ProtocolForkTest is RoundFork {
+    function setUp() public {
+        initializeRound("");
     }
 
     function _replace() internal {

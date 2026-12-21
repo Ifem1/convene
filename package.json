@@ -7,7 +7,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test packages/policy/test/*.test.js packages/sdk/test/*.test.js services/indexer/test/*.test.js",
+    "test": "node --test packages/policy/test/*.test.js packages/sdk/test/*.test.js services/indexer/test/*.test.js services/relay/test/*.test.js",
     "build": "node scripts/build-web.js"
   },
   "dependencies": {
@@ -16,8 +16,11 @@
     "@zkpassport/poseidon2": "0.6.2",
     "age-encryption": "0.4.0",
     "esbuild": "0.28.2",
-    "ethers": "6.16.0",
+    "ethers": "6.18.0",
     "poseidon2-evm": "2.0.0",
     "solady": "0.1.26"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
   }
 }

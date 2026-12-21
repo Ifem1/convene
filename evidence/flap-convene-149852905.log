@@ -1,0 +1,16 @@
+No files changed, compilation skipped
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 9 tests for test/Protocol.t.sol:ProtocolForkTest
+[PASS] testAll36Decisions() (gas: 112816919)
+[PASS] testCascade() (gas: 52055023)
+[PASS] testCreatorCannotSwapLegacyOrBypassPortal() (gas: 160794)
+[PASS] testEnrollmentAndCutoffRaces() (gas: 25654316)
+[PASS] testIntegratedPortal() (gas: 84303503)
+[PASS] testPausePreservesExits() (gas: 56445737)
+[PASS] testPortalRevertPreservesRefunds() (gas: 77148395)
+[PASS] testSnapshotAndRedirection() (gas: 34414818)
+[PASS] testWithheldProofCancelAll() (gas: 59227233)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 18.27s (17.13s CPU time)
+
+Ran 1 test suite in 18.27s (18.27s CPU time): 9 tests passed, 0 failed, 0 skipped (9 total tests)

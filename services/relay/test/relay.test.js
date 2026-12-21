@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Wallet,keccak256} from 'ethers';
+import {relayEnvelope} from '../../../packages/sdk/src/relay.js';
+import {Relay,validate} from '../src/relay.js';
+
+const now=Math.floor(Date.now()/1000);
+const launcher='0xF2d56940EAf6D7B643a213c5c175DE44c1B0f4B4';
+const fixture=name=>readFileSync('contracts/fixtures/'+name).toString('hex');
+const evidence={proof:'0x'+fixture('launch0.proof'),inputs:fixture('launch0.pub').match(/.{64}/g).map(x=>'0x'+x)};
+const allow={[launcher]:{policy:evidence.inputs[0],codeHash:keccak256('0x1111')}};
+test('ephemeral signature covers exact calldata, domain and expiry. Reject overlong payloads and private extras',async()=>{
+ const r=await relayEnvelope(launcher,'redeem',[evidence],now+120);
+ assert.match(validate(r,allow,now),/^0x/);
+ for(const change of [{extra:'forbidden'},{expires:now+119},{data:r.data+'00'},{signer:launcher}])
+   assert.throws(()=>validate({...r,...change},allow,now));
+ assert.throws(()=>validate(r,allow,now+121));
+ const invalid=await relayEnvelope(launcher,'redeem',[{...evidence,inputs:[...evidence.inputs,0]}],now+100);
+ assert.throws(()=>validate(invalid,allow,now));
+});
+test('synthetic transport failure after signing remains unknown, deduplicated and reorg-aware',async()=>{
+ const r=await relayEnvelope(launcher,'redeem',[evidence],now+180);
+ let dispatch=0,receipt=null,hash='abc';
+ const provider={
+  send:async method=>({eth_chainId:'0x61',eth_gasPrice:'0x1',eth_blockNumber:'0x10',eth_getBlockByNumber:{hash}}[method]),
+  getCode:async()=>'0x1111',estimateGas:async()=>3000000n,getTransactionCount:async()=>1,
+  broadcastTransaction:async()=>{dispatch++;throw Error('no ack')},
+  getTransactionReceipt:async()=>receipt,getTransaction:async()=>null
+ };
+ const relay=new Relay(':memory:',provider,Wallet.createRandom(),allow,{gasPriceCap:2n});
+ try{
+   const first=await relay.submit(r);
+   assert.equal(first.status,202);assert.equal(first.state,'unknown');
+   assert.deepEqual(await relay.submit(r),first);assert.equal(dispatch,1);
+   receipt={blockNumber:1,blockHash:hash,status:1};
+   assert.equal((await relay.status(r.id)).state,'confirmed');
+   hash='def';assert.equal((await relay.status(r.id)).state,'orphaned');
+   receipt=null;assert.equal((await relay.status(r.id)).state,'orphaned');
+   relay.prune(now+86410);
+   assert.equal((await relay.status(r.id)).status,404);
+ }finally{relay.close()}
+});

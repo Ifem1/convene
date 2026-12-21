@@ -1,0 +1,47 @@
+{
+  "scope": "Isolated synthetic comparison statements. The frozen field is a fixed test input. These are not submitted to a round.",
+  "trials": [
+    {
+      "threshold": 1,
+      "result": true,
+      "proofBytes": 7232,
+      "words": 16,
+      "ms": 6912.034122999999
+    },
+    {
+      "threshold": 2,
+      "result": true,
+      "proofBytes": 7232,
+      "words": 16,
+      "ms": 6351.098892000001
+    },
+    {
+      "threshold": 3,
+      "result": false,
+      "proofBytes": 7232,
+      "words": 16,
+      "ms": 5718.3401140000005
+    }
+  ],
+  "observedPublicFields": [
+    "chain",
+    "launcher",
+    "version",
+    "policy",
+    "frozen",
+    "pass",
+    "mask_hash",
+    "counts",
+    "total_quote",
+    "slot",
+    "revision",
+    "condition",
+    "result"
+  ],
+  "conditionedClassCounts": {
+    "allocation/native/62500000000000000000000": 5,
+    "allocation/legacy/62500000000000000000000": 3,
+    "refund/native/2000000000000000000": 1
+  },
+  "limitations": "Class counts are upper bounds ignoring timing. The synthetic generator knows every mapping. No independent parties or timing privacy are inferred."
+}

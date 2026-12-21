@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.27;
-import {ILauncherFactory} from "./flap/ILauncher.sol";
+import {LauncherFactoryBase} from "./flap/LauncherFactoryBase.sol";
 import {LauncherDataSchema, FieldDescriptor} from "./flap/IVaultSchemas.sol";
 import {LibClone} from "solady/utils/LibClone.sol";
 import {Convene, Verifier, IPoseidon2} from "./Convene.sol";
 import {PORTAL, Policy} from "./Partner.sol";
 
-contract ConveneFactory is ILauncherFactory {
+contract ConveneFactory is LauncherFactoryBase {
     address public immutable implementation;
     IPoseidon2 public immutable hasher;
     Verifier[6] public suite;
@@ -26,15 +26,11 @@ contract ConveneFactory is ILauncherFactory {
         suite = verifiers;
     }
 
-    function factorySpecVersion() external pure returns (string memory) {
-        return "lf-v1";
-    }
-
-    function upgradeVaultImplementation(address) external pure {
+    function upgradeVaultImplementation(address) external pure override {
         revert("Immutable launcher");
     }
 
-    function newLauncher(address creator, bytes calldata data) external payable returns (address launcher) {
+    function _newLauncher(address creator, bytes calldata data) internal override returns (address launcher) {
         require(msg.sender == address(PORTAL) && block.chainid == 97 && msg.value == 0);
         Policy memory c = abi.decode(data, (Policy));
         if (c.legacy != address(0)) {
@@ -44,7 +40,7 @@ contract ConveneFactory is ILauncherFactory {
         Convene(launcher).initialize(creator, data, hasher, suite);
     }
 
-    function launcherDataSchema() external pure returns (LauncherDataSchema memory s) {
+    function launcherDataSchema() external pure override returns (LauncherDataSchema memory s) {
         s.description =
         "Convene v1. Native quote, optional fixed legacy unit locked on success. No creator buy or salt fee.";
         string[18] memory names = [

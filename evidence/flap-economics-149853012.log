@@ -1,0 +1,7 @@
+Ran 2 tests for test/Protocol.t.sol:EconomicsForkTest
+[PASS] testBelowMinimum() (gas: 87752817)
+    ├─ emit Observed(blockNumber: 149853012 [1.498e8], quote: 2499999999999999995 [2.499e18], token: 0x0000000000000000000000000000000000000000, pool: 0x0000000000000000000000000000000000000000, reason: 0xa32ef05600000000000000000000000000000000000000000000005150ae84a8cdeff44800000000000000000000000000000000000000000000005150ae84a8cdf00000)
+[PASS] testMinimum() (gas: 90838838)
+    ├─ emit Observed(blockNumber: 149853012 [1.498e8], quote: 2500000000000000000 [2.5e18], token: 0x948993af7121aA6a47CD5B37F00c634371F87777, pool: 0xC85c869fbE7de66716c77533ab03A35782653777, reason: 0x)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 16.61s (25.73s CPU time)
+Ran 1 test suite in 22.79s (16.61s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

@@ -2,6 +2,6 @@
 *.pub binary
 **/vk binary
 **/vk_hash binary
-contracts/fixtures/policy binary
-contracts/fixtures/deposits binary
+contracts/fixtures/*policy binary
+contracts/fixtures/*deposits binary
 *.webm binary

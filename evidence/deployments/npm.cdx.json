@@ -1,0 +1,1864 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:89dc3556-929e-403f-be1b-97c72277258d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-21T23:04:37.311Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.19.1"
+      }
+    ],
+    "component": {
+      "bom-ref": "convene@0.0.0",
+      "type": "library",
+      "name": "convene",
+      "version": "0.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/convene@0.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@adraffy/ens-normalize@1.11.1",
+      "type": "library",
+      "name": "@adraffy/ens-normalize",
+      "version": "1.11.1",
+      "scope": "required",
+      "author": "raffy.eth",
+      "description": "Ethereum Name Service (ENS) Name Normalizer",
+      "purl": "pkg:npm/%40adraffy/ens-normalize@1.11.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@adraffy/ens-normalize/-/ens-normalize-1.11.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/adraffy/ens-normalize.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/adraffy/ens-normalize.js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/adraffy/ens-normalize.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9e1081577aae1207acb9fedceca61fa5eaea492d784fc6d8baf27c3dc2c9a7ace7919a4573402e5b8a81b6bf1e295c8f3deffc452afbb2094258f53979ac7029"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@aztec-foundation/bb.js@6.1.0",
+      "type": "library",
+      "name": "@aztec-foundation/bb.js",
+      "version": "6.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40aztec-foundation/bb.js@6.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@aztec-foundation/bb.js/-/bb.js-6.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/AztecProtocol/aztec-packages.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/AztecProtocol/aztec-packages/tree/master/barretenberg/ts/bb.js"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3f4418f03d54957feb3798a93068515911623542797d76cb6f187e9b7c797a540b545c49c25bec9e243ec3478d56dffc80a86e8a3ab7d3522936214090937ee8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pako@2.2.0",
+      "type": "library",
+      "name": "pako",
+      "version": "2.2.0",
+      "scope": "required",
+      "description": "zlib port to javascript - fast, modularized, with browser support",
+      "purl": "pkg:npm/pako@2.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pako/-/pako-2.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cc9aba44fff9abe4ced8ea45577147ce53e71639a46fb35cf7d6b948d8c913ebaefcf9290a1b3e3486524b36c1a03fba9238884978df61dc23d59450f35773ff"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "description": "The Linux 64-bit binary for esbuild, a JavaScript bundler.",
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/evanw/esbuild.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e314d9af5154992a105b85c85a68addedcd0ad44d933e3773f45d5f3144e298179d177c8ef178ef74fb56d9bcdc3122e7d0f610d0551247e588603d517c03f1d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@msgpackr-extract/msgpackr-extract-linux-x64@3.0.7",
+      "type": "library",
+      "name": "@msgpackr-extract/msgpackr-extract-linux-x64",
+      "version": "3.0.7",
+      "scope": "optional",
+      "author": "Kris Zyp",
+      "description": "Platform specific binary for msgpackr-extract on linux OS with x64 architecture",
+      "purl": "pkg:npm/%40msgpackr-extract/msgpackr-extract-linux-x64@3.0.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@msgpackr-extract/msgpackr-extract-linux-x64/-/msgpackr-extract-linux-x64-3.0.7.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "http://github.com/kriszyp/msgpackr-extract"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "03dc4e98045cb6652f1eb063e461b31808a0b19167a84e2495de68a6b5f73f23db91500b5788f005cd7b80f66b8523af9d741cf35844f4aed2da10d40a089a94"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/ciphers@2.5.0",
+      "type": "library",
+      "name": "@noble/ciphers",
+      "version": "2.5.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal JS implementation of Salsa20, ChaCha and AES",
+      "purl": "pkg:npm/%40noble/ciphers@2.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-2.5.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-ciphers.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f0607a559c05ac07b1efbfccbb75011e1a132b1a1df25734c97c681b2861ca9f6e5c32c1544e0ba0840227239c4089e653bb3b19c4f48ea6b7566eda4eeed7c3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/curves@1.2.0",
+      "type": "library",
+      "name": "@noble/curves",
+      "version": "1.2.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal JS implementation of elliptic curve cryptography",
+      "purl": "pkg:npm/%40noble/curves@1.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/curves/-/curves-1.2.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/paulmillr/noble-curves.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a18725acd81168cf52b0150155b6fc33a0d357b6474532ae82eadea18127718e5ceb91ce991cef4a24c4df2e4261a3d8240fc6564ae15c4a05d0cdd86bd3cc9f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/hashes@1.3.2",
+      "type": "library",
+      "name": "@noble/hashes",
+      "version": "1.3.2",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal 0-dependency JS implementation of SHA2, SHA3, RIPEMD, BLAKE2/3, HMAC, HKDF, PBKDF2, Scrypt",
+      "purl": "pkg:npm/%40noble/hashes@1.3.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.3.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/paulmillr/noble-hashes.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3150bc100429eccbc4726df429610d163811f8c9267fe0f5f3d5c94e4148970a2153985c05b9f56642aaeca5538b61e67b73cc185dfdd0368be766de56b22285"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/post-quantum@0.8.0",
+      "type": "library",
+      "name": "@noble/post-quantum",
+      "version": "0.8.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Auditable & minimal JS implementation of post-quantum cryptography: FIPS 203, 204, 205, Falcon",
+      "purl": "pkg:npm/%40noble/post-quantum@0.8.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/post-quantum/-/post-quantum-0.8.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-post-quantum.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f5c7bb7c975eda222dc96ef3512e061f7777c613ac8662ecf7e6bb2efd672b23442ee2ecd3296af7ec13e804ae1111a369cd301f432a68d94c702009443600b7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/curves@2.5.0",
+      "type": "library",
+      "name": "@noble/curves",
+      "version": "2.5.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal JS implementation of elliptic curve cryptography",
+      "purl": "pkg:npm/%40noble/curves@2.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/curves/-/curves-2.5.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-curves.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e4f9af3e5f9362d28800d5fda066cbc66c23448d8b0f03b88edbb929d1d9c66fa354aa5172cf011a5063de466320f9189d53321331337525c7b6cba170cba275"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/hashes@2.5.0",
+      "type": "library",
+      "name": "@noble/hashes",
+      "version": "2.5.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal 0-dependency JS implementation of SHA, RIPEMD, BLAKE, HMAC, HKDF, PBKDF & Scrypt",
+      "purl": "pkg:npm/%40noble/hashes@2.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/hashes/-/hashes-2.5.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-hashes.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "48957c74ac875dd497dd8bdeba917d2c6a0fe5fcc2655b01d2e0bd9b7d337346f7fcaeb212542ae152806829f0d3acabdbfb339e813b16b04115156d8948bb9c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noir-lang/acvm_js@1.0.0",
+      "type": "library",
+      "name": "@noir-lang/acvm_js",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40noir-lang/acvm_js@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noir-lang/acvm_js/-/acvm_js-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/noir-lang/noir.git"
+        },
+        {
+          "type": "website",
+          "url": "https://noir-lang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/noir-lang/noir/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3e60e70e09eafa82966d4a436cb157cbe73e411cf39d41fe9b3a288d9e0a29582443f026419744d5df492e0b264673d07ef3227c220abcaa529015ea3b66fdd4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noir-lang/noir_js@1.0.0",
+      "type": "library",
+      "name": "@noir-lang/noir_js",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40noir-lang/noir_js@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noir-lang/noir_js/-/noir_js-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/noir-lang/noir.git"
+        },
+        {
+          "type": "website",
+          "url": "https://noir-lang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/noir-lang/noir/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2c9292b65e17f4c7cf7347806c61d5fc0532e7379f8a5e67d3e395ce7a5de13f739f035ba401ba2acadc113c91133144139bde85eb02cd1d0804e20022780469"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR Apache-2.0)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noir-lang/noirc_abi@1.0.0",
+      "type": "library",
+      "name": "@noir-lang/noirc_abi",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40noir-lang/noirc_abi@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noir-lang/noirc_abi/-/noirc_abi-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/noir-lang/noir.git"
+        },
+        {
+          "type": "website",
+          "url": "https://noir-lang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/noir-lang/noir/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a6c2b68b4a2ad5cd5086a801225efb809343d17f1ae5e823e8b9686bce45853b7e47e33642d88e95ede30b083ae0749d7428ca65ef0ec250837aa69aeb7d1122"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR Apache-2.0)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noir-lang/types@1.0.0",
+      "type": "library",
+      "name": "@noir-lang/types",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40noir-lang/types@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noir-lang/types/-/types-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/noir-lang/noir.git"
+        },
+        {
+          "type": "website",
+          "url": "https://noir-lang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/noir-lang/noir/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fb2ab98a0c9d59b92ba6bb9fa718ec763163adcecb79dd250ec85ec361dc5d6dcd16d5e6121820b4734638c879d36881144d4a3aeea5fadf75386f4500c316a8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR Apache-2.0)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@scure/base@2.5.1",
+      "type": "library",
+      "name": "@scure/base",
+      "version": "2.5.1",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Secure, audited & 0-dep implementation of base64, bech32, base58, base32 & base16",
+      "purl": "pkg:npm/%40scure/base@2.5.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@scure/base/-/base-2.5.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/scure-base.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/#scure"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a62dfc0a39387cf5337dfa2cd752f781fef0e5640c718d4f506f7a4fb14d6fb38e754c69bc968a83f482494fcef31683aa825d71f0e3d70ddbcfbe70616e9fa9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/node@22.7.5",
+      "type": "library",
+      "name": "@types/node",
+      "version": "22.7.5",
+      "scope": "required",
+      "description": "TypeScript definitions for node",
+      "purl": "pkg:npm/%40types/node@22.7.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/node/-/node-22.7.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8cc2fbb36340ccc59cfff4122756b7a6ba64efc70e3dc846bd726c0b70ba47a3d2328a28cedbd1550133f3d826053058d523cc6aaa39b5e078b8d1cf75eb5285"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@zkpassport/poseidon2@0.6.2",
+      "type": "library",
+      "name": "@zkpassport/poseidon2",
+      "version": "0.6.2",
+      "scope": "required",
+      "description": "A blazing fast Poseidon2 implementation in TypeScript for the BN254 curve",
+      "purl": "pkg:npm/%40zkpassport/poseidon2@0.6.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@zkpassport/poseidon2/-/poseidon2-0.6.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eac1475fd90072b9839811049ddbe367c0c0f45a26ba78ab439a0257aa03edbaabfe53f49f43814919fce926604015f0451fafabbb24d7acb7d4e811048389e5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "aes-js@4.0.0-beta.5",
+      "type": "library",
+      "name": "aes-js",
+      "version": "4.0.0-beta.5",
+      "scope": "required",
+      "author": "Richard Moore <me@ricmoo.com>",
+      "description": "A pure JavaScript implementation of the AES block cipher and all common modes of operation.",
+      "purl": "pkg:npm/aes-js@4.0.0-beta.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/aes-js/-/aes-js-4.0.0-beta.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/ricmoo/aes-js.git"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/ricmoo/aes-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1bdeb916a6a5b0dcab3ea80418e37b9c8c757bf39510d4a0884233c82eb785a50cbaf367c088088ccb39da195308a864067cbb0363913657d8f59bbe8e61a4d5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "age-encryption@0.4.0",
+      "type": "library",
+      "name": "age-encryption",
+      "version": "0.4.0",
+      "scope": "required",
+      "author": "Filippo Valsorda <npm@filippo.io> (https://filippo.io)",
+      "purl": "pkg:npm/age-encryption@0.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/age-encryption/-/age-encryption-0.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/FiloSottile/typage.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9450bab7fc1b320094c5588d247db47b0ec0af3a1bc3f8923474141379a571032aa39b2974b634feb5a079e1112009df399fd301ce3e9c01a31a50a5104153ae"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/curves@2.5.1",
+      "type": "library",
+      "name": "@noble/curves",
+      "version": "2.5.1",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal JS implementation of elliptic curve cryptography",
+      "purl": "pkg:npm/%40noble/curves@2.5.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/curves/-/curves-2.5.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-curves.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d454a194fa7e9e7b6022ba469804a118b885fe138918557ba0ff7d59c91cd554045e7b7d35445942a5f07407bd7ffd650b7b5b62cdf471aded88623f2a0d3075"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/hashes@2.5.1",
+      "type": "library",
+      "name": "@noble/hashes",
+      "version": "2.5.1",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal 0-dependency JS implementation of SHA, RIPEMD, BLAKE, HMAC, HKDF, PBKDF & Scrypt",
+      "purl": "pkg:npm/%40noble/hashes@2.5.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/hashes/-/hashes-2.5.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-hashes.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9a19c118e1059e032aba9cd56777cdd24883adbe5230cf665e71b7144e05954491fb0465694af53f9186bd373b69a8997d6e59b43c0f3082eecbb232369204e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "comlink@4.4.2",
+      "type": "library",
+      "name": "comlink",
+      "version": "4.4.2",
+      "scope": "required",
+      "author": "Surma",
+      "description": "Comlink makes WebWorkers enjoyable",
+      "purl": "pkg:npm/comlink@4.4.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/comlink/-/comlink-4.4.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/GoogleChromeLabs/comlink.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3b119dbc1989b8d29208c3b83539752f8ed5469eb19f6c06e05ff6858cc1ead8826fbd3da2d3b1b446024af2bcd0fb633837d75d9bbc76cf8dc399150a3a9dda"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "commander@12.1.0",
+      "type": "library",
+      "name": "commander",
+      "version": "12.1.0",
+      "scope": "required",
+      "author": "TJ Holowaychuk <tj@vision-media.ca>",
+      "description": "the complete solution for node.js command-line programs",
+      "purl": "pkg:npm/commander@12.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commander/-/commander-12.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/tj/commander.js.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "570f2a1caddb64cf72fcfd74bb75626fca3f0dd92f0363ad3ed66f0fcef540a8f2ef85a3d5648a1482cc3d13d27544b1e5114ad5aae527312d0383e41609dbb8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "detect-libc@2.1.2",
+      "type": "library",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "scope": "optional",
+      "author": "Lovell Fuller <npm@lovell.info>",
+      "description": "Node.js module to detect the C standard library (libc) implementation family and version",
+      "purl": "pkg:npm/detect-libc@2.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/lovell/detect-libc.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "06d8f604e38ef37a375b21f9f5ef0c817b3111055c6ab9143a9118aee6c1d2eaf09cdd74c90dfae2bb22072535d67665a966199b4e62fe87fb8a8e26ce2841b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "esbuild@0.28.2",
+      "type": "library",
+      "name": "esbuild",
+      "version": "0.28.2",
+      "scope": "required",
+      "description": "An extremely fast JavaScript and CSS bundler and minifier.",
+      "purl": "pkg:npm/esbuild@0.28.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/evanw/esbuild.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1ca54b4bc76f208fb1a0a5bd926ab16d12ab9d61177c926bfc56618499a2a880747b4e7740d605a8e068b9330efe4e6c203e0cbc28940afbfc6fd338877db020"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ethers@6.18.0",
+      "type": "library",
+      "name": "ethers",
+      "version": "6.18.0",
+      "scope": "required",
+      "author": "Richard Moore <me@ricmoo.com>",
+      "description": "A complete and compact Ethereum library, for dapps, wallets and any other tools.",
+      "purl": "pkg:npm/ethers@6.18.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ethers/-/ethers-6.18.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/ethers-io/ethers.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://ethers.org"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f21e8f36ac4d96cec0d1c53103786326b0188f4d4bfc1298b9e8781871d2da7141d4d78db8c91ffbda4136836c13ce22fd37f9c6a1f2f52327eba034f339a5ad"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "graceful-fs@4.2.12",
+      "type": "library",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "scope": "required",
+      "description": "A drop-in replacement for fs, making various improvements.",
+      "purl": "pkg:npm/graceful-fs@4.2.12",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/isaacs/node-graceful-fs"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8aec86176138a1a7d07cfb11ac6db0b58d882eea4c86fb5dae1cebc41fb455c8ec3e948fb6da5f61d8e71851ac4e2e4c6891632358ce2873d0e944db4e3f5303"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "idb-keyval@6.3.0",
+      "type": "library",
+      "name": "idb-keyval",
+      "version": "6.3.0",
+      "scope": "required",
+      "author": "Jake Archibald",
+      "description": "A super-simple-small keyval store built on top of IndexedDB",
+      "purl": "pkg:npm/idb-keyval@6.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/jakearchibald/idb-keyval.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/jakearchibald/idb-keyval#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/jakearchibald/idb-keyval/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ba6fb6760016998b2eeb5e445e9595c1299aa4984e3741b8deddca6bf1156a88733d05d232a284a9e0cafe8216dcec3e057685d8fbd273ea014c5a7bf770393b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "msgpackr@1.12.1",
+      "type": "library",
+      "name": "msgpackr",
+      "version": "1.12.1",
+      "scope": "required",
+      "author": "Kris Zyp",
+      "description": "Ultra-fast MessagePack implementation with extensions for records and structured cloning",
+      "purl": "pkg:npm/msgpackr@1.12.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/msgpackr/-/msgpackr-1.12.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "http://github.com/kriszyp/msgpackr"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e04507f6d4079cc9848335bf31d00fd0a21f6b54fd005fa1b65d1f7deda7e6f6f610a9fdcb6728f1c729816928e92e76272d4f4192b0467c79fca9188ed77d31"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "msgpackr-extract@3.0.7",
+      "type": "library",
+      "name": "msgpackr-extract",
+      "version": "3.0.7",
+      "scope": "optional",
+      "author": "Kris Zyp",
+      "description": "Node addon for string extraction for msgpackr",
+      "purl": "pkg:npm/msgpackr-extract@3.0.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/msgpackr-extract/-/msgpackr-extract-3.0.7.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "http://github.com/kriszyp/msgpackr-extract"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fdd3906e85a7911d5c8e6f3c5f21ff7064a2bc408683242edfcd78f9b35402ae70002402f186bf095881f56029bd62791f26bf24941099478114e663f0c2e318"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "node-gyp-build-optional-packages@5.2.2",
+      "type": "library",
+      "name": "node-gyp-build-optional-packages",
+      "version": "5.2.2",
+      "scope": "optional",
+      "author": "Mathias Buus (@mafintosh)",
+      "description": "Build tool and bindings loader for node-gyp that supports prebuilds",
+      "purl": "pkg:npm/node-gyp-build-optional-packages@5.2.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/node-gyp-build-optional-packages/-/node-gyp-build-optional-packages-5.2.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/prebuild/node-gyp-build.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/prebuild/node-gyp-build"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/prebuild/node-gyp-build/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b3ec3eac15a7a533304856da134517b11960ee15381637a4294e1ec808a1e53f2726e3594f59cdb2c917a7199ea922bd53390197a5204659ca73c873f0812a3b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pako@3.0.3",
+      "type": "library",
+      "name": "pako",
+      "version": "3.0.3",
+      "scope": "required",
+      "description": "zlib port to javascript - fast, modularized, with browser support",
+      "purl": "pkg:npm/pako@3.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pako/-/pako-3.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b66ade6c105823914ec3c408086c0936a13c7e8b42f11fa0c1cc4ebe814dbfe18a7a1388e8b73a601a2535c40d9c2e2ff7a975c2deeb875d3689f0f891579901"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "playwright@1.62.1",
+      "type": "library",
+      "name": "playwright",
+      "version": "1.62.1",
+      "scope": "required",
+      "author": "Microsoft Corporation",
+      "description": "A high-level API to automate web browsers",
+      "purl": "pkg:npm/playwright@1.62.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/playwright/-/playwright-1.62.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/microsoft/playwright.git"
+        },
+        {
+          "type": "website",
+          "url": "https://playwright.dev"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d0cf8bdcb003f3f9e6e79e0b3a56bd032c748f4b66159d0505ca10ec5d55b951e933f5e9882f11703cc1401f16e7e840f0bdb64c7c442f3785fb659c533bdc2e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "playwright-core@1.62.1",
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.62.1",
+      "scope": "required",
+      "author": "Microsoft Corporation",
+      "description": "A high-level API to automate web browsers",
+      "purl": "pkg:npm/playwright-core@1.62.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/microsoft/playwright.git"
+        },
+        {
+          "type": "website",
+          "url": "https://playwright.dev"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c0f612c0404963d187ada2125eacaab71d276b42e93b75c45fb8cd0e19ed6dec7bb73512ee42e766c3a516bb85241e078bfae10cc8d71aa1dec0367af2761957"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "poseidon2-evm@2.0.0",
+      "type": "library",
+      "name": "poseidon2-evm",
+      "version": "2.0.0",
+      "scope": "required",
+      "author": "Soham Zemse",
+      "description": "Solidity implementation of the Poseidon2 hash function for the EVM.",
+      "purl": "pkg:npm/poseidon2-evm@2.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/poseidon2-evm/-/poseidon2-evm-2.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/zemse/poseidon2-evm"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5a6af7fefc8ae72be2ffbc6ddf6c5d8d92f4926e72b580c0f62b35b7137169e32ec20807b55818bc75d5930d80f92b9267a2b6398a59e1a469e788acb313421a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "proper-lockfile@4.1.2",
+      "type": "library",
+      "name": "proper-lockfile",
+      "version": "4.1.2",
+      "scope": "required",
+      "author": "André Cruz <andre@moxy.studio>",
+      "description": "A inter-process and inter-machine lockfile utility that works on a local or network file system",
+      "purl": "pkg:npm/proper-lockfile@4.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/proper-lockfile/-/proper-lockfile-4.1.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git@github.com:moxystudio/node-proper-lockfile.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/moxystudio/node-proper-lockfile"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4e334f6e537807001631753cb3d004cf82664319c3d4d34bedb34e63f00a533c9a99cdfbf4558049485cfcad692f69e855bf9799928b2faf1c8f32ec88e00c68"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "retry@0.12.0",
+      "type": "library",
+      "name": "retry",
+      "version": "0.12.0",
+      "scope": "required",
+      "author": "Tim Koschützki <tim@debuggable.com> (http://debuggable.com/)",
+      "description": "Abstraction for exponential and custom retry strategies for failed operations.",
+      "purl": "pkg:npm/retry@0.12.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/retry/-/retry-0.12.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/tim-kos/node-retry.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/tim-kos/node-retry"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f4b9224f08d487aad3e79e43b44f6b4d7f81281c8f7eb333100b67944b5d130af73647dfc228a1a9ed9b5800e0f8e4118edf6097a20276607f6450c2180b52a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "signal-exit@3.0.7",
+      "type": "library",
+      "name": "signal-exit",
+      "version": "3.0.7",
+      "scope": "required",
+      "author": "Ben Coe <ben@npmjs.com>",
+      "description": "when you want to fire an event no matter how a process exits.",
+      "purl": "pkg:npm/signal-exit@3.0.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/tapjs/signal-exit.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/tapjs/signal-exit"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/tapjs/signal-exit/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c270f6644fa5f923c2feea12d2f5de13d2f5fb4c2e68ca8a95fcfd00c528dfc26cc8b48159215c1d1d51ae2eb62d9735daf2ebd606f78e5ee2c10860c2901b19"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "solady@0.1.26",
+      "type": "library",
+      "name": "solady",
+      "version": "0.1.26",
+      "scope": "required",
+      "description": "Optimized Solidity snippets.",
+      "purl": "pkg:npm/solady@0.1.26",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/solady/-/solady-0.1.26.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vectorized/solady.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7611abfe9b4915d79aff5284eb182a83011d6cc8548927d173a03e8cb7a5b4f7b5eb3cadf6ab440f73c4948055467cc49943b96994e329502be9296a5c105c23"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tslib@2.7.0",
+      "type": "library",
+      "name": "tslib",
+      "version": "2.7.0",
+      "scope": "required",
+      "author": "Microsoft Corp.",
+      "description": "Runtime library for TypeScript helper functions",
+      "purl": "pkg:npm/tslib@2.7.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-2.7.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Microsoft/tslib.git"
+        },
+        {
+          "type": "website",
+          "url": "https://www.typescriptlang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Microsoft/TypeScript/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "80b5c229d375fe3e3b0221e23a424debd84999c6c64c72342262e66d82c7ca486078dd23546a256bdc958c5833094925b1940c5b9e68f9d5bb217bf74425c3cc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "undici-types@6.19.8",
+      "type": "library",
+      "name": "undici-types",
+      "version": "6.19.8",
+      "scope": "required",
+      "description": "A stand-alone types package for Undici",
+      "purl": "pkg:npm/undici-types@6.19.8",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/undici-types/-/undici-types-6.19.8.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/nodejs/undici.git"
+        },
+        {
+          "type": "website",
+          "url": "https://undici.nodejs.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/nodejs/undici/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bded8a3fa7ff2676cf045ca86c61ee7ab0bd8351581a7fc5f27d4b593c0dc4213377a21fa93c1441c357804b66990e83951ac2d61ad2ac19c264fa2446b0c78f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ws@8.23.1",
+      "type": "library",
+      "name": "ws",
+      "version": "8.23.1",
+      "scope": "required",
+      "author": "Einar Otto Stangvik <einaros@gmail.com> (http://2x.io)",
+      "description": "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js",
+      "purl": "pkg:npm/ws@8.23.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/websockets/ws.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/websockets/ws"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d6bcd60d237434e8b7b69c201ec404c63591a0a506b630a427681945a691b738582dba0ccad388f698fd3d4ef20a0637edabaa75de0ec8ba1f6436e47ae6663c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "convene@0.0.0",
+      "dependsOn": [
+        "@aztec-foundation/bb.js@6.1.0",
+        "@noir-lang/noir_js@1.0.0",
+        "@zkpassport/poseidon2@0.6.2",
+        "age-encryption@0.4.0",
+        "esbuild@0.28.2",
+        "ethers@6.18.0",
+        "poseidon2-evm@2.0.0",
+        "solady@0.1.26",
+        "playwright@1.62.1"
+      ]
+    },
+    {
+      "ref": "@adraffy/ens-normalize@1.11.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "@aztec-foundation/bb.js@6.1.0",
+      "dependsOn": [
+        "comlink@4.4.2",
+        "commander@12.1.0",
+        "idb-keyval@6.3.0",
+        "msgpackr@1.12.1",
+        "pako@2.2.0",
+        "proper-lockfile@4.1.2",
+        "tslib@2.7.0"
+      ]
+    },
+    {
+      "ref": "pako@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@msgpackr-extract/msgpackr-extract-linux-x64@3.0.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noble/ciphers@2.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noble/curves@1.2.0",
+      "dependsOn": [
+        "@noble/hashes@1.3.2"
+      ]
+    },
+    {
+      "ref": "@noble/hashes@1.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noble/post-quantum@0.8.0",
+      "dependsOn": [
+        "@noble/curves@2.5.0",
+        "@noble/hashes@2.5.0"
+      ]
+    },
+    {
+      "ref": "@noble/curves@2.5.0",
+      "dependsOn": [
+        "@noble/hashes@2.5.0"
+      ]
+    },
+    {
+      "ref": "@noble/hashes@2.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noir-lang/acvm_js@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noir-lang/noir_js@1.0.0",
+      "dependsOn": [
+        "@noir-lang/acvm_js@1.0.0",
+        "@noir-lang/noirc_abi@1.0.0",
+        "@noir-lang/types@1.0.0",
+        "pako@3.0.3"
+      ]
+    },
+    {
+      "ref": "@noir-lang/noirc_abi@1.0.0",
+      "dependsOn": [
+        "@noir-lang/types@1.0.0"
+      ]
+    },
+    {
+      "ref": "@noir-lang/types@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@scure/base@2.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "@types/node@22.7.5",
+      "dependsOn": [
+        "undici-types@6.19.8"
+      ]
+    },
+    {
+      "ref": "@zkpassport/poseidon2@0.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "aes-js@4.0.0-beta.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "age-encryption@0.4.0",
+      "dependsOn": [
+        "@noble/ciphers@2.5.0",
+        "@noble/curves@2.5.1",
+        "@noble/hashes@2.5.1",
+        "@noble/post-quantum@0.8.0",
+        "@scure/base@2.5.1"
+      ]
+    },
+    {
+      "ref": "@noble/curves@2.5.1",
+      "dependsOn": [
+        "@noble/hashes@2.5.1"
+      ]
+    },
+    {
+      "ref": "@noble/hashes@2.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "comlink@4.4.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "commander@12.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "detect-libc@2.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "esbuild@0.28.2",
+      "dependsOn": [
+        "@esbuild/linux-x64@0.28.2"
+      ]
+    },
+    {
+      "ref": "ethers@6.18.0",
+      "dependsOn": [
+        "@adraffy/ens-normalize@1.11.1",
+        "@noble/curves@1.2.0",
+        "@noble/hashes@1.3.2",
+        "@types/node@22.7.5",
+        "aes-js@4.0.0-beta.5",
+        "tslib@2.7.0",
+        "ws@8.23.1"
+      ]
+    },
+    {
+      "ref": "graceful-fs@4.2.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "idb-keyval@6.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "msgpackr@1.12.1",
+      "dependsOn": [
+        "msgpackr-extract@3.0.7"
+      ]
+    },
+    {
+      "ref": "msgpackr-extract@3.0.7",
+      "dependsOn": [
+        "node-gyp-build-optional-packages@5.2.2",
+        "@msgpackr-extract/msgpackr-extract-linux-x64@3.0.7"
+      ]
+    },
+    {
+      "ref": "node-gyp-build-optional-packages@5.2.2",
+      "dependsOn": [
+        "detect-libc@2.1.2"
+      ]
+    },
+    {
+      "ref": "pako@3.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "playwright@1.62.1",
+      "dependsOn": [
+        "playwright-core@1.62.1"
+      ]
+    },
+    {
+      "ref": "playwright-core@1.62.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "poseidon2-evm@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "proper-lockfile@4.1.2",
+      "dependsOn": [
+        "graceful-fs@4.2.12",
+        "retry@0.12.0",
+        "signal-exit@3.0.7"
+      ]
+    },
+    {
+      "ref": "retry@0.12.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "signal-exit@3.0.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "solady@0.1.26",
+      "dependsOn": []
+    },
+    {
+      "ref": "tslib@2.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "undici-types@6.19.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "ws@8.23.1",
+      "dependsOn": []
+    }
+  ]
+}

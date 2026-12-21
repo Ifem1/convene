@@ -1,0 +1,8 @@
+Script ran successfully.
+Chain 97
+Estimated max fee per gas: 0.000000001 gwei
+Estimated base fee per gas: 0 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+Estimated total gas used for script: 70334317
+Estimated amount required: 0.000000000070334317 BNB
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.

@@ -49,3 +49,22 @@ test('redemption ABI has no public slot, owner, funding, credential or path iden
     assert.deepEqual([...source.matchAll(/(\w+): pub /g)].map(x=>x[1]),fields);
   }
 });
+
+import {generateIdentity,identityToRecipient,Decrypter} from 'age-encryption';
+import {sealTerms,openTerms} from '../src/transfer.js';
+test('recipient-specific condition transfer preserves fresh spending secrets and rejects stale revisions',async()=>{
+  const issuer=note(),successor=note(),identity=await generateIdentity(),recipient=await identityToRecipient(identity);
+  const snapshot={policy:issuer.policy,seats:[{revision:0,bucket:0,...rights(issuer),condition:condition(issuer,0)}]};
+  await assert.rejects(sealTerms(snapshot,issuer,0,recipient,false));
+  const ciphertext=await sealTerms(snapshot,issuer,0,recipient,true);
+  const check=new Decrypter();check.addIdentity(identity);
+  const decoded=JSON.parse(await check.decrypt(ciphertext,'text'));
+  assert.deepEqual(Object.keys(decoded),['version','policy','slot','revision','thresholds','minimum','salt']);
+  const next=await openTerms(snapshot,successor,0,identity,ciphertext);
+  assert.equal(condition(next,0),condition(issuer,0));
+  assert.deepEqual(rights(next),rights(successor));
+  assert.deepEqual(funding(next),funding(successor));
+  await assert.rejects(openTerms(snapshot,successor,0,await generateIdentity(),ciphertext));
+  snapshot.seats[0].revision++;
+  await assert.rejects(openTerms(snapshot,successor,0,identity,ciphertext));
+});

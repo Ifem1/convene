@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 import { h, tree, condition, rights, funding, F } from '../packages/sdk/src/notes.js';
 import { clearInventory } from '../packages/policy/src/clearing.js';
 
-const dir='contracts/fixtures/', tmp=mkdtempSync(tmpdir()+'/convene-synthetic-');
+const variant=process.argv[2]??'';
+assert(['','floor','below'].includes(variant));
+const dir='contracts/fixtures/'+variant, tmp=mkdtempSync(tmpdir()+'/convene-synthetic-');
 process.on('exit',()=>rmSync(tmp,{recursive:true,force:true}));
 const crs=process.env.CONVENE_CRS_DIR;
 assert(crs);
@@ -21,10 +23,11 @@ const issuer=toBeHex(0xabc123n,20), creator=toBeHex(0xabc124n,20), deployer=toBe
 const factory=getCreateAddress({from:deployer,nonce:0});
 const launcher=getCreateAddress({from:factory,nonce:2});
 const unit=10n**18n, cutoff=2000000000, expiry=cutoff+100000;
+const nativeUnit=variant==='floor'?unit/2n:variant==='below'?unit/2n-1n:2n*unit;
 const legacy='0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd';
 const token='0x948993af7121aA6a47CD5B37F00c634371F87777';
 const config=enc(['tuple(string,string,string,bytes32,address,address,address,uint128,uint128,uint128,uint128,uint128,uint64,uint64,uint32,uint8[4],uint8,bytes32)'],
-  [['Convene Pilot','CVP','ipfs://convene-pilot',toBeHex(0x16ce92b,32),issuer,legacy,creator,2n*unit,unit,62500n*unit,62500n*unit,6n*unit,cutoff-2000,cutoff,3600,[2,1,0,0],3,toBeHex(42,32)]]);
+  [['Convene Pilot','CVP','ipfs://convene-pilot',toBeHex(0x16ce92b,32),issuer,legacy,creator,nativeUnit,unit,62500n*unit,62500n*unit,3n*nativeUnit,cutoff-2000,cutoff,3600,[2,1,0,0],3,toBeHex(42,32)]]);
 bin('policy',config);
 const policy=fieldHash(97,launcher,1,keccak256(config),creator);
 const metrics=[],manifest={};
@@ -81,7 +84,7 @@ const old=rights(notes[0]),replacement=rights(notes[8]);
 const consent={policy,slot:0,revision:0,condition:condition(notes[0],0),role:0,bucket:0,current_owner:old.owner,current_output:old.output,
   new_owner:replacement.owner,new_output:replacement.output,marker:funded(8).marker,refund:old.refund,expiry:cutoff-1,...owner(0),refund_key:notes[0].refund_key};
 await prove('consent','consent',consent,[{owner_key:42n},{terminal:77n},{refund_key:33n}]);
-const payout={asset:0,amount:2n*unit,recipient:0xabc200,fee:0,expiry};
+const payout={asset:0,amount:nativeUnit,recipient:0xabc200,fee:0,expiry};
 await prove('reclaim','reclaim',{...funded(9),...payout},[{index:0},{marker:5n}]);
 const enrollmentDigest=(prev,x)=>digest(prev,x.slot,x.revision,x.role,x.bucket,x.condition,x.owner_commit,x.output,x.unique,x.marker,issuer_root);
 const trace=async(prefix,ids,includeReplacement)=>{
@@ -98,7 +101,7 @@ const trace=async(prefix,ids,includeReplacement)=>{
     ids[0]=8;
   }
   const frozen=fieldHash(policy,registry,issuer_root,...roots,ids.length);
-  const result=clearInventory(roles,ids.map((i,k)=>({id:String(k),role:roles[role[i]],quote:notes[i].bucket?0n:2n*unit,minQuote:notes[i].minimum,thresholds:notes[i].thresholds})));
+  const result=clearInventory(roles,ids.map((i,k)=>({id:String(k),role:roles[role[i]],quote:notes[i].bucket?0n:nativeUnit,minQuote:notes[i].minimum,thresholds:notes[i].thresholds})));
   for (const [pass,{counts,quote,decisions}] of result.passes.entries()){
     const mask=decisions.reduce((s,v)=>s|(1<<Number(v.id)),0);
     for (const {id,keep} of decisions){
@@ -109,6 +112,10 @@ const trace=async(prefix,ids,includeReplacement)=>{
   return ids;
 };
 const ids=await trace('',[0,1,2,3,4,5,6,7],true);
+if(variant){
+  write('evidence/proofs/'+variant+'-benchmarks.json',JSON.stringify({cpu:cpus()[0].model,node:process.version,metrics},null,2)+'\n');
+  process.exit(0);
+}
 for(const success of [false,true]){
   const leaves=ids.map(i=>h(success?21:20,notes[i].bucket,rights(notes[i]).output));
   leaves.push(h(20,0,old.refund));

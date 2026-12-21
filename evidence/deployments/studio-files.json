@@ -1,0 +1,130 @@
+{
+  "origin": "https://convene-research-preview.vercel.app/",
+  "files": [
+    {
+      "file": "acvm_js_bg.wasm",
+      "size": 3050251,
+      "sha256": "df1ba6ef0ff22330b5c9e1da37f9bc2cf64874f69f57393692a4ab0459f2b7fc"
+    },
+    {
+      "file": "app.js",
+      "size": 1197,
+      "sha256": "8958df8402ee1e6433f89989cf29fcb7d475a9b47d1fffb50445be133627699d"
+    },
+    {
+      "file": "barretenberg-QHL2KO6R.js",
+      "size": 5411700,
+      "sha256": "1e67891705686b31ad7a9ab66ee6d6e6de82c77a1e307169e5875858a96f14ae"
+    },
+    {
+      "file": "barretenberg-threads-4KH6CKWI.js",
+      "size": 5414048,
+      "sha256": "f57e48b62ccdfb757f0a48bff511f9f227e7ba0780990f4bcd5f869e8196beac"
+    },
+    {
+      "file": "clearing.js",
+      "size": 3952,
+      "sha256": "e73e599e9c9c4015425b3087861409a1492376285267581ce1c6719703e7d544"
+    },
+    {
+      "file": "fonts/OFL-DM-Sans.txt",
+      "size": 4482,
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+    },
+    {
+      "file": "fonts/OFL-DM-Serif.txt",
+      "size": 4605,
+      "sha256": "a3e5cdd67d4571dd0a24fcc968de0efde7ae97ef752daf0906e4767619dd7231"
+    },
+    {
+      "file": "fonts/dm-sans-latin.woff2",
+      "size": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "file": "fonts/dm-serif-italic-latin.woff2",
+      "size": 24572,
+      "sha256": "ed8b291611e32fa2d2900488dd48fc95faf0957b2ef7ddf1527e8d21dd9cf2df"
+    },
+    {
+      "file": "fonts/dm-serif-regular-latin.woff2",
+      "size": 24744,
+      "sha256": "fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a"
+    },
+    {
+      "file": "fork.txt",
+      "size": 6855,
+      "sha256": "6e9a3501f4b7a55494112c86afda6eb110b260e2d2ffa368ec23321828e22289"
+    },
+    {
+      "file": "g1.bin",
+      "size": 4194304,
+      "sha256": "fad8203ae1fd103658d4bb33b2b4cf126a28352b5de4684737cff23cc15fb94b"
+    },
+    {
+      "file": "g2.bin",
+      "size": 128,
+      "sha256": "01797bfc4de5a96f0e516a9ea4537d18786dc30cb991aca4274c95822b69c32f"
+    },
+    {
+      "file": "index.html",
+      "size": 9190,
+      "sha256": "accd1f5e5c42ba2929ecad8f00426d645d6d2ee1643ad3380bd05245715d9cfb"
+    },
+    {
+      "file": "manifest.json",
+      "size": 1083,
+      "sha256": "ee3aba2c6e7733548441d44b5a3c9cc6c23ed168e5518594a5c53824f672e2e5"
+    },
+    {
+      "file": "noirc_abi_wasm_bg.wasm",
+      "size": 789608,
+      "sha256": "b009714ced0d348d5acecf0674801aae53938c6db4065c26a04d4bbf4ed489fe"
+    },
+    {
+      "file": "prover.js",
+      "size": 201179,
+      "sha256": "3b214b06cd56a6bae0b6f46b6eacff7f873a3a974a262a610c7b0966425ac46f"
+    },
+    {
+      "file": "prover.js.LEGAL.txt",
+      "size": 258,
+      "sha256": "a86009490d2f820c58fdeb6f0147a2644cf3820cfbc6e2281a1cd19c0d70650b"
+    },
+    {
+      "file": "records.json",
+      "size": 1091101,
+      "sha256": "90aee9a609d5b6ad0f32bb1fc227979202e568900f8d2e50fe3e2084c23c9638"
+    },
+    {
+      "file": "relations.json",
+      "size": 35150,
+      "sha256": "5c36ee553b0008600c46855e21475ac4aaacfa913ad62192eb7b0d54b49c6baa"
+    },
+    {
+      "file": "studio.css",
+      "size": 4029,
+      "sha256": "cd4682494f86fb0150143f428038a0f7a4bae49492b35f4751f4162f39de8777"
+    },
+    {
+      "file": "studio.html",
+      "size": 8669,
+      "sha256": "d488edf26173edfe67dd80a7c1996da4f53d0fca8a262ed670ba9196e56cf0fd"
+    },
+    {
+      "file": "studio.js",
+      "size": 82532,
+      "sha256": "6988ed41d4c6a07641f5dd53e3cfd54e498a6a10c39d99dbd09cf18944a84f60"
+    },
+    {
+      "file": "studio.js.LEGAL.txt",
+      "size": 131,
+      "sha256": "d086dfa5ea48e8128350776d25e10ae64298a77b2e31aa370c137e6b1f8393f0"
+    },
+    {
+      "file": "styles.css",
+      "size": 12696,
+      "sha256": "881fac1022c0d0d8b177d8919fbcb8e844cdec639816a339e3f26e9d1192f818"
+    }
+  ]
+}

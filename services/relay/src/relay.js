@@ -1,0 +1,100 @@
+import {DatabaseSync} from 'node:sqlite';
+import {getAddress,keccak256,Transaction,verifyTypedData} from 'ethers';
+import {relayDomain,relayTypes,relayMessage,requestDigest,roundInterface} from '../../../packages/sdk/src/relay.js';
+import {F} from '../../../packages/sdk/src/notes.js';
+
+const layouts={
+ enroll:[[13,7616]],substitute:[[13,7616],[13,7232]],submitDecision:[[16,7232]],redeem:[[10,7232]],reclaim:[[9,7232]]
+};
+function check(value){if(!value)throw Error('Invalid envelope');}
+export function validate(request,allowed,now){
+ check(request && Object.keys(request).sort().join(',')==='data,expires,id,launcher,signature,signer');
+ check(typeof request.id==='string' && /^0x[a-f0-9]{64}$/.test(request.id));
+ check(typeof request.data==='string' && /^0x[a-f0-9]{8,36000}$/.test(request.data));
+ check(Number.isSafeInteger(request.expires)&&request.expires>now&&request.expires<=now+300);
+ check(request.launcher===getAddress(request.launcher) && Object.hasOwn(allowed,request.launcher));
+ const auth=verifyTypedData(relayDomain(request.launcher),relayTypes,relayMessage(request),request.signature);
+ check(auth===request.signer);
+ const parsed=roundInterface.parseTransaction({data:request.data});
+ check(parsed && Object.hasOwn(layouts,parsed.name));
+ check(roundInterface.encodeFunctionData(parsed.name,parsed.args)===request.data);
+ layouts[parsed.name].forEach(([words,length],i)=>{
+   const {inputs,proof}=parsed.args[i];
+   check(inputs.length===words && proof.length===length*2+2 && inputs.every(x=>x<F));
+   const domain=inputs[parsed.name==='submitDecision'?3:0];
+   check(domain===BigInt(allowed[request.launcher].policy));
+ });
+ return requestDigest(request);
+}
+
+// One dedicated signer and one process per database. No raw envelope, IP,
+// signature, witness, caller wallet, or operation capability is persisted.
+export class Relay {
+ constructor(path,provider,signer,allowed,{gasPriceCap,depth=12,limit=12}){
+   check(gasPriceCap>0n && Number.isSafeInteger(depth) && depth>0 && Number.isSafeInteger(limit)&&limit>0);
+   this.provider=provider;this.signer=signer;this.allowed=allowed;
+   this.cap=gasPriceCap;this.depth=depth;this.limit=limit;this.busy=false;
+   this.db=new DatabaseSync(path);
+   this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS ops (key TEXT PRIMARY KEY,digest TEXT UNIQUE,tx TEXT UNIQUE,created INTEGER,state TEXT,block TEXT); CREATE INDEX IF NOT EXISTS created_idx ON ops(created)');
+ }
+ close(){this.db.close();}
+ lookup(id){return this.db.prepare('SELECT * FROM ops WHERE key=?').get(keccak256(id));}
+ async submit(request,now=Math.floor(Date.now()/1000)){
+   let digest;
+   try{digest=validate(request,this.allowed,now);}catch{return {status:422};}
+   const known=this.lookup(request.id);
+   if(known)return known.digest===digest?{status:202,id:request.id,tx:known.tx,state:known.state}:{status:409};
+   if(this.busy||this.db.prepare('SELECT COUNT(*) AS n FROM ops WHERE created>?').get(now-60).n>=this.limit)return {status:429};
+   this.busy=true;
+   try{
+     const p=this.provider,to=request.launcher;
+     if(await p.send('eth_chainId',[])!=='0x61'||keccak256(await p.getCode(to))!==this.allowed[to].codeHash)return {status:503};
+     const from=await this.signer.getAddress(),data=request.data;
+     const gasPrice=BigInt(await p.send('eth_gasPrice',[]));
+     if(gasPrice>this.cap)return {status:503};
+     let estimate;
+     try{estimate=await p.estimateGas({from,to,data,value:0n,gasLimit:8000000n});}
+     catch(err){return {status:err.code==='CALL_EXCEPTION'?422:503};}
+     const gasLimit=estimate*12n/10n;
+     if(gasLimit>8000000n)return {status:422};
+     const nonce=await p.getTransactionCount(from,'pending');
+     if(await p.send('eth_chainId',[])!=='0x61'||request.expires<=Math.floor(Date.now()/1000))return {status:503};
+     const signed=await this.signer.signTransaction({chainId:97,type:0,nonce,gasPrice,gasLimit,to,data,value:0n});
+     const tx=Transaction.from(signed);
+     check(tx.chainId===97n&&tx.to===to&&tx.from===from&&tx.data===data&&tx.value===0n&&tx.nonce===nonce&&tx.gasLimit===gasLimit&&tx.gasPrice===gasPrice);
+     // Write the hash before dispatch. An ambiguous send is reconciled by hash,
+     // never by replaying a possibly modified envelope.
+     this.db.prepare("INSERT INTO ops VALUES (?,?,?,?,'unknown',NULL)").run(keccak256(request.id),digest,tx.hash,now);
+     try{
+       const response=await p.broadcastTransaction(signed);
+       if(response.hash===tx.hash)this.db.prepare("UPDATE ops SET state='pending' WHERE tx=?").run(tx.hash);
+     }catch{}
+     return {status:202,id:request.id,tx:tx.hash,state:this.lookup(request.id).state};
+   }catch{return {status:503};}
+   finally{this.busy=false;}
+ }
+ async status(id){
+   if(!/^0x[a-f0-9]{64}$/.test(id))return {status:404};
+   const op=this.lookup(id);if(!op)return {status:404};
+   try{
+     const p=this.provider;
+     if(await p.send('eth_chainId',[])!=='0x61')return {status:503};
+     const receipt=await p.getTransactionReceipt(op.tx);
+     let state='unknown',block=op.block;
+     if(receipt){
+       const canonical=await p.send('eth_getBlockByNumber',['0x'+receipt.blockNumber.toString(16),false]);
+       if(!canonical)return {status:503};
+       if(canonical.hash!==receipt.blockHash)state='orphaned';
+       else{
+         block=canonical.hash;
+         const depth=Number(BigInt(await p.send('eth_blockNumber',[])))-receipt.blockNumber+1;
+         state=depth<this.depth?'pending':receipt.status===1?'confirmed':'reverted';
+       }
+     }else if(block)state='orphaned';
+     else if(await p.getTransaction(op.tx))state='pending';
+     this.db.prepare('UPDATE ops SET state=?,block=? WHERE tx=?').run(state,block,op.tx);
+     return {status:200,tx:op.tx,state};
+   }catch{return {status:503};}
+ }
+ prune(now=Math.floor(Date.now()/1000)){this.db.prepare('DELETE FROM ops WHERE created<?').run(now-86400);}
+}
