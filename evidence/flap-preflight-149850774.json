@@ -1,0 +1,15 @@
+{
+  "chainId": 97,
+  "block": 149850774,
+  "portal": "0x000042108465206185a077edc3f3fd2b49060000",
+  "portalRuntimeBytes": 2787,
+  "portalRuntimeKeccak256": "0xf5a9ead14a31547414737df131df22891bd5f2ddd144196d8c99b6c2c5cb8a73",
+  "eip1967Implementation": "0x1918b818cb7b175b23e643660da77ca827b74d14",
+  "implementationRuntimeBytes": 19040,
+  "implementationRuntimeKeccak256": "0x0daea055c1425bf1cc579ad62fcb8520463a6aff73163f5322916d4f544cbbe9",
+  "viewCalls": {
+    "featureFlags": 0,
+    "saltLockFeeWei": 5000000000000000,
+    "nativeQuoteConfigRaw": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000002086ac351052600000"
+  }
+}

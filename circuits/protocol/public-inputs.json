@@ -1,0 +1,80 @@
+{
+  "consent": [
+    "policy",
+    "slot",
+    "revision",
+    "condition",
+    "role",
+    "bucket",
+    "current_owner",
+    "current_output",
+    "new_owner",
+    "new_output",
+    "marker",
+    "refund",
+    "expiry"
+  ],
+  "reclaim": [
+    "policy",
+    "bucket",
+    "tree",
+    "marker",
+    "asset",
+    "amount",
+    "recipient",
+    "fee",
+    "expiry"
+  ],
+  "enroll": [
+    "policy",
+    "bucket",
+    "tree",
+    "marker",
+    "issuer_root",
+    "cutoff",
+    "role",
+    "unique",
+    "slot",
+    "revision",
+    "condition",
+    "owner_commit",
+    "output"
+  ],
+  "decision": [
+    "chain",
+    "launcher",
+    "version",
+    "policy",
+    "frozen",
+    "pass",
+    "mask_hash",
+    "counts",
+    "total_quote",
+    "slot",
+    "revision",
+    "condition",
+    "result"
+  ],
+  "redeem": [
+    "policy",
+    "tree",
+    "marker",
+    "branch",
+    "bucket",
+    "asset",
+    "amount",
+    "recipient",
+    "fee",
+    "expiry"
+  ],
+  "disclose": [
+    "policy",
+    "tree",
+    "branch",
+    "bucket",
+    "audience",
+    "purpose",
+    "challenge",
+    "expiry"
+  ]
+}

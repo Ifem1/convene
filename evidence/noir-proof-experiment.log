@@ -1,0 +1,4 @@
+Scheme is: ultra_honk, num threads: 3 (mem: 4.90 MiB)
+CircuitProve: Proving key computed in 10 ms (mem: 11.58 MiB)
+WARNING: computing verification key while proving. Pass in a precomputed vk for better performance. (mem: 11.71 MiB)
+HTTP request failed for http://crs.aztec-labs.com/g1_compressed.dat: Could not establish connection (after 3 attempts)

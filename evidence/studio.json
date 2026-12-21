@@ -1,0 +1,40 @@
+{
+  "browser": "156.0.8078.79",
+  "requests": [
+    "/studio.html",
+    "/styles.css",
+    "/studio.css",
+    "/studio.js",
+    "/fonts/dm-sans-latin.woff2",
+    "/fonts/dm-serif-regular-latin.woff2",
+    "/fonts/dm-serif-italic-latin.woff2",
+    "/records.json",
+    "/prover.js",
+    "/g1.bin",
+    "/g2.bin",
+    "/relations.json",
+    "/barretenberg-QHL2KO6R.js",
+    "/noirc_abi_wasm_bg.wasm",
+    "/acvm_js_bg.wasm"
+  ],
+  "results": [
+    {
+      "scenario": "success",
+      "result": "29 of 29 proof records verified locally."
+    },
+    {
+      "scenario": "cascade",
+      "result": "20 of 20 proof records verified locally."
+    },
+    {
+      "scenario": "withheld",
+      "result": "21 of 21 proof records verified locally."
+    },
+    {
+      "scenario": "worst",
+      "result": "44 of 44 proof records verified locally."
+    }
+  ],
+  "errors": [],
+  "cleanContextRecovery": true
+}

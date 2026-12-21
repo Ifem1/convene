@@ -1,0 +1,11 @@
+Compiling 1 files with Solc 0.8.27
+Solc 0.8.27 finished in 1.90s
+Compiler run successful!
+
+Ran 3 tests for test/Verifier.t.sol:ExperimentalVerifierTest
+[PASS] testChangedProofFails() (gas: 532736)
+[PASS] testEachChangedPublicInputFails() (gas: 4545148)
+[PASS] testValidSyntheticProof() (gas: 2721868)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 20.91ms (18.43ms CPU time)
+
+Ran 1 test suite in 25.77ms (20.91ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

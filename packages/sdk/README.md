@@ -1,0 +1,5 @@
+# Local encrypted backup primitive
+
+`src/note-backup.js` encrypts opaque bytes with Web Crypto using PBKDF2-HMAC-SHA-256 (600,000 iterations, random 128-bit salt) and AES-256-GCM (random 96-bit IV, 128-bit tag). It authenticates version and algorithm metadata and rejects unsupported parameters and oversized inputs. Import authenticates before returning bytes. No network call, persistent storage or logging is performed by this module.
+
+This is not yet a note format, a browser recovery workflow, or evidence that a user can recover an actual entitlement. Node tests and a synthetic Chromium-to-Node interoperability check pass. Other browsers, usability, and mobile latency remain untested. A 12-character minimum does not guarantee a strong passphrase: users need a unique high-entropy passphrase stored separately. A compromised client can see plaintext; JavaScript cannot guarantee erasure of all copies or strings. Lost credentials cannot be recovered. Require independent review before handling real secrets.

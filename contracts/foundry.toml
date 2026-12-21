@@ -1,0 +1,12 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["../node_modules"]
+remappings = ["solady/=../node_modules/solady/src/", "poseidon2-evm/=../node_modules/poseidon2-evm/"]
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 100
+via_ir = false
+fs_permissions = [{access = "read", path = "./fixtures"}]

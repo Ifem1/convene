@@ -1,0 +1,11 @@
+Ran 2 tests for test/Protocol.t.sol:VerifierTest
+[PASS] testBrowserProof() (gas: 2250136)
+[PASS] testPublicFieldMutations() (gas: 45587299)
+    ├─ emit Measurement(name: "enroll0", gas: 2292584 [2.292e6])
+    ├─ emit Measurement(name: "consent", gas: 2235345 [2.235e6])
+    ├─ emit Measurement(name: "d0-0", gas: 2243732 [2.243e6])
+    ├─ emit Measurement(name: "reclaim", gas: 2237453 [2.237e6])
+    ├─ emit Measurement(name: "launch0", gas: 2241762 [2.241e6])
+    ├─ emit Measurement(name: "disclose", gas: 2241602 [2.241e6])
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 189.79ms (219.66ms CPU time)
+Ran 1 test suite in 247.91ms (189.79ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

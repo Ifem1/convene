@@ -1,0 +1,11 @@
+No files changed, compilation skipped
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 4 tests for test/Protocol.t.sol:ProtocolForkTest
+[PASS] testAll36Decisions() (gas: 112812310)
+[PASS] testCascade() (gas: 52054164)
+[PASS] testIntegratedPortal() (gas: 84245857)
+[PASS] testWithheldProofCancelAll() (gas: 59226551)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 19.74s (12.41s CPU time)
+
+Ran 1 test suite in 19.75s (19.74s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

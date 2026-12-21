@@ -1,0 +1,8 @@
+Scheme is: ultra_honk, num threads: 3 (mem: 4.90 MiB)
+CircuitProve: Proving key computed in 11 ms (mem: 11.46 MiB)
+WARNING: computing verification key while proving. Pass in a precomputed vk for better performance. (mem: 11.59 MiB)
+Proof verified successfully (mem: 34.86 MiB)
+Public inputs saved to "/workspace/convene-tools/noir-proof-experiment/public_inputs" (mem: 34.86 MiB)
+Proof saved to "/workspace/convene-tools/noir-proof-experiment/proof" (mem: 34.86 MiB)
+VK saved to "/workspace/convene-tools/noir-proof-experiment/vk" (mem: 34.86 MiB)
+VK Hash saved to "/workspace/convene-tools/noir-proof-experiment/vk_hash" (mem: 34.86 MiB)

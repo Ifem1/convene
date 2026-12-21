@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Convene · Launch studio</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/studio.css">
+<script type="module" src="/studio.js"></script></head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="wrap header"><a class="brand" href="/" aria-label="Convene home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>convene.</a><span class="network">BSC TESTNET&nbsp; / &nbsp;97</span></header>
+<main class="wrap" id="workspace">
+<section class="banner">
+<div><div class="label"><i></i> LOCAL PROOF STUDIO</div><h1>Launch <em>together.</em></h1>
+<p>Explore a coordinated launch with eight seats. Generate proofs on this device or check the recorded fork run.</p></div>
+<div class="motif" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✳</b></div>
+</section>
+<div class="alert"><strong>Synthetic data only.</strong> No live contracts or deposits. The fork uses test balances and simulated time. Never enter an actual wallet secret.</div>
+<nav aria-label="Studio" class="tabs">
+<a href="#round">Round</a><a href="#create">Design terms</a><a href="#participate">Private note</a><a href="#verify">Verify proofs</a>
+</nav>
+<section id="round" class="panel">
+<div><div class="label">01 &nbsp; / &nbsp; FORK EVIDENCE</div><h2>Convene Pilot</h2><p>Two liquidity providers, one builder, two supporters and three legacy seats. A new provider funded the departing member’s seat on identical terms.</p>
+<div class="seats" role="img" aria-label="Two liquidity, one builder, two supporters and three legacy seats"><span>L</span><span>L</span><span>B</span><span>S</span><span>S</span><span>M</span><span>M</span><span>M</span></div>
+<p class="muted">Eight commitments can belong to fewer than eight people. A unique replacement refund can identify its recipient.</p>
+<a class="primary" href="#verify">Check the proof records →</a></div>
+<div class="paper"><div class="label">TESTNET FORK &nbsp; / &nbsp; 149851150</div>
+<h3>Settlement record</h3>
+<dl><dt>Native pool liquidity</dt><dd>10 tBNB</dd><dt>Tokens in the pool</dt><dd>500,000 CVP</dd><dt>Claim reserve</dt><dd>500,000 CVP</dd><dt>Allocation per seat</dt><dd>62,500 CVP</dd><dt>Legacy custody</dt><dd>3 WBNB locked</dd><dt>Replacement refund</dt><dd>2 tBNB</dd><dt>Unused note refund</dt><dd>2 tBNB</dd></dl>
+<details><summary>Contract addresses on this fork</summary><p>Launcher <code>0xF2d56940EAf6D7B643a213c5c175DE44c1B0f4B4</code></p><p>Pool <code>0xC85c869fbE7de66716c77533ab03A35782653777</code></p><p>Token <code>0x948993af7121aA6a47CD5B37F00c634371F87777</code></p></details>
+<a href="/fork.txt" class="under">Read the filtered Foundry trace →</a></div>
+</section>
+<section id="create" class="panel" hidden>
+<div><div class="label">02 &nbsp; / &nbsp; DRAFT</div><h2>Set public terms</h2><p>Choose fixed units and role requirements. The calculation assumes all planned seats clear. Actual launch also requires live Portal checks, valid proofs and sufficient eligible commitments.</p>
+<form id="composer">
+<div class="pair"><label>Native unit · tBNB<input name="unit" inputmode="decimal" value="2" required></label><label>Tokens per native seat<input name="allocation" inputmode="decimal" value="62500" required></label></div>
+<div class="pair"><label>Native seats<input type="number" min="3" max="8" name="native" value="5" required></label><label>Legacy seats<input type="number" min="0" max="5" name="legacy" value="3" required></label></div>
+<div class="pair"><label>Legacy unit<input name="unitLegacy" inputmode="decimal" value="1" required></label><label>Tokens per legacy unit<input name="conversion" inputmode="decimal" value="62500" required></label></div>
+<div class="pair"><label>Minimum liquidity seats<input name="lp" type="number" min="0" max="8" value="2" required></label><label>Minimum builders<input name="builders" type="number" min="0" max="8" value="1" required></label></div>
+<button class="primary">Calculate distribution</button></form></div>
+<div class="paper"><div class="label">FIXED SUPPLY &nbsp; / &nbsp; 1,000,000</div><h3>Allocation preview</h3><output id="calculation" aria-live="polite"></output><p>Legacy assets never count as liquidity. Accepted principal locks on launch. A failed launch leaves principal refundable after cancellation.</p><p>Trading tax is 3% on buys and 5% on sells for 30 days. No creator buy, participation fee or relay fee. A salt conflict can prevent launch.</p></div>
+</section>
+<section id="participate" class="panel" hidden>
+<div><div class="label">03 &nbsp; / &nbsp; ON THIS DEVICE</div><h2>A private seat</h2><p>Try the decision for a synthetic supporter in the eight-seat round. The same private thresholds apply on every pass. Each seat counts itself.</p>
+<form id="note"><fieldset><legend>My minimum active seats</legend>
+<div class="pair"><label>Liquidity<input name="lp" type="number" min="0" max="8" value="2" required></label>
+<label>Builders<input name="builders" type="number" min="0" max="8" value="1" required></label>
+<label>Supporters<input name="supporters" type="number" min="0" max="8" value="0" required></label>
+<label>Legacy<input name="legacy" type="number" min="0" max="8" value="0" required></label></div>
+<label>Minimum aggregate quote · tBNB<input name="minimum" value="0" inputmode="decimal" required></label></fieldset>
+<button class="primary" id="generate">Create note &amp; prove</button></form>
+<p class="muted">First use downloads the proof software and public setup data. This example uses a fresh local commitment. It cannot join the recorded fork.</p></div>
+<div class="paper"><div class="label">LOCAL RESULT</div><h3>Decision proof</h3><output id="decision" role="status">The public counts are 2, 1, 2 and 3. The quote is 10 tBNB. Your exact thresholds stay in this tab.</output>
+<p>Observers see a yes or no result. If two builders were enough and one fails, an observer who knows the other conditions may infer a minimum of two.</p>
+<details id="backup"><summary>Save or restore an encrypted note</summary><p>Store the file and a strong, unique passphrase separately. If either is lost, no operator can restore your note. Reloading clears this tab.</p>
+<label>Passphrase · at least 12 characters<input autocomplete="off" type="password" id="password"></label>
+<button id="save" class="secondary" disabled>Save encrypted file</button>
+<label>Restore from file<input type="file" id="restore" accept=".json"></label><output id="recovery" role="status"></output></details></div>
+</section>
+<section id="verify" class="panel" hidden>
+<div><div class="label">04 &nbsp; / &nbsp; INDEPENDENT CHECK</div><h2>Verify the proofs</h2><p>Choose a transcript. Your browser checks each saved proof against its verification key, including exact negative decisions. The contract tests separately check the order of operations and balances.</p>
+<label>Evidence set<select id="trace"><option value="success">Launch, replacement &amp; claims</option><option value="cascade">Missing liquidity provider</option><option value="withheld">Withheld decision &amp; refunds</option><option value="worst">Eight removal passes</option></select></label>
+<p id="scenario"></p><button id="check" class="primary">Verify on this device</button>
+<p class="muted">These records are synthetic. A valid proof alone does not establish chain inclusion, finality or a participant’s identity.</p></div>
+<div class="paper"><div class="label">PROOF VERIFICATION</div><h3 id="progress-title">Ready to check</h3><progress id="progress" value="0" max="1" aria-label="Proof verification progress"></progress><output id="progress-text" role="status">No proof has been checked in this session.</output><div id="checks"></div>
+<details><summary>What can a claim reveal?</summary><p>The round, outcome root, payment class, asset, amount, recipient, fee, expiry and spend marker are public. The proof excludes the slot and funding reference. Timing, reused wallets and a small class can still reveal links.</p></details>
+<a class="under" href="/manifest.json">View the public input manifest →</a></div>
+</section>
+</main><footer class="wrap studio-footer">Convene &nbsp; / &nbsp; Testnet research &nbsp; · &nbsp; No independent audit <a href="/">Back to the overview ↑</a></footer>
+</body></html>

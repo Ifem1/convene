@@ -1,0 +1,31 @@
+Compiling 67 files with Solc 0.8.26
+Solc 0.8.26 finished in 15.10s
+Compiler run successful!
+
+Ran 4 tests for test/launcher/MintLauncher.BSCTest.fork.t.sol:MintLauncherBSCTestForkTest
+[FAIL: next call did not revert as expected] test_01_mint_anUnopenedFactoryCannotCreateLaunchers() (block: 149840298) (gas: 23917138)
+[PASS] test_02_mint_fullJourney() (gas: 132531449)
+[PASS] test_03_mint_refundWhenTheTargetIsMissed() (gas: 70133958)
+[PASS] test_04_mint_aLauncherLaunchesOnlyOnce() (gas: 77097511)
+Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 19.85s (15.66s CPU time)
+
+Ran 4 tests for test/launcher-vault/Crowd.BSCTest.fork.t.sol:CrowdBSCTestForkTest
+[PASS] test_05_crowd_launcherFactoryAloneCoversTheLaunch() (gas: 49759846)
+[FAIL: next call did not revert as expected] test_05b_crowd_disabledLauncherFactoryStaysBlocked() (block: 149840298) (gas: 35796993)
+[PASS] test_06_crowd_fullJourney_launchTradingAndEveryClaim() (gas: 28085445)
+[PASS] test_07_crowd_theVaultFactoryRefusesAStrangerLauncher() (gas: 78880806)
+Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 21.70s (18.26s CPU time)
+
+Ran 2 test suites in 21.71s (41.55s CPU time): 6 tests passed, 2 failed, 0 skipped (8 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/launcher-vault/Crowd.BSCTest.fork.t.sol:CrowdBSCTestForkTest
+[FAIL: next call did not revert as expected] test_05b_crowd_disabledLauncherFactoryStaysBlocked() (block: 149840298) (gas: 35796993)
+
+Encountered 1 failing test in test/launcher/MintLauncher.BSCTest.fork.t.sol:MintLauncherBSCTestForkTest
+[FAIL: next call did not revert as expected] test_01_mint_anUnopenedFactoryCannotCreateLaunchers() (block: 149840298) (gas: 23917138)
+
+Encountered a total of 2 failing tests, 6 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

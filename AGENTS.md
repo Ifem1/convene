@@ -1,0 +1,3 @@
+# Project guidance
+
+Read `PRD.md`, `CHECKPOINT.md`, and `REPORT.md` before changing the project. Treat the PRD's privacy, funded-inventory and atomicity requirements as hard requirements. Do not present the synthetic reference solver as a proof system or use it to authorize funds. Blockchain writes are permitted on BSC Testnet (chain ID 97) only. Never fabricate evidence, claim testnet deployment without receipts, or use participant secrets in logs, test fixtures or server APIs. Preserve existing work and update the checkpoint and evidence matrix when work progresses. Run `npm test` for the current reference model.

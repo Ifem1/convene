@@ -1,0 +1,5 @@
+Compiling 3 files with Solc 0.8.27
+Solc 0.8.27 finished in 13.81s
+Compiler run successful!
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+Error: server returned an error response: error code -32000: missing trie node

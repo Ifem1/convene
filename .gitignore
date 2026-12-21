@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+
+dist/
+
+# Generated circuit witnesses may contain private data.
+circuits/**/target/
+circuits/**/Prover.toml
+circuits/**/evm/out/
+circuits/**/evm/cache/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+evidence/video/page@*.webm

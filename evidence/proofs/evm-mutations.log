@@ -1,0 +1,10 @@
+Compiling 3 files with Solc 0.8.27
+Solc 0.8.27 finished in 14.26s
+Compiler run successful!
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 1 test for test/Protocol.t.sol:VerifierTest
+[PASS] testPublicFieldMutations() (gas: 45586579)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 164.49ms (146.45ms CPU time)
+
+Ran 1 test suite in 183.39ms (164.49ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

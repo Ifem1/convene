@@ -1,0 +1,18 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 5.04s
+Compiler run successful!
+
+Ran 1 test for test/launcher/FactoryGate.BSCTest.fork.t.sol:FactoryGateBSCTestExperiment
+[PASS] test_unenabledFactoryCreationAndPausedLaunch() (gas: 44186431)
+Logs:
+  fork block 149840672
+  factory enabled false
+  factory multiplier 10000
+  newLauncher returned 0xD6AF2e890b4c957825Af0158C2C6483534db0B6b
+  contribution succeeded true
+  0x
+  launcher launched true
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 12.56s (9.24s CPU time)
+
+Ran 1 test suite in 12.56s (12.56s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
