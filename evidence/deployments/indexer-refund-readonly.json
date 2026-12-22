@@ -1,0 +1,14 @@
+{
+  "chainId": 97,
+  "anchor": {
+    "number": 149947937,
+    "hash": "0xd45cad5b8ee8799173086d52937f3a4b452a9e357608e2e1c481fe762686a504"
+  },
+  "result": {
+    "added": 1,
+    "removed": 0,
+    "tip": 149947938
+  },
+  "publicLogCount": 1,
+  "refundTransactionFound": true
+}

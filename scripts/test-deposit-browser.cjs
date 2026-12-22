@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
+(async()=>{const root=path.resolve('dist'),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true}),errors=[];
+ try{const ctx=await browser.newContext({viewport:{width:390,height:844}});await ctx.route('**/*',route=>{const req=route.request(),url=new URL(req.url()),file=path.resolve(root,'.'+url.pathname);if(url.origin!=='https://convene.test'||url.search||req.method()!=='GET'||!file.startsWith(root+path.sep)||!fs.existsSync(file)){errors.push('unexpected request');return route.abort()}return route.fulfill({path:file})});
+ const page=await ctx.newPage();page.on('pageerror',()=>errors.push('page error'));await page.goto('https://convene.test/deposit.html');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await page.locator('#fund').isDisabled(),true);
+ await page.selectOption('#source','restore');assert(await page.locator('#existing-note-field').isVisible());assert(await page.locator('#conditions').isHidden());
+ await page.selectOption('#source','new');await page.locator('#manifest').setInputFiles({name:'manifest.json',mimeType:'application/json',buffer:Buffer.from('{"chainId":56}')});await page.fill('#password','synthetic passphrase');await page.locator('#create').click();
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('No transaction was sent'));
+ assert.equal(await page.locator('#password').inputValue(),'');assert.equal(await page.locator('#fund').isDisabled(),true);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ fs.writeFileSync('evidence/deposit-browser.json',JSON.stringify({browser:browser.version(),errors,wrongChainRejected:true,restoreControlsVisible:true},null,2)+'\n');console.log('PASS: mobile deposit screen, restore controls, wrong-chain manifest');await ctx.close();
+ }finally{await browser.close()}})().catch(()=>{console.error('Deposit browser test failed');process.exitCode=1});

@@ -1,0 +1,12 @@
+{
+  "chainId": 97,
+  "launcher": "0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4",
+  "snapshotBlock": 149974351,
+  "snapshotHash": "0x55e44fa283d826603566c7a28a3a85f49e4a3a0e8ac57c25c9b6c38ded261fe2",
+  "phase": 5,
+  "principal": "0",
+  "balance": "0",
+  "refundHash": "0x05bba9f146e4b81f92f47afb0a682de0b054f59fbc9233f0e0c5b04fd4812ae0",
+  "refundWei": "1000000000000000",
+  "fundingMarkerConsumed": true
+}

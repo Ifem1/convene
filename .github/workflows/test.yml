@@ -32,6 +32,14 @@ jobs:
           export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           node scripts/test-proof-browser.cjs
           node scripts/test-studio.cjs
+          node scripts/test-recovery-browser.cjs
+          node scripts/test-deposit-browser.cjs
+          node scripts/test-credential-browser.cjs
+          node scripts/test-disclosure-browser.cjs
+          node scripts/test-replace-browser.cjs
+          node scripts/test-create-browser.cjs
+          node scripts/test-salt-browser.cjs
+          node scripts/test-manage-browser.cjs
           node scripts/test-browser-journey.cjs
       - run: forge test --root contracts --match-contract VerifierTest -vv
       - run: forge test --root circuits/experiments/threshold_decision/evm -vv

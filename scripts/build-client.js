@@ -50,3 +50,21 @@ await copyFile('circuits/protocol/public-inputs.json','dist/manifest.json');
 await copyFile('evidence/flap-convene-149851150.log','dist/fork.txt');
 
 await build({entryPoints:['apps/client/studio.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',define:{RECORDS_HASH:JSON.stringify(sha(JSON.stringify({sets,records})))},minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/recovery.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/deposit.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/credential.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/verify-disclosure.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/replace.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await copyFile('evidence/deployments/testnet-cancellation-manifest.json','dist/cancellation-manifest.json');
+
+await build({entryPoints:['apps/client/create.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/manage.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});
+
+await build({entryPoints:['apps/client/salt-worker.js'],bundle:true,format:'esm',target:'es2023',outdir:'dist',minify:true,legalComments:'external'});

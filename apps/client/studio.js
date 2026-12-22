@@ -2,7 +2,7 @@ import {parseEther,formatEther} from 'ethers';
 import {createNote,backupNote,restoreNote,condition,rights} from '../../packages/sdk/src/notes.js';
 import {decision} from '../../packages/sdk/src/protocol.js';
 const el=id=>document.getElementById(id);
-const tabs=[...document.querySelectorAll('.tabs a')];
+const tabs=[...document.querySelectorAll('.tabs a[href^="#"]')];
 function page(){
   const selected=tabs.find(x=>x.hash===location.hash)||tabs[0];
   for(const tab of tabs){

@@ -1,0 +1,84 @@
+import {getAddress,keccak256,toUtf8Bytes} from 'ethers';
+import {readRound} from '../../packages/sdk/src/snapshot.js';
+import {restoreNote,F} from '../../packages/sdk/src/notes.js';
+import {reclaim,redeem,enrollment,decision,disclose} from '../../packages/sdk/src/protocol.js';
+import {connectWallet,transactionForProof,submitDirect} from '../../packages/sdk/src/transactions.js';
+import {disclosureReceipt} from '../../packages/sdk/src/disclosure.js';
+import abi from '../../contracts/Convene.abi.json' with {type:'json'};
+const el=id=>document.getElementById(id);
+let prepared,busy=false;
+let disclosure;
+const clear=()=>{prepared=undefined;disclosure=undefined;el('send').disabled=true;el('download-proof').hidden=true;el('details').replaceChildren();};
+for(const id of ['manifest','note','passphrase','kind','recipient','credentials','role','credential-expiry','slot','purpose','challenge','displaced'])el(id).addEventListener('input',clear);
+function showFields(){const kind=el('kind').value,enrolling=kind==='enroll',deciding=kind==='decision',disclosing=kind==='disclose';el('disclosure-fields').hidden=!disclosing;el('purpose').required=disclosing;el('challenge').required=disclosing;el('recipient-label').textContent=disclosing?'Disclosure recipient':'Receiving address';el('credential-fields').hidden=!enrolling;el('credentials').required=enrolling;el('credential-expiry').required=enrolling;el('slot-field').hidden=!deciding;el('slot').required=deciding;el('recipient-field').hidden=enrolling||deciding;el('recipient').required=!enrolling&&!deciding;}
+el('kind').addEventListener('change',showFields);showFields();
+async function jsonFile(file,max){if(!file||file.size>max)throw Error('Invalid file');return JSON.parse(await file.text());}
+function details(rows){el('details').replaceChildren();for(const [name,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;el('details').append(dt,dd);}}
+function prove(kind,params){return new Promise((resolve,reject)=>{
+ const worker=new Worker('/prover.js',{type:'module'}),timer=setTimeout(()=>{worker.terminate();reject(Error('Proof timed out'));},120000);
+ worker.onerror=()=>{clearTimeout(timer);worker.terminate();reject(Error('Proof failed'));};
+ worker.onmessage=({data})=>{clearTimeout(timer);worker.terminate();data.error?reject(Error('Proof failed')):resolve(data);};
+ worker.postMessage({kind,params});
+});}
+el('recover-form').onsubmit=async event=>{
+ event.preventDefault();if(busy)return;busy=true;clear();for(const control of el('recover-form').elements)control.disabled=true;
+ try{
+  const manifest=await jsonFile(el('manifest').files[0],250000),envelope=await jsonFile(el('note').files[0],140000);
+  if(manifest.chainId!==97)throw Error('Manifest is for another chain');
+  const choice=el('kind').value,recipient=['enroll','decision'].includes(choice)?null:getAddress(el('recipient').value.trim());
+  el('status').textContent='Connecting wallet and checking public round data…';
+  const wallet=await connectWallet(window.ethereum);
+  const snapshot=await readRound(wallet.provider,abi,manifest.launcher,manifest);
+  const note=await restoreNote(envelope,el('passphrase').value,snapshot.policy);el('passphrase').value='';
+  if(choice==='unused' && snapshot.phase!==5 && snapshot.timestamp<snapshot.cutoff)throw Error('Unenrolled refunds are not available yet');
+  const expiry=snapshot.timestamp+3600n,kind=choice==='enroll'?'enroll':choice==='decision'?'decision':choice==='disclose'?'disclose':choice==='unused'?'reclaim':'redeem';
+  let params;
+  if(kind==='enroll'){
+    if(snapshot.phase!==0||snapshot.timestamp<snapshot.enrollment||snapshot.timestamp>=snapshot.cutoff)throw Error('Enrollment is closed');
+    const credentialList=await jsonFile(el('credentials').files[0],10000);
+    if(!Array.isArray(credentialList)||credentialList.length<1||credentialList.length>16||!credentialList.every(x=>typeof x==='string'&&/^(0|[1-9][0-9]{0,76})$/.test(x)))throw Error('Invalid credential snapshot');
+    const credentialExpiry=el('credential-expiry').value;
+    if(!/^[1-9][0-9]{0,19}$/.test(credentialExpiry))throw Error('Invalid credential expiry');
+    params=enrollment(snapshot,note,Number(el('role').value),BigInt(credentialExpiry),credentialList.map(BigInt));
+  }else if(kind==='disclose'){
+    const purpose=el('purpose').value.trim(),challenge=el('challenge').value.trim();
+    if(!purpose||!/^0x[0-9a-fA-F]{64}$/.test(challenge))throw Error('Invalid disclosure scope');
+    const purposeField=BigInt(keccak256(toUtf8Bytes(purpose)))%F,challengeField=BigInt(challenge)%F;
+    params=disclose(snapshot,note,{audience:BigInt(recipient),purpose:purposeField,challenge:challengeField,expiry},el('displaced').checked);
+  }else if(kind==='decision'){
+    if(snapshot.phase!==1&&snapshot.phase!==2)throw Error('Clearing is not active');
+    params=decision(snapshot,note,Number(el('slot').value));
+  }else params=kind==='reclaim'?reclaim(snapshot,note,recipient,expiry):redeem(snapshot,note,recipient,expiry,choice==='departed');
+  if(kind==='redeem' && Boolean(params.branch)!==(choice==='allocation'))throw Error('This note does not match the chosen action');
+  el('status').textContent='Generating and verifying the proof on this device…';
+  const result=await prove(kind,params);
+  if(kind==='disclose'){
+    disclosure=disclosureReceipt(params,result,{launcher:manifest.launcher,audience:recipient,purpose:el('purpose').value.trim(),challenge:el('challenge').value.trim(),expiry});
+    details([['Network','BNB Smart Chain Testnet (97)'],['Launcher',manifest.launcher],['Recipient',recipient],['Purpose',disclosure.purpose],['Expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()]]);
+    el('status').textContent='Non-spending proof verified locally. Copies cannot be revoked.';el('download-proof').hidden=false;return;
+  }
+  const tx=transactionForProof(kind,params,result,manifest.launcher);
+  prepared={tx,wallet,manifest,snapshot,kind,params};
+  const common=[['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Snapshot block',snapshot.height.toString()],['Wallet sender',wallet.address]];
+  const action=kind==='enroll'?[['Action','Enroll funded note'],['Public role',['Liquidity','Builder','Supporter','Legacy holder'][params.role]],['Public slot',String(params.slot)],['Credential uniqueness marker',String(params.unique)]]:kind==='decision'?[['Action','Submit clearing decision'],['Public slot',String(params.slot)],['Public pass',String(params.pass)],['Public result',params.result?'Stay':'Leave']]:[['Recipient',recipient],['Asset',params.asset===0n?'tBNB':getAddress('0x'+params.asset.toString(16).padStart(40,'0'))],['Amount in base units',params.amount.toString()],['Relay fee','0'],['Proof expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()]];
+  details([...common,...action]);
+  el('status').textContent='Proof verified locally. Review the details before submitting.';el('send').disabled=false;
+ }catch(error){el('status').textContent='Could not prepare this request. Check the files, passphrase, action, wallet network and deployment. No transaction was sent.';}
+ finally{el('passphrase').value='';for(const control of el('recover-form').elements)control.disabled=false;busy=false;}
+};
+el('send').onclick=async()=>{
+ if(busy||!prepared)return;busy=true;el('send').disabled=true;
+ const item=prepared;prepared=undefined;
+ try{
+  const current=await readRound(item.wallet.provider,abi,item.manifest.launcher,item.manifest);
+  if(current.policy!==item.snapshot.policy||current.phase!==item.snapshot.phase||current.outcome!==item.snapshot.outcome||current.roots[item.params.bucket]!==item.snapshot.roots[item.params.bucket]||(item.kind==='enroll'&&(current.issuerRoot!==item.snapshot.issuerRoot||current.seats.length!==item.snapshot.seats.length))||(item.kind==='decision'&&(current.frozen!==item.snapshot.frozen||current.mask!==item.snapshot.mask||current.pass!==item.snapshot.pass||current.answered!==item.snapshot.answered)))throw Error('Round changed');
+  await submitDirect(item.wallet,item.tx,{onUpdate:update=>{
+    const labels={awaiting_signature:'Review the transaction in your wallet.',pending:'Pending. Waiting for confirmations.',confirmed:'Confirmed at the requested depth. Reorganizations remain possible.',orphaned:'The confirming block changed. Check the chain before retrying.',reverted:'The transaction reverted.'};
+    el('status').textContent=labels[update.state]??'Checking transaction…';
+    if(update.hash)details([['Transaction hash',update.hash],['Launcher',item.tx.to],...(['enroll','decision'].includes(item.kind)?[['Public slot',String(item.params.slot)]]:[['Recipient',getAddress('0x'+item.params.recipient.toString(16).padStart(40,'0'))]])]);
+  }});
+ }catch{el('status').textContent='The request was not confirmed. Check your wallet and transaction history before retrying.';}
+ finally{busy=false;}
+};
+
+el('download-proof').onclick=()=>{if(!disclosure)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(disclosure)],{type:'application/json'}));link.download='convene-disclosure.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);};

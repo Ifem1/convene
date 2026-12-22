@@ -14,5 +14,8 @@ test('relay HTTP boundary limits request size, rejects extras through validation
     assert.equal((await fetch(base+'/v1/relay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({x:'x'.repeat(100)})})).status,413);
     assert.equal((await fetch(base+'/v1/relay?secret=x',{method:'POST'})).status,404);
     assert.equal((await fetch(base+'/health',{headers:{origin:'https://other.test'}})).status,403);
+    const preflight=await fetch(base+'/v1/relay',{method:'OPTIONS',headers:{origin:'https://convene.test','access-control-request-method':'POST','access-control-request-headers':'content-type'}});
+    assert.equal(preflight.status,204);assert.equal(preflight.headers.get('access-control-allow-origin'),'https://convene.test');
+    assert.equal((await fetch(base+'/v1/relay',{method:'OPTIONS',headers:{origin:'https://convene.test','access-control-request-method':'POST','access-control-request-headers':'authorization'}})).status,403);
   }finally{await new Promise(resolve=>server.close(resolve));}
 });

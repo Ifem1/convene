@@ -1,0 +1,13 @@
+// Read-only validation of synthetic public transactions. No witness data.
+import {readFile,writeFile} from 'node:fs/promises';import {JsonRpcProvider,Contract,Interface,getAddress} from 'ethers';import abi from '../contracts/Convene.abi.json' with {type:'json'};
+const p=new JsonRpcProvider(process.env.CONVENE_TESTNET_RPC??'http://127.0.0.1:18549',97,{staticNetwork:true,cacheTimeout:-1});if(await p.send('eth_chainId',[])!=='0x61')throw Error('Wrong network');
+const evidence=JSON.parse(await readFile('evidence/deployments/testnet-replacement-abort.json'));if(!evidence.completed||evidence.chainId!==97)throw Error('Journey incomplete');
+const address=getAddress(evidence.launcher),round=new Contract(address,abi,p),iface=new Interface(abi),events=[],confirmed=[];
+for(const tx of evidence.transactions){const r=await p.getTransactionReceipt(tx.hash);if(!r||r.status!==1)throw Error('Receipt unavailable');const b=await p.getBlock(r.blockNumber);if(!b||b.hash!==r.blockHash)throw Error('Receipt orphaned');confirmed.push({name:tx.name,hash:tx.hash,block:r.blockNumber,blockHash:r.blockHash});for(const l of r.logs)if(getAddress(l.address)===address){try{const e=iface.parseLog(l);if(e)events.push(e)}catch{}}}
+const [phase,size,rotations,principal,balance,seat0,answered]=await Promise.all([round.phase(),round.size(),round.rotations(),round.principal(0),p.getBalance(address),round.seats(0),round.answered()]);
+if(phase!==5n||size!==3n||rotations!==1n||principal!==0n||balance!==0n||seat0.revision!==1n)throw Error('Final round state mismatch');
+const paid=events.filter(x=>x.name==='Paid'),decisions=events.filter(x=>x.name==='Decision'),reassigned=events.filter(x=>x.name==='Rotated');
+if(paid.length!==4||decisions.length!==2||reassigned.length!==1||answered!==3n||paid.some(x=>x.args.amount!==1000000000000000n||x.args.asset!=='0x0000000000000000000000000000000000000000'))throw Error('Event conservation mismatch');
+const markers=paid.map(x=>x.args.marker);if(new Set(markers.map(String)).size!==4||(await Promise.all(markers.map(x=>round.spent(x)))).some(x=>!x))throw Error('Refund markers mismatch');
+const result={chainId:97,launcher:address,phase:Number(phase),seats:Number(size),rotations:Number(rotations),decisionCount:decisions.length,refundCount:paid.length,totalRefundedWei:String(paid.reduce((x,e)=>x+e.args.amount,0n)),principal:String(principal),balance:String(balance),sameHost:true,transactions:confirmed};
+await writeFile('evidence/deployments/testnet-replacement-abort-verified.json',JSON.stringify(result,null,2)+'\n');console.log('PASS: canonical receipts, replacement, withheld-proof cancellation and four refunds');p.destroy();

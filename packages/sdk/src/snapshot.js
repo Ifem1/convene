@@ -19,11 +19,23 @@ export async function readRound(provider,abi,launcher,pins,depth=12){
   }
   if(getAddress(pins.launcher)!==round.target||getAddress(pins.factory)!==await portal.getLauncher(launcher,{blockTag})) throw Error('Unregistered launcher');
   await Promise.all([pin(PORTAL),pin(pins.factory),pin(round.target)]);
-  const [policy,creator,config,phase,mask,answered,pass,frozen,issuerRoot,outcome,token,size,rotations,hasher,factory]=await Promise.all(
-    ['policy','creator','config','phase','mask','answered','pass','frozen','issuerRoot','outcome','token','size','rotations','hasher','factory'].map(fn=>get(fn)));
+  // The Portal is a proxy: checking only its runtime does not pin its implementation.
+  const slot='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+  const implementationWord=await provider.getStorage(PORTAL,slot,blockTag);
+  if(!/^0x[0-9a-fA-F]{64}$/.test(implementationWord))throw Error('Invalid Portal implementation slot');
+  const implementation=getAddress('0x'+implementationWord.slice(-40));
+  if(implementation!==getAddress(pins.portalImplementation))throw Error('Portal implementation changed');
+  await pin(implementation);
+  const factoryContract=new Contract(getAddress(pins.factory),['function implementation() view returns(address)'],provider);
+  const roundImplementation=await factoryContract.implementation({blockTag});
+  if(roundImplementation!==getAddress(pins.implementation))throw Error('Round implementation changed');
+  await pin(roundImplementation);
+  const [policy,creator,config,phase,mask,answered,pass,frozen,issuerRoot,outcome,token,size,rotations,hasher,factory,paused,pool,reserve,remaining,legacyLocked]=await Promise.all(
+    ['policy','creator','config','phase','mask','answered','pass','frozen','issuerRoot','outcome','token','size','rotations','hasher','factory','paused','pool','reserve','remaining','legacyLocked'].map(fn=>get(fn)));
   if(size>8n||rotations>8n||factory!==getAddress(pins.factory)||policy!==policyDomain(launcher,config,creator)||policy!==BigInt(pins.policy))throw Error('Unexpected policy');
   const all=(n,f)=>Promise.all(Array.from({length:Number(n)},(_,i)=>f(i)));
-  await Promise.all([pin(hasher),all(6,async i=>pin(await get('verifiers',i)))]);
+  if(!Array.isArray(pins.libraries)||pins.libraries.length!==13||new Set(pins.libraries.map(getAddress)).size!==13)throw Error('Incomplete verifier library pins');
+  await Promise.all([pin(hasher),all(6,async i=>pin(await get('verifiers',i))),...pins.libraries.map(pin)]);
   const roots=await all(2,b=>get('fundingRoot',b));
   const deposits=await all(2,async b=>{
     const count=await get('deposited',b);
@@ -40,10 +52,10 @@ export async function readRound(provider,abi,launcher,pins,depth=12){
     const [bucket,output]=await get('credits',i);
     return {bucket:Number(bucket),output};
   });
-  const {cutoff,unit,legacy,legacyUnit,allocation,conversion,batch}=config;
-  const snapshot={policy,launcher,creator,phase:Number(phase),mask:Number(mask),answered:Number(answered),pass:Number(pass),frozen,
+  const {issuer,trustee,authority,salt,meta,window,enrollment,cutoff,unit,legacy,legacyUnit,allocation,conversion,batch,minima,floor,name,symbol}=config;
+  const snapshot={policy,launcher,creator,paused,phase:Number(phase),mask:Number(mask),answered:Number(answered),pass:Number(pass),frozen,
     issuerRoot,outcome,token,roots,deposits,seats,credits,cutoff,unit,legacy,legacyUnit,allocation,conversion,batch:Number(batch),
-    height:blockTag,hash:block.hash,timestamp:BigInt(block.timestamp)};
+    issuer,trustee,authority,salt,meta,window,enrollment,minima:Array.from(minima,Number),floor,name,symbol,pool,reserve,remaining,legacyLocked,height:blockTag,hash:block.hash,timestamp:BigInt(block.timestamp)};
   if(phase>=4n)outcomeLeaves(snapshot);
   const latest=await provider.send('eth_getBlockByNumber',['0x'+blockTag.toString(16),false]);
   if(latest?.hash!==block.hash || await provider.send('eth_chainId',[])!=='0x61')throw Error('Snapshot orphaned');

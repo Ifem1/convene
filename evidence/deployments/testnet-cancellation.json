@@ -1,0 +1,61 @@
+{
+  "chainId": 97,
+  "scenario": "synthetic unenrolled funding and cancellation",
+  "transactions": [
+    {
+      "name": "fund synthetic issuer gas",
+      "hash": "0xf1271cae5e68737889615199b09319e57254b89fffde880e4aa5a76986d0fbaf",
+      "state": "confirmed",
+      "block": 149947503,
+      "blockHash": "0x1fce8ce3d24e8da922b1fdfd069767261d394767b9c92721ce857177573b2bb8",
+      "gasUsed": "21000"
+    },
+    {
+      "name": "portal registers launcher",
+      "hash": "0x82360e64477a56b180b6df533b36ff4bfd7321d297f45a2662712c94da1f4429",
+      "state": "confirmed",
+      "block": 149947509,
+      "blockHash": "0xa284bea408217bec0492fd7b2465a8adb3aa017a02a52cf46384835c2844249f",
+      "gasUsed": "694321"
+    },
+    {
+      "name": "issuer publishes credential root",
+      "hash": "0xfbacb11da422dae42cc34b2c81a979c241f84e2d6c003ff46653f449cbedbd2a",
+      "state": "confirmed",
+      "block": 149947523,
+      "blockHash": "0xbd791dcdcdd0fb79ca54bafe67b30340562f5be2439fa429f5656375df4966cc",
+      "gasUsed": "54684"
+    },
+    {
+      "name": "fund note",
+      "hash": "0x74af11606fa4210fe69e6322c23456cbb8fc5a878d007b9659861fa38a5d1309",
+      "state": "confirmed",
+      "block": 149947536,
+      "blockHash": "0xaa0edc7967d7a4de9ef2ebf9959cd4bb02b533cff452e5d5e7efcb7f8ccfb557",
+      "gasUsed": "591257"
+    },
+    {
+      "name": "permissionless cancellation",
+      "hash": "0xabaa844125481d5e0243406ad49143fdc21fb50fc2d15856531b1aa3bb6aaaed",
+      "state": "confirmed",
+      "block": 149947911,
+      "blockHash": "0x02ab8856475c970fe830554295a2c9a63cd816a51df07d93a2d3e3809d28eb47",
+      "gasUsed": "481177"
+    },
+    {
+      "name": "recover unenrolled funding",
+      "hash": "0x05bba9f146e4b81f92f47afb0a682de0b054f59fbc9233f0e0c5b04fd4812ae0",
+      "state": "confirmed",
+      "block": 149947938,
+      "blockHash": "0x8383d990e6a3221a859806808a055e9f76c89e576c0fe69c2231b40c63a6aa1d",
+      "gasUsed": "3511010"
+    }
+  ],
+  "launcher": "0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4",
+  "policy": "2260662463793324945160613725126652853593319592848742905744753821757154833177",
+  "enrollment": "1797936859",
+  "cutoff": "1797936919",
+  "fundingRoot": "6846546679033218434242993294494660476695912165314088641978103209988837069251",
+  "refundWei": "1000000000000000",
+  "completed": true
+}

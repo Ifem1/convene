@@ -1,0 +1,12 @@
+{
+  "chainId": 97,
+  "launcher": "0x382865c8E5DF169526Fa4915e3Ef5846dBc2729B",
+  "replacementTx": "0x5ded0746dcafd8f7a89bea16a20d791893a5c579d0dae066b5f2f52d08f37983",
+  "replacementBlock": 149973607,
+  "phase": 0,
+  "seats": 3,
+  "rotations": 1,
+  "slotVersion": 1,
+  "escrowWei": "4000000000000000",
+  "sameHost": true
+}

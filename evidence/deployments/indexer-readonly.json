@@ -1,0 +1,20 @@
+{
+  "chainId": 97,
+  "anchor": {
+    "number": 149944965,
+    "hash": "0xccc8f50f82463adf0abe930b2325dc1507592cedc249accda7866818b6d032ba"
+  },
+  "result": {
+    "added": 5,
+    "removed": 0,
+    "tip": 149944970
+  },
+  "blockHashes": [
+    "0x4a5a7ae7926dd906185789b25c9ab49081a568e72a94bbe75df4b1402c495bb1",
+    "0xe9bd4dea6d49eb7927c2e318d48e74be5027c20b65ca801214ce99f1fc056274",
+    "0x7ced37526e6afbd06d5441e7e6082c098021a6707febb261e853578d5ea7666d",
+    "0x68116cdcaed0b7c0adf39405fbead005b93ecc8a4cc04632fcbb04c728e1ca37",
+    "0xf7e7ebf08e6e0ed659a763c9e5d1a82480bb2b49a98835de3235fc854e7cd8f4"
+  ],
+  "publicLogCount": 0
+}

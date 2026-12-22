@@ -4,11 +4,11 @@ A privacy-first pilot for coordinating conditional participation in Flap Pool La
 
 **[Open the browser proof studio](https://convene-research-preview.vercel.app/studio.html)** · [Verification matrix](REPORT.md) · [Protocol design](ARCHITECTURE.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Reproduction](DEPLOYMENT.md)
 
-**Current boundary** — The site uses synthetic examples. Solidity and real Flap Portal code have executed on a local fork of BSC Testnet with simulated actors, balances and time. The factory, hasher and verifiers are deployed on BSC Testnet with recorded receipts. No live launcher, integrated launch, independent audit or approved listing exists. Do not deposit assets.
+**Current boundary** — The site uses synthetic examples. Solidity and real Flap Portal code have executed on a local fork of BSC Testnet with simulated actors, balances and time. The factory, hasher and verifiers are deployed on BSC Testnet with recorded receipts. Two synthetic live Testnet rounds were registered, funded, cancelled and refunded; one exercised enrolled participation and consented replacement. No integrated token launch, independent audit or approved listing exists. All synthetic participants were controlled from one host, so these tests do not demonstrate independence or anonymity. Do not deposit assets.
 
 ## Try it
 
-Use **Verify proofs** to check the successful run, missing-role cascade, withheld-proof abort and eight-pass cascade. **Private note** generates a fresh decision proof on this device. Export an encrypted synthetic note and restore it in another browser. The recorded round cannot be joined. The website uses local WASM and has no wallet or operator telemetry integration.
+Use **Verify proofs** to check the successful run, missing-role cascade, withheld-proof abort and eight-pass cascade. **Private note** generates a fresh decision proof on this device. Export an encrypted synthetic note and restore it in another browser. The recorded round cannot be joined. The studio uses local WASM and has no operator telemetry integration. An experimental direct recovery screen can use a wallet with an independently obtained deployment manifest and encrypted note. Both recorded live rounds are closed after their synthetic refunds. The experimental transaction screens are unaudited and have not completed an end-to-end browser journey on Testnet.
 
 ## Reproduce locally
 

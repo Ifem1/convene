@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 // Proxies must suppress access logs and enforce TLS and ingress rate limits.
 export function createRelayServer(relay,{maxBytes=65536,allowedOrigin}={}){
   if(!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>65536)throw Error('Invalid request limit');
+  if(allowedOrigin && (!/^https:\/\/[^/]+$/.test(allowedOrigin) || new URL(allowedOrigin).origin!==allowedOrigin))throw Error('Invalid allowed origin');
   const json=(response,status,body)=>{
     response.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
     response.end(JSON.stringify(body));
@@ -11,6 +12,11 @@ export function createRelayServer(relay,{maxBytes=65536,allowedOrigin}={}){
   return createServer(async(request,response)=>{
     try{
       if(request.headers.origin && request.headers.origin!==allowedOrigin)return json(response,403,{error:'Origin not allowed'});
+      if(request.headers.origin){response.setHeader('Access-Control-Allow-Origin',allowedOrigin);response.setHeader('Vary','Origin');}
+      if(request.method==='OPTIONS'){
+        if(request.url!=='/v1/relay'||!request.headers.origin||request.headers['access-control-request-method']!=='POST'||(request.headers['access-control-request-headers']??'').toLowerCase()!=='content-type')return json(response,403,{error:'Preflight not allowed'});
+        response.writeHead(204,{'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store'});return response.end();
+      }
       const url=new URL(request.url,'http://localhost');
       if(url.search || url.hash)return json(response,404,{error:'Not found'});
       if(request.method==='GET'&&url.pathname==='/health')return json(response,200,{status:'ok'});

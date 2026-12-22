@@ -1,0 +1,19 @@
+{
+  "chainId": 97,
+  "launcher": "0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4",
+  "browser": "156.0.8078.79",
+  "localProofVerified": true,
+  "spentReclaimRejected": true,
+  "broadcast": false,
+  "requestMethods": [
+    "eth_chainId",
+    "eth_requestAccounts",
+    "eth_blockNumber",
+    "eth_getBlockByNumber",
+    "eth_call",
+    "eth_getCode",
+    "eth_getStorageAt",
+    "eth_accounts"
+  ],
+  "errors": []
+}

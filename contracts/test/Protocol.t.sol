@@ -69,6 +69,14 @@ contract VerifierTest is Fixtures {
         _reject(suite[4], e.proof, a);
     }
 
+    function testScopedDisclosureProof() public view {
+        Convene.Evidence memory e = evidence("scoped-disclosure");
+        bytes32[] memory a = new bytes32[](e.inputs.length);
+        for (uint256 i; i < a.length; i++) a[i] = bytes32(e.inputs[i]);
+        require(suite[5].verify(e.proof, a));
+        a[5] = bytes32(uint256(a[5]) ^ 1);
+        _reject(suite[5], e.proof, a);
+    }
     function testBrowserProof() public view {
         Convene.Evidence memory e = evidence("browser");
         bytes32[] memory a = new bytes32[](e.inputs.length);
