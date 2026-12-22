@@ -32,8 +32,11 @@ jobs:
           export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           node scripts/test-proof-browser.cjs
           node scripts/test-studio.cjs
+          node scripts/test-browser-journey.cjs
       - run: forge test --root contracts --match-contract VerifierTest -vv
       - run: forge test --root circuits/experiments/threshold_decision/evm -vv
       - name: Read-only fork of BSC Testnet
         if: github.event_name == 'workflow_dispatch'
-        run: forge test --root contracts --fork-url https://data-seed-prebsc-1-s1.bnbchain.org:8545 --match-contract '.*ForkTest' -vv
+        run: |
+          forge test --root contracts --fork-url https://data-seed-prebsc-1-s1.bnbchain.org:8545 --match-contract '.*ForkTest' -vv
+          bash scripts/browser-fork.sh

@@ -1,0 +1,197 @@
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "requests": [
+    "/studio.html",
+    "/styles.css",
+    "/studio.css",
+    "/studio.js",
+    "/fonts/dm-sans-latin.woff2",
+    "/fonts/dm-serif-regular-latin.woff2",
+    "/fonts/dm-serif-italic-latin.woff2",
+    "/test-sdk.js",
+    "/prover.js",
+    "/g1.bin",
+    "/g2.bin",
+    "/relations.json",
+    "/barretenberg-QHL2KO6R.js",
+    "/noirc_abi_wasm_bg.wasm",
+    "/acvm_js_bg.wasm"
+  ],
+  "trials": [
+    {
+      "name": "enroll0",
+      "kind": "enroll",
+      "ms": 8798.700000000186,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll1",
+      "kind": "enroll",
+      "ms": 1133.7000000001863,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll2",
+      "kind": "enroll",
+      "ms": 706.7000000001863,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll3",
+      "kind": "enroll",
+      "ms": 647.2000000001863,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll4",
+      "kind": "enroll",
+      "ms": 674.0999999996275,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll5",
+      "kind": "enroll",
+      "ms": 669.6999999992549,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll6",
+      "kind": "enroll",
+      "ms": 764.2000000001863,
+      "bytes": 7616
+    },
+    {
+      "name": "enroll7",
+      "kind": "enroll",
+      "ms": 733.4000000003725,
+      "bytes": 7616
+    },
+    {
+      "name": "replace",
+      "kind": "enroll",
+      "ms": 812.2000000001863,
+      "bytes": 7616
+    },
+    {
+      "name": "consent",
+      "kind": "consent",
+      "ms": 394.30000000074506,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-0",
+      "kind": "decision",
+      "ms": 609.5,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-1",
+      "kind": "decision",
+      "ms": 716.3999999994412,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-2",
+      "kind": "decision",
+      "ms": 837.2000000001863,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-3",
+      "kind": "decision",
+      "ms": 796.5,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-4",
+      "kind": "decision",
+      "ms": 664.7999999998137,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-5",
+      "kind": "decision",
+      "ms": 771.5,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-6",
+      "kind": "decision",
+      "ms": 661.5999999996275,
+      "bytes": 7232
+    },
+    {
+      "name": "d0-7",
+      "kind": "decision",
+      "ms": 1145.699999999255,
+      "bytes": 7232
+    },
+    {
+      "name": "launch0",
+      "kind": "redeem",
+      "ms": 762,
+      "bytes": 7232
+    },
+    {
+      "name": "launch1",
+      "kind": "redeem",
+      "ms": 480.40000000037253,
+      "bytes": 7232
+    },
+    {
+      "name": "launch2",
+      "kind": "redeem",
+      "ms": 535,
+      "bytes": 7232
+    },
+    {
+      "name": "launch3",
+      "kind": "redeem",
+      "ms": 531,
+      "bytes": 7232
+    },
+    {
+      "name": "launch4",
+      "kind": "redeem",
+      "ms": 455.40000000037253,
+      "bytes": 7232
+    },
+    {
+      "name": "launch5",
+      "kind": "redeem",
+      "ms": 589.2000000001863,
+      "bytes": 7232
+    },
+    {
+      "name": "launch6",
+      "kind": "redeem",
+      "ms": 554.1999999992549,
+      "bytes": 7232
+    },
+    {
+      "name": "launch7",
+      "kind": "redeem",
+      "ms": 529.5999999996275,
+      "bytes": 7232
+    },
+    {
+      "name": "launch8",
+      "kind": "redeem",
+      "ms": 450.79999999981374,
+      "bytes": 7232
+    },
+    {
+      "name": "reclaim",
+      "kind": "reclaim",
+      "ms": 445.5,
+      "bytes": 7232
+    },
+    {
+      "name": "disclose",
+      "kind": "disclose",
+      "ms": 460.6000000005588,
+      "bytes": 7232
+    }
+  ]
+}

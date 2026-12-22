@@ -20,19 +20,23 @@ const words=name=>fixture(name+'.pub').toString('hex').match(/.{64}/g).map(x=>Bi
         errors.push('unexpected request');return route.abort();
       }
       requests.push(url.pathname);
-      if(url.pathname==='/test-sdk.js')return route.fulfill({body:outputFiles[0].contents,contentType:'text/javascript'});
+      if(url.pathname==='/test-sdk.js')return route.fulfill({body:Buffer.from(outputFiles[0].contents),contentType:'text/javascript'});
       return route.fulfill({path:file});
     });
     const page=await ctx.newPage();
     page.on('pageerror',()=>errors.push('page'));
-    page.on('console',e=>{if(e.type()==='error')errors.push('console')});
-    await page.goto('https://convene.test/studio.html');
+    page.on('console',e=>{if(e.type()==='error')errors.push('console'); else if(e.text().startsWith('Synthetic proof started')) console.log(e.text());});
+    console.log('Loading synthetic studio');
+    await page.goto('https://convene.test/studio.html',{waitUntil:'domcontentloaded',timeout:20000});
+    console.log('Loading synthetic SDK');
     const result=await page.evaluate(async({a,outcome})=>{
       const sdk=await import('/test-sdk.js');
+      console.info('Synthetic proof started SDK ready');
       const {h,tree,rights,funding}=sdk;
       const worker=new Worker('/prover.js',{type:'module'});
       const proofs=[];
       const prove=async(name,kind,params)=>{
+        console.info('Synthetic proof started',name);
         const start=performance.now();
         const r=await new Promise((resolve,reject)=>{
           const timer=setTimeout(()=>reject(Error('timeout')),90000);

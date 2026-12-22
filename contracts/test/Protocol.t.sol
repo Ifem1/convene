@@ -122,7 +122,9 @@ abstract contract RoundFork is Fixtures {
         vm.prank(deployer, deployer);
         factory = new ConveneFactory(hasher, suite, address(legacy), creator);
         bytes memory data = file(string.concat(variant, "policy"));
-        uint256 unit = abi.decode(data, (Policy)).unit;
+        Policy memory fixturePolicy = abi.decode(data, (Policy));
+        uint256 unit = fixturePolicy.unit;
+        uint256 legacyUnit = fixturePolicy.legacyUnit;
         vm.prank(creator, creator);
         round = Convene(PORTAL.newLauncher(address(factory), data));
         require(PORTAL.getLauncher(address(round)).launcherFactory == address(factory));
@@ -132,13 +134,14 @@ abstract contract RoundFork is Fixtures {
         vm.prank(issuer, issuer);
         round.publishRoot(leaves[0]);
         for (uint256 i; i < 10; i++) {
+            if (keccak256(bytes(variant)) == keccak256(bytes("micro")) && i == 9) continue;
             address participant = address(uint160(0xabc300 + i));
             vm.deal(participant, 2 ether);
             if (i >= 5 && i < 8) {
                 vm.prank(participant, participant);
-                legacy.deposit{value: 1 ether}();
+                legacy.deposit{value: legacyUnit}();
                 vm.prank(participant, participant);
-                require(legacy.approve(address(round), 1 ether));
+                require(legacy.approve(address(round), legacyUnit));
                 vm.prank(participant, participant);
                 round.deposit(1, leaves[i + 1]);
             } else {
@@ -146,7 +149,7 @@ abstract contract RoundFork is Fixtures {
                 round.deposit{value: unit}(0, leaves[i + 1]);
             }
         }
-        require(address(round).balance == 7 * unit && legacy.balanceOf(address(round)) == 3 ether);
+        require(address(round).balance == (keccak256(bytes(variant)) == keccak256(bytes("micro")) ? 6 : 7) * unit && legacy.balanceOf(address(round)) == 3 * legacyUnit);
         vm.warp(cutoff - 2000);
     }
 
@@ -175,7 +178,33 @@ contract EconomicsForkTest is RoundFork {
             require(round.phase() == Convene.Phase.Cleared && round.legacyLocked() == 0);
         } else {
             require(round.phase() == Convene.Phase.Launched);
+            if (keccak256(bytes(variant)) == keccak256(bytes("micro"))) {
+                for (uint256 i; i < 9; i++) {
+                    Convene.Evidence memory e = evidence(string.concat(variant, "launch", vm.toString(i)));
+                    address recipient = address(uint160(e.inputs[7]));
+                    address asset = address(uint160(e.inputs[5]));
+                    uint256 beforeBalance = asset == address(0) ? recipient.balance : Token(asset).balanceOf(recipient);
+                    round.redeem(e);
+                    uint256 afterBalance = asset == address(0) ? recipient.balance : Token(asset).balanceOf(recipient);
+                    require(afterBalance == beforeBalance + e.inputs[6]);
+                    vm.expectRevert(); round.redeem(e);
+                }
+                require(round.principal(0) == 0 && round.principal(1) == 0 && round.remaining() == 0);
+                require(legacy.balanceOf(address(round)) == 0.003 ether && address(round).balance == 0);
+            }
         }
+    }
+
+    function testMicroLegacyMinimum() public {
+        checkFloor("micro", true);
+    }
+
+    function testLeanMinimum() public {
+        checkFloor("lean", true);
+    }
+
+    function testLeanBelowMinimum() public {
+        checkFloor("leanbelow", false);
     }
 
     function testMinimum() public {

@@ -9,7 +9,7 @@ import { h, tree, condition, rights, funding, F } from '../packages/sdk/src/note
 import { clearInventory } from '../packages/policy/src/clearing.js';
 
 const variant=process.argv[2]??'';
-assert(['','floor','below','exits'].includes(variant));
+assert(['','floor','below','exits','lean','leanbelow','micro'].includes(variant));
 const dir='contracts/fixtures/'+(variant==='exits'?'':variant), tmp=mkdtempSync(tmpdir()+'/convene-synthetic-');
 process.on('exit',()=>rmSync(tmp,{recursive:true,force:true}));
 const crs=process.env.CONVENE_CRS_DIR;
@@ -23,11 +23,13 @@ const issuer=toBeHex(0xabc123n,20), creator=toBeHex(0xabc124n,20), deployer=toBe
 const factory=getCreateAddress({from:deployer,nonce:0});
 const launcher=getCreateAddress({from:factory,nonce:2});
 const unit=10n**18n, cutoff=2000000000, expiry=cutoff+100000;
-const nativeUnit=variant==='floor'?unit/2n:variant==='below'?unit/2n-1n:2n*unit;
+const nativeUnit=(variant==='lean'||variant==='micro')?252525252525252526n:variant==='leanbelow'?252525252525252525n:variant==='floor'?unit/2n:variant==='below'?unit/2n-1n:2n*unit;
+const allocation=(variant==='lean'||variant==='leanbelow'||variant==='micro'?1250n:62500n)*unit;
+const legacyUnit=variant==='micro'?unit/1000n:unit;
 const legacy='0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd';
 const token='0x948993af7121aA6a47CD5B37F00c634371F87777';
 const config=enc(['tuple(string,string,string,bytes32,address,address,address,uint128,uint128,uint128,uint128,uint128,uint64,uint64,uint32,uint8[4],uint8,bytes32)'],
-  [['Convene Pilot','CVP','ipfs://convene-pilot',toBeHex(0x16ce92b,32),issuer,legacy,creator,nativeUnit,unit,62500n*unit,62500n*unit,3n*nativeUnit,cutoff-2000,cutoff,3600,[2,1,0,0],3,toBeHex(42,32)]]);
+  [['Convene Pilot','CVP','ipfs://convene-pilot',toBeHex(0x16ce92b,32),issuer,legacy,creator,nativeUnit,legacyUnit,allocation,allocation,3n*nativeUnit,cutoff-2000,cutoff,3600,[2,1,0,0],3,toBeHex(42,32)]]);
 bin('policy',config);
 const policy=fieldHash(97,launcher,1,keccak256(config),creator);
 const metrics=[],manifest={};
@@ -63,7 +65,7 @@ for(let i=0;i<10;i++) {
   notes.push(n);
   const {leaf}=funding(n);
   deposits.push(leaf);
-  buckets[bucket].push(leaf);
+  if(variant!=='micro' || i!==9) buckets[bucket].push(leaf);
   creds.push(h(11,h(10,policy,n.holder),h(12,role[i],expiry)));
 }
 const issuer_root=tree(creds).root;
@@ -96,7 +98,7 @@ if(variant==='exits'){
   write('evidence/proofs/exit-benchmarks.json',JSON.stringify({cpu:cpus()[0].model,node:process.version,metrics},null,2)+'\n');
   process.exit(0);
 }
-await prove('reclaim','reclaim',{...funded(9),...payout},[{index:0},{marker:5n}]);
+if(variant!=='micro')await prove('reclaim','reclaim',{...funded(9),...payout},[{index:0},{marker:5n}]);
 const enrollmentDigest=(prev,x)=>digest(prev,x.slot,x.revision,x.role,x.bucket,x.condition,x.owner_commit,x.output,x.unique,x.marker,issuer_root);
 const trace=async(prefix,ids,includeReplacement)=>{
   let registry=0n;
@@ -123,6 +125,18 @@ const trace=async(prefix,ids,includeReplacement)=>{
   return ids;
 };
 const ids=await trace('',[0,1,2,3,4,5,6,7],true);
+if(variant==='micro'){
+  const leaves=ids.map(i=>h(21,notes[i].bucket,rights(notes[i]).output));
+  leaves.push(h(20,0,old.refund));
+  for(const [index,i] of [...ids,0].entries()){
+    const {root,path}=tree(leaves,index),bucket=notes[i].bucket;
+    const terminal=index===8?notes[i].refund_key:notes[i].terminal;
+    const branch=Number(index<8);
+    await prove('redeem','launch'+index,{policy,tree:root,branch,bucket,recipient:0xabc201+index,fee:0,expiry,
+      amount:branch?allocation:bucket?legacyUnit:nativeUnit,asset:branch?BigInt(token):bucket?BigInt(legacy):0n,
+      marker:h(14,policy,terminal),...owner(i),terminal,path,index});
+  }
+}
 if(variant){
   write('evidence/proofs/'+variant+'-benchmarks.json',JSON.stringify({cpu:cpus()[0].model,node:process.version,metrics},null,2)+'\n');
   process.exit(0);

@@ -2,34 +2,35 @@
 > convene@0.0.0 test
 > node --test packages/policy/test/*.test.js packages/sdk/test/*.test.js services/indexer/test/*.test.js services/relay/test/*.test.js
 
-✔ eight-seat simultaneous cascade and stability (5.547062ms)
-✔ self counts, circular dependencies, zero and empty (5.687975ms)
-✔ quote evaluated from current cohort using exact integer arithmetic (2.175449ms)
-✔ greatest feasible subset matches brute force across all small threshold configurations (153.076175ms)
-✔ public criteria report separate failures for final cohort (0.647077ms)
-✔ reject malformed inventory and arithmetic overflow (1.864113ms)
-✔ eight single-seat removals require 36 decisions plus empty stability check (2.283451ms)
-✔ random bounded cohorts match exhaustive independent quote-aware feasible-set oracle (105.603758ms)
-✔ encrypted export imports across JSON serialization without plaintext (327.589709ms)
-✔ fresh exports use independent salt and IV (286.072704ms)
-✔ wrong password and mutations of ciphertext, salt and IV fail authentication (703.302437ms)
-✔ rejects unsupported parameters, malformed envelope and out-of-bounds inputs (147.124794ms)
-✔ encrypted note restoration preserves commitments and enforces round (566.357559ms)
-✔ complete bucket paths and scoped ownership rotate with fresh refund rights (178.085677ms)
-✔ redemption ABI has no public slot, owner, funding, credential or path identifiers (5.232982ms)
-✔ recipient-specific condition transfer preserves fresh spending secrets and rejects stale revisions (153.22943ms)
-✔ append sorts public logs, tracks depth and deduplicates repeated batches (5.518852ms)
-✔ reorg removes orphaned public events and replaces branch atomically (1.41038ms)
-✔ rejects gaps, wrong ancestry, stale tips, duplicate logs and conflicting same-block data (2.530075ms)
-✔ copies allowed public fields and rejects cross-chain or malformed log identities (0.376974ms)
-✔ a reorg can revoke depth confirmation without preserving orphan logs (6.351727ms)
-✔ ephemeral signature covers exact calldata, domain and expiry. Reject overlong payloads and private extras (196.374138ms)
-✔ synthetic transport failure after signing remains unknown, deduplicated and reorg-aware (122.420604ms)
-ℹ tests 23
+✔ eight-seat simultaneous cascade and stability (4.679733ms)
+✔ self counts, circular dependencies, zero and empty (2.071661ms)
+✔ quote evaluated from current cohort using exact integer arithmetic (0.386648ms)
+✔ greatest feasible subset matches brute force across all small threshold configurations (97.630827ms)
+✔ public criteria report separate failures for final cohort (2.152528ms)
+✔ reject malformed inventory and arithmetic overflow (1.169578ms)
+✔ eight single-seat removals require 36 decisions plus empty stability check (1.304686ms)
+✔ random bounded cohorts match exhaustive independent quote-aware feasible-set oracle (85.793473ms)
+✔ encrypted export imports across JSON serialization without plaintext (261.812282ms)
+✔ fresh exports use independent salt and IV (245.437496ms)
+✔ wrong password and mutations of ciphertext, salt and IV fail authentication (591.278559ms)
+✔ rejects unsupported parameters, malformed envelope and out-of-bounds inputs (117.954708ms)
+✔ encrypted note restoration preserves commitments and enforces round (410.649038ms)
+✔ complete bucket paths and scoped ownership rotate with fresh refund rights (169.987541ms)
+✔ redemption ABI has no public slot, owner, funding, credential or path identifiers (1.042338ms)
+✔ recipient-specific condition transfer preserves fresh spending secrets and rejects stale revisions (141.992973ms)
+✔ append sorts public logs, tracks depth and deduplicates repeated batches (4.254669ms)
+✔ reorg removes orphaned public events and replaces branch atomically (3.358291ms)
+✔ rejects gaps, wrong ancestry, stale tips, duplicate logs and conflicting same-block data (1.026953ms)
+✔ copies allowed public fields and rejects cross-chain or malformed log identities (0.422698ms)
+✔ a reorg can revoke depth confirmation without preserving orphan logs (0.425774ms)
+✔ relay HTTP boundary limits request size, rejects extras through validation and avoids caching (65.517096ms)
+✔ ephemeral signature covers exact calldata, domain and expiry. Reject overlong payloads and private extras (161.645694ms)
+✔ synthetic transport failure after signing remains unknown, deduplicated and reorg-aware (74.565681ms)
+ℹ tests 24
 ℹ suites 0
-ℹ pass 23
+ℹ pass 24
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4371.364993
+ℹ duration_ms 3781.143757

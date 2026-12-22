@@ -1,0 +1,5 @@
+Ran 1 test for test/Protocol.t.sol:EconomicsForkTest
+[PASS] testMicroLegacyMinimum() (gas: 115012502)
+    ├─ emit Observed(blockNumber: 149942851 [1.499e8], quote: 1262626262626262630 [1.262e18], token: 0x948993af7121aA6a47CD5B37F00c634371F87777, pool: 0xC85c869fbE7de66716c77533ab03A35782653777, reason: 0x)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 17.35s (14.24s CPU time)
+Ran 1 test suite in 23.59s (17.35s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

@@ -1,0 +1,249 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "node": "v24.22.3",
+  "metrics": [
+    {
+      "p": "consent",
+      "name": "consent",
+      "negativeWitnessCases": 3,
+      "bytes": 7232,
+      "publicWords": 13,
+      "witnessMs": 19.673434000000043,
+      "proveAndVerifyMs": 925.8515480000001
+    },
+    {
+      "p": "enroll",
+      "name": "enroll0",
+      "negativeWitnessCases": 5,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 26.8120100000001,
+      "proveAndVerifyMs": 482.6271959999997
+    },
+    {
+      "p": "enroll",
+      "name": "enroll1",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 21.713778000000275,
+      "proveAndVerifyMs": 445.2559259999998
+    },
+    {
+      "p": "enroll",
+      "name": "enroll2",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 15.438117000000148,
+      "proveAndVerifyMs": 443.41626899999983
+    },
+    {
+      "p": "enroll",
+      "name": "enroll3",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 10.812131000000136,
+      "proveAndVerifyMs": 305.7258820000002
+    },
+    {
+      "p": "enroll",
+      "name": "enroll4",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 10.698367999999846,
+      "proveAndVerifyMs": 313.6383430000001
+    },
+    {
+      "p": "enroll",
+      "name": "enroll5",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 11.011421000000155,
+      "proveAndVerifyMs": 412.05038199999944
+    },
+    {
+      "p": "enroll",
+      "name": "enroll6",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 6.8422389999996085,
+      "proveAndVerifyMs": 318.70350599999983
+    },
+    {
+      "p": "enroll",
+      "name": "enroll7",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 10.132022000000688,
+      "proveAndVerifyMs": 355.0279849999997
+    },
+    {
+      "p": "enroll",
+      "name": "replace",
+      "negativeWitnessCases": 0,
+      "bytes": 7616,
+      "publicWords": 13,
+      "witnessMs": 4.454778999999689,
+      "proveAndVerifyMs": 306.6811510000007
+    },
+    {
+      "p": "decision",
+      "name": "d0-0",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 1.867170000000442,
+      "proveAndVerifyMs": 204.42883100000017
+    },
+    {
+      "p": "decision",
+      "name": "d0-1",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 3.1063340000000608,
+      "proveAndVerifyMs": 206.3183310000004
+    },
+    {
+      "p": "decision",
+      "name": "d0-2",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 3.4096840000001976,
+      "proveAndVerifyMs": 206.44400000000041
+    },
+    {
+      "p": "decision",
+      "name": "d0-3",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 5.405354000000443,
+      "proveAndVerifyMs": 303.0159800000001
+    },
+    {
+      "p": "decision",
+      "name": "d0-4",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 2.264281000000665,
+      "proveAndVerifyMs": 233.8920049999997
+    },
+    {
+      "p": "decision",
+      "name": "d0-5",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 6.927964999999858,
+      "proveAndVerifyMs": 228.91160499999933
+    },
+    {
+      "p": "decision",
+      "name": "d0-6",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 1.8289190000004965,
+      "proveAndVerifyMs": 216.83306399999947
+    },
+    {
+      "p": "decision",
+      "name": "d0-7",
+      "negativeWitnessCases": 2,
+      "bytes": 7232,
+      "publicWords": 16,
+      "witnessMs": 2.8029080000005706,
+      "proveAndVerifyMs": 237.06636499999968
+    },
+    {
+      "p": "redeem",
+      "name": "launch0",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 6.2484770000000935,
+      "proveAndVerifyMs": 247.92306599999938
+    },
+    {
+      "p": "redeem",
+      "name": "launch1",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 2.7320630000003803,
+      "proveAndVerifyMs": 244.3786309999996
+    },
+    {
+      "p": "redeem",
+      "name": "launch2",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 2.891717000000426,
+      "proveAndVerifyMs": 300.0392900000006
+    },
+    {
+      "p": "redeem",
+      "name": "launch3",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 4.6127030000006926,
+      "proveAndVerifyMs": 251.1500789999991
+    },
+    {
+      "p": "redeem",
+      "name": "launch4",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 4.583683999999266,
+      "proveAndVerifyMs": 239.88804900000105
+    },
+    {
+      "p": "redeem",
+      "name": "launch5",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 2.824812999999267,
+      "proveAndVerifyMs": 266.17785600000025
+    },
+    {
+      "p": "redeem",
+      "name": "launch6",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 4.078717999998844,
+      "proveAndVerifyMs": 285.42323399999987
+    },
+    {
+      "p": "redeem",
+      "name": "launch7",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 5.397898999999597,
+      "proveAndVerifyMs": 252.3498090000012
+    },
+    {
+      "p": "redeem",
+      "name": "launch8",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 5.0643159999999625,
+      "proveAndVerifyMs": 284.29308500000116
+    }
+  ]
+}

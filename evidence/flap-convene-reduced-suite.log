@@ -1,0 +1,25 @@
+No files changed, compilation skipped
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 5 tests for test/Protocol.t.sol:EconomicsForkTest
+[PASS] testBelowMinimum() (gas: 87755729)
+[PASS] testLeanBelowMinimum() (gas: 87754934)
+[PASS] testLeanMinimum() (gas: 90841593)
+[PASS] testMicroLegacyMinimum() (gas: 115012502)
+[PASS] testMinimum() (gas: 90841815)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 18.42s (15.13s CPU time)
+
+Ran 10 tests for test/Protocol.t.sol:ProtocolForkTest
+[PASS] testAll36Decisions() (gas: 112816831)
+[PASS] testCascade() (gas: 79367079)
+[PASS] testCreatorCannotSwapLegacyOrBypassPortal() (gas: 160816)
+[PASS] testEnrollmentAndCutoffRaces() (gas: 25654305)
+[PASS] testIntegratedPortal() (gas: 84303503)
+[PASS] testPausePreservesExits() (gas: 56445759)
+[PASS] testPortalRevertPreservesRefunds() (gas: 77148417)
+[PASS] testPullPaymentIsolation() (gas: 43433735)
+[PASS] testSnapshotAndRedirection() (gas: 34414840)
+[PASS] testWithheldProofCancelAll() (gas: 59227255)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 49.74s (42.62s CPU time)
+
+Ran 2 test suites in 49.75s (68.16s CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)
