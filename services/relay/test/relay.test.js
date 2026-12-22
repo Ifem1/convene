@@ -24,18 +24,25 @@ test('ephemeral signature covers exact calldata, domain and expiry. Reject overl
 });
 test('synthetic transport failure after signing remains unknown, deduplicated and reorg-aware',async()=>{
  const r=await relayEnvelope(launcher,'redeem',[evidence],now+180);
- let dispatch=0,receipt=null,hash='abc';
+ let dispatch=0,receipt=null,hash='abc',sent=[];
  const provider={
   send:async method=>({eth_chainId:'0x61',eth_gasPrice:'0x1',eth_blockNumber:'0x10',eth_getBlockByNumber:{hash}}[method]),
   getCode:async()=>'0x1111',estimateGas:async()=>3000000n,getTransactionCount:async()=>1,
-  broadcastTransaction:async()=>{dispatch++;throw Error('no ack')},
+  broadcastTransaction:async raw=>{dispatch++;sent.push(raw);throw Error('no ack')},
   getTransactionReceipt:async()=>receipt,getTransaction:async()=>null
  };
  const relay=new Relay(':memory:',provider,Wallet.createRandom(),allow,{gasPriceCap:2n});
  try{
    const first=await relay.submit(r);
    assert.equal(first.status,202);assert.equal(first.state,'unknown');
-   assert.deepEqual(await relay.submit(r),first);assert.equal(dispatch,1);
+   assert.deepEqual(await relay.submit(r),first);assert.equal(dispatch,2);
+   assert.equal(sent[0],sent[1]);
+   assert.equal(JSON.stringify(relay.lookup(r.id)).includes(r.data),false);
+   assert.deepEqual(await relay.submit(r,now+1),first);assert.equal(dispatch,2);
+   assert.deepEqual(await relay.submit(r,now+11),first);assert.equal(dispatch,3);
+   assert.deepEqual(await relay.submit(r,now+21),first);assert.equal(dispatch,4);
+   assert.deepEqual(await relay.submit(r,now+31),first);assert.equal(dispatch,4);
+   assert.equal((await relay.submit({...r,data:r.data+'00'})).status,422);assert.equal((await relay.submit(r,now+181)).status,422);assert.equal(dispatch,4);
    receipt={blockNumber:1,blockHash:hash,status:1};
    assert.equal((await relay.status(r.id)).state,'confirmed');
    hash='def';assert.equal((await relay.status(r.id)).state,'orphaned');
@@ -53,15 +60,16 @@ test('synthetic transport failure after signing remains unknown, deduplicated an
 test('ambiguous nonce survives restart and cleanup; later requests wait until the node advances',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'convene-relay-')),path=join(dir,'relay.sqlite');
  const signer=Wallet.createRandom(),a=await relayEnvelope(launcher,'redeem',[evidence],now+180),b=await relayEnvelope(launcher,'redeem',[evidence],now+180);
- let pending=7,dispatch=0;
- const provider={send:async method=>({eth_chainId:'0x61',eth_gasPrice:'0x1'}[method]),getCode:async()=>'0x1111',estimateGas:async()=>3000000n,getTransactionCount:async()=>pending,broadcastTransaction:async()=>{dispatch++;throw Error('ambiguous')}};
+ let pending=7,dispatch=0,sent=[];
+ const provider={send:async method=>({eth_chainId:'0x61',eth_gasPrice:'0x1'}[method]),getCode:async()=>'0x1111',estimateGas:async()=>3000000n,getTransactionCount:async()=>pending,broadcastTransaction:async raw=>{dispatch++;sent.push(raw);throw Error('ambiguous')}};
  let relay=new Relay(path,provider,signer,allow,{gasPriceCap:2n});
  try{
    const first=await relay.submit(a);assert.equal(first.state,'unknown');assert.equal(dispatch,1);
    relay.prune(now+86410);assert.equal(relay.lookup(a.id).state,'unknown');
    relay.close();relay=new Relay(path,provider,signer,allow,{gasPriceCap:2n});
-   assert.equal((await relay.submit(b)).status,503);assert.equal(dispatch,1);
-   pending=8;assert.equal((await relay.submit(b)).state,'unknown');assert.equal(dispatch,2);
+   assert.equal((await relay.submit(a)).state,'unknown');assert.equal(dispatch,2);assert.equal(sent[0],sent[1]);
+   assert.equal((await relay.submit(b)).status,503);assert.equal(dispatch,2);
+   pending=8;assert.equal((await relay.submit(b)).state,'unknown');assert.equal(dispatch,3);
  }finally{relay.close();rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -106,4 +114,17 @@ test('a persistent ledger refuses a different relay signer',async()=>{
   relay=new Relay(path,provider,Wallet.createRandom(),allow,{gasPriceCap:2n});
   assert.equal((await relay.submit(b)).status,503);assert.equal(dispatch,1);
  }finally{relay.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('unknown retry refuses altered stored gas parameters',async()=>{
+ const r=await relayEnvelope(launcher,'redeem',[evidence],now+180);let dispatch=0;
+ const provider={send:async method=>({eth_chainId:'0x61',eth_gasPrice:'0x1'}[method]),getCode:async()=>'0x1111',estimateGas:async()=>3000000n,getTransactionCount:async()=>0,broadcastTransaction:async()=>{dispatch++;throw Error('no acknowledgement')}};
+ const relay=new Relay(':memory:',provider,Wallet.createRandom(),allow,{gasPriceCap:2n});
+ try{
+  assert.equal((await relay.submit(r)).state,'unknown');assert.equal(dispatch,1);
+  relay.db.prepare("UPDATE ops SET gasLimit='1'").run();
+  assert.equal((await relay.submit(r)).state,'unknown');assert.equal(dispatch,1);
+  assert.equal(relay.lookup(r.id).retryCount,0);
+ }finally{relay.close();}
 });

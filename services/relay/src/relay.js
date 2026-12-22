@@ -38,7 +38,10 @@ export class Relay {
    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS ops (key TEXT PRIMARY KEY,digest TEXT UNIQUE,tx TEXT UNIQUE,created INTEGER,state TEXT,block TEXT,nonce INTEGER); CREATE INDEX IF NOT EXISTS created_idx ON ops(created)');
    // Older databases did not retain the reserved nonce. Preserve their rows;
    // legacy operations fail closed because their nonce is unknown.
-   if(!this.db.prepare('PRAGMA table_info(ops)').all().some(column=>column.name==='nonce'))this.db.exec('ALTER TABLE ops ADD COLUMN nonce INTEGER');
+   const columns=this.db.prepare('PRAGMA table_info(ops)').all().map(column=>column.name);
+   for(const [name,type] of [['nonce','INTEGER'],['gasPrice','TEXT'],['gasLimit','TEXT'],['retryCount','INTEGER NOT NULL DEFAULT 0'],['lastRetry','INTEGER']]){
+     if(!columns.includes(name))this.db.exec(`ALTER TABLE ops ADD COLUMN ${name} ${type}`);
+   }
    // Keep a minimal, permanent nonce-to-public-transaction reservation even
    // when terminal request records are purged. A deep reorg may lower pending.
    this.db.exec('CREATE TABLE IF NOT EXISTS nonce_reservations (nonce INTEGER PRIMARY KEY,tx TEXT NOT NULL UNIQUE); CREATE TABLE IF NOT EXISTS relay_identity (id INTEGER PRIMARY KEY CHECK(id=1), signer TEXT NOT NULL, chain INTEGER NOT NULL)');
@@ -53,7 +56,13 @@ export class Relay {
    let digest;
    try{digest=validate(request,this.allowed,now);}catch{return {status:422};}
    const known=this.lookup(request.id);
-   if(known)return known.digest===digest?{status:202,id:request.id,tx:known.tx,state:known.state}:{status:409};
+   if(known){
+     if(known.digest!==digest)return {status:409};
+     if(known.state==='unknown'&&known.nonce!==null&&known.gasPrice!==null&&known.gasLimit!==null){
+       await this.retryUnknown(request,known,now);
+     }
+     return {status:202,id:request.id,tx:known.tx,state:this.lookup(request.id).state};
+   }
    if(this.busy||this.db.prepare('SELECT COUNT(*) AS n FROM ops WHERE created>?').get(now-60).n>=this.limit)return {status:429};
    this.busy=true;
    try{
@@ -90,7 +99,7 @@ export class Relay {
      // never by replaying a possibly modified envelope.
      this.db.exec('BEGIN IMMEDIATE');
      try{
-       this.db.prepare("INSERT INTO ops (key,digest,tx,created,state,block,nonce) VALUES (?,?,?,?,'unknown',NULL,?)").run(keccak256(request.id),digest,tx.hash,now,nonce);
+       this.db.prepare("INSERT INTO ops (key,digest,tx,created,state,block,nonce,gasPrice,gasLimit) VALUES (?,?,?,?,'unknown',NULL,?,?,?)").run(keccak256(request.id),digest,tx.hash,now,nonce,String(gasPrice),String(gasLimit));
        this.db.prepare('INSERT INTO nonce_reservations(nonce,tx) VALUES (?,?)').run(nonce,tx.hash);
        this.db.exec('COMMIT');
      }catch(error){this.db.exec('ROLLBACK');throw error;}
@@ -101,6 +110,27 @@ export class Relay {
      return {status:202,id:request.id,tx:tx.hash,state:this.lookup(request.id).state};
    }catch{return {status:503};}
    finally{this.busy=false;}
+ }
+ // A client may retry only its exact authenticated envelope while it is still
+ // valid. Reconstruct the identical signed transaction, check its stored hash,
+ // and cap retries. Neither signed bytes nor calldata are stored by the relay.
+ async retryUnknown(request,op,now){
+   if(this.busy||op.retryCount>=3||(op.lastRetry!==null&&now-op.lastRetry<10))return;
+   this.busy=true;
+   try{
+     const p=this.provider,to=request.launcher,from=await this.signer.getAddress();
+     const identity=this.db.prepare('SELECT signer,chain FROM relay_identity WHERE id=1').get();
+     if(!identity||identity.signer!==from||identity.chain!==97||await p.send('eth_chainId',[])!=='0x61'||keccak256(await p.getCode(to))!==this.allowed[to].codeHash)return;
+     const gasPrice=BigInt(op.gasPrice),gasLimit=BigInt(op.gasLimit);
+     if(gasPrice>this.cap||gasLimit>8000000n||request.expires<=Math.floor(Date.now()/1000))return;
+     const signed=await this.signer.signTransaction({chainId:97,type:0,nonce:op.nonce,gasPrice,gasLimit,to,data:request.data,value:0n});
+     if(Transaction.from(signed).hash!==op.tx||await p.send('eth_chainId',[])!=='0x61'||request.expires<=Math.floor(Date.now()/1000))return;
+     this.db.prepare('UPDATE ops SET retryCount=retryCount+1,lastRetry=? WHERE key=?').run(now,op.key);
+     try{
+       const result=await p.broadcastTransaction(signed);
+       if(result.hash===op.tx)this.db.prepare("UPDATE ops SET state='pending' WHERE tx=?").run(op.tx);
+     }catch{}
+   }catch{}finally{this.busy=false;}
  }
  async status(id){
    if(!/^0x[a-f0-9]{64}$/.test(id))return {status:404};
