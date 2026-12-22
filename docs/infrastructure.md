@@ -22,3 +22,5 @@ A separate synthetic cancellation test now has real Testnet receipts in `evidenc
 Latest isolated synthetic preview: Vercel deployment `dpl_GFURpemYgeWXRKxpZjypifAw4oNX`, READY, at https://convene-research-preview.vercel.app/ . All 49 public static files matched the local build in `evidence/deployments/studio-files.json`. This does not deploy an indexer or relay or make the app audited.
 
 Latest isolated preview: deployment `dpl_3zJxwHtBusmmoL2WrVgcyemokXPr`, READY, including the conservative recovery class warning. All 49 static files matched the locally tested build in `evidence/deployments/studio-files.json`. No relay, indexer or external monitoring was deployed.
+
+Current preview deployment is `dpl_FtDMU8CXkJKvdtP5WjVVhkjkHusy`, READY, with 49 local-build file hashes verified.

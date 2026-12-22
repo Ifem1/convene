@@ -26,7 +26,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   await page.fill('#passphrase','synthetic local browser test passphrase');await page.fill('#recipient',address);await page.click('#prepare');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Proof verified locally'),null,{timeout:120000});
   assert.equal(await page.locator('#send').isEnabled(),true);
-  assert.match(await page.locator('#details').innerText(),/1 commitments at most; this is not an anonymity guarantee/);
+  assert.match(await page.locator('#details').innerText(),/At most 1 public commitment; this is not an anonymity guarantee/);
   await page.click('#send');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not confirmed'),null,{timeout:30000});
   assert(!methods.includes('eth_sendTransaction'));assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
