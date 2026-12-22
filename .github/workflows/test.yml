@@ -33,6 +33,7 @@ jobs:
           node scripts/test-proof-browser.cjs
           node scripts/test-studio.cjs
           node scripts/test-recovery-browser.cjs
+          node scripts/test-accessibility.cjs
           node scripts/test-deposit-browser.cjs
           node scripts/test-credential-browser.cjs
           node scripts/test-disclosure-browser.cjs

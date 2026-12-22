@@ -1,0 +1,386 @@
+{
+  "browser": "156.0.8078.79",
+  "scope": "synthetic default and selected expanded states; no assistive technology, contrast or independent-user study",
+  "checks": [
+    {
+      "page": "index.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 12,
+      "orderMatches": true
+    },
+    {
+      "page": "studio.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 21,
+      "orderMatches": true
+    },
+    {
+      "page": "create.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 22,
+      "orderMatches": true
+    },
+    {
+      "page": "deposit.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 13,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 10,
+      "orderMatches": true
+    },
+    {
+      "page": "replace.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 28,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 12,
+      "orderMatches": true
+    },
+    {
+      "page": "verify-disclosure.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 6,
+      "orderMatches": true
+    },
+    {
+      "page": "manage.html",
+      "state": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 6,
+      "orderMatches": true
+    },
+    {
+      "page": "create.html",
+      "state": "legacy",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 25,
+      "orderMatches": true
+    },
+    {
+      "page": "replace.html",
+      "state": "relay",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 30,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "relay",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 14,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "disclosure",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 13,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "decision",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 10,
+      "orderMatches": true
+    },
+    {
+      "page": "index.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 12,
+      "orderMatches": true
+    },
+    {
+      "page": "studio.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 21,
+      "orderMatches": true
+    },
+    {
+      "page": "create.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 22,
+      "orderMatches": true
+    },
+    {
+      "page": "deposit.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 13,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 10,
+      "orderMatches": true
+    },
+    {
+      "page": "replace.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 28,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 12,
+      "orderMatches": true
+    },
+    {
+      "page": "verify-disclosure.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 6,
+      "orderMatches": true
+    },
+    {
+      "page": "manage.html",
+      "state": "default",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 6,
+      "orderMatches": true
+    },
+    {
+      "page": "create.html",
+      "state": "legacy",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 25,
+      "orderMatches": true
+    },
+    {
+      "page": "replace.html",
+      "state": "relay",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 30,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "relay",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 14,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "disclosure",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 13,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "decision",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 10,
+      "orderMatches": true
+    },
+    {
+      "page": "index.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 15,
+      "orderMatches": true
+    },
+    {
+      "page": "studio.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 21,
+      "orderMatches": true
+    },
+    {
+      "page": "create.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 22,
+      "orderMatches": true
+    },
+    {
+      "page": "deposit.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 13,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 10,
+      "orderMatches": true
+    },
+    {
+      "page": "replace.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 28,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 12,
+      "orderMatches": true
+    },
+    {
+      "page": "verify-disclosure.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 6,
+      "orderMatches": true
+    },
+    {
+      "page": "manage.html",
+      "state": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 6,
+      "orderMatches": true
+    },
+    {
+      "page": "create.html",
+      "state": "legacy",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 25,
+      "orderMatches": true
+    },
+    {
+      "page": "replace.html",
+      "state": "relay",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 30,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "relay",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 14,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "disclosure",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 13,
+      "orderMatches": true
+    },
+    {
+      "page": "recovery.html",
+      "state": "decision",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 10,
+      "orderMatches": true
+    }
+  ],
+  "errors": [],
+  "completed": true
+}
