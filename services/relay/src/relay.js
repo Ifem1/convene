@@ -35,7 +35,17 @@ export class Relay {
    this.provider=provider;this.signer=signer;this.allowed=allowed;
    this.cap=gasPriceCap;this.depth=depth;this.limit=limit;this.busy=false;
    this.db=new DatabaseSync(path);
-   this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS ops (key TEXT PRIMARY KEY,digest TEXT UNIQUE,tx TEXT UNIQUE,created INTEGER,state TEXT,block TEXT); CREATE INDEX IF NOT EXISTS created_idx ON ops(created)');
+   this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS ops (key TEXT PRIMARY KEY,digest TEXT UNIQUE,tx TEXT UNIQUE,created INTEGER,state TEXT,block TEXT,nonce INTEGER); CREATE INDEX IF NOT EXISTS created_idx ON ops(created)');
+   // Older databases did not retain the reserved nonce. Preserve their rows;
+   // legacy operations fail closed because their nonce is unknown.
+   if(!this.db.prepare('PRAGMA table_info(ops)').all().some(column=>column.name==='nonce'))this.db.exec('ALTER TABLE ops ADD COLUMN nonce INTEGER');
+   // Keep a minimal, permanent nonce-to-public-transaction reservation even
+   // when terminal request records are purged. A deep reorg may lower pending.
+   this.db.exec('CREATE TABLE IF NOT EXISTS nonce_reservations (nonce INTEGER PRIMARY KEY,tx TEXT NOT NULL UNIQUE); CREATE TABLE IF NOT EXISTS relay_identity (id INTEGER PRIMARY KEY CHECK(id=1), signer TEXT NOT NULL, chain INTEGER NOT NULL)');
+   for(const row of this.db.prepare('SELECT nonce,tx FROM ops WHERE nonce IS NOT NULL').all()){
+     this.db.prepare('INSERT OR IGNORE INTO nonce_reservations(nonce,tx) VALUES (?,?)').run(row.nonce,row.tx);
+     check(this.db.prepare('SELECT tx FROM nonce_reservations WHERE nonce=?').get(row.nonce)?.tx===row.tx);
+   }
  }
  close(){this.db.close();}
  lookup(id){return this.db.prepare('SELECT * FROM ops WHERE key=?').get(keccak256(id));}
@@ -50,6 +60,14 @@ export class Relay {
      const p=this.provider,to=request.launcher;
      if(await p.send('eth_chainId',[])!=='0x61'||keccak256(await p.getCode(to))!==this.allowed[to].codeHash)return {status:503};
      const from=await this.signer.getAddress(),data=request.data;
+     let identity=this.db.prepare('SELECT signer,chain FROM relay_identity WHERE id=1').get();
+     if(!identity){
+       // Never guess which signer owned an existing unbound ledger.
+       if(this.db.prepare('SELECT 1 FROM ops LIMIT 1').get()||this.db.prepare('SELECT 1 FROM nonce_reservations LIMIT 1').get())return {status:503};
+       this.db.prepare('INSERT OR IGNORE INTO relay_identity VALUES (1,?,97)').run(from);
+       identity=this.db.prepare('SELECT signer,chain FROM relay_identity WHERE id=1').get();
+     }
+     if(identity.signer!==from||identity.chain!==97)return {status:503};
      const gasPrice=BigInt(await p.send('eth_gasPrice',[]));
      if(gasPrice>this.cap)return {status:503};
      let estimate;
@@ -58,13 +76,24 @@ export class Relay {
      const gasLimit=estimate*12n/10n;
      if(gasLimit>8000000n)return {status:422};
      const nonce=await p.getTransactionCount(from,'pending');
+     // A crash or transport failure can leave a signed transaction whose
+     // broadcast status is unknown. Never sign another operation at its nonce.
+     // The node's pending count may lag or forget a previously sent transaction.
+     const conflict=this.db.prepare('SELECT 1 FROM nonce_reservations WHERE nonce>=? LIMIT 1').get(nonce);
+     const legacy=this.db.prepare('SELECT 1 FROM ops WHERE nonce IS NULL LIMIT 1').get();
+     if(conflict||legacy)return {status:503};
      if(await p.send('eth_chainId',[])!=='0x61'||request.expires<=Math.floor(Date.now()/1000))return {status:503};
      const signed=await this.signer.signTransaction({chainId:97,type:0,nonce,gasPrice,gasLimit,to,data,value:0n});
      const tx=Transaction.from(signed);
      check(tx.chainId===97n&&tx.to===to&&tx.from===from&&tx.data===data&&tx.value===0n&&tx.nonce===nonce&&tx.gasLimit===gasLimit&&tx.gasPrice===gasPrice);
      // Write the hash before dispatch. An ambiguous send is reconciled by hash,
      // never by replaying a possibly modified envelope.
-     this.db.prepare("INSERT INTO ops VALUES (?,?,?,?,'unknown',NULL)").run(keccak256(request.id),digest,tx.hash,now);
+     this.db.exec('BEGIN IMMEDIATE');
+     try{
+       this.db.prepare("INSERT INTO ops (key,digest,tx,created,state,block,nonce) VALUES (?,?,?,?,'unknown',NULL,?)").run(keccak256(request.id),digest,tx.hash,now,nonce);
+       this.db.prepare('INSERT INTO nonce_reservations(nonce,tx) VALUES (?,?)').run(nonce,tx.hash);
+       this.db.exec('COMMIT');
+     }catch(error){this.db.exec('ROLLBACK');throw error;}
      try{
        const response=await p.broadcastTransaction(signed);
        if(response.hash===tx.hash)this.db.prepare("UPDATE ops SET state='pending' WHERE tx=?").run(tx.hash);
@@ -96,5 +125,7 @@ export class Relay {
      return {status:200,tx:op.tx,state};
    }catch{return {status:503};}
  }
- prune(now=Math.floor(Date.now()/1000)){this.db.prepare('DELETE FROM ops WHERE created<?').run(now-86400);}
+ // Unresolved operations must survive cleanup and restarts, otherwise a
+ // delayed broadcast could be replaced by a later request using the same nonce.
+ prune(now=Math.floor(Date.now()/1000)){this.db.prepare("DELETE FROM ops WHERE created<? AND nonce IS NOT NULL AND state IN ('confirmed','reverted')").run(now-86400);}
 }
