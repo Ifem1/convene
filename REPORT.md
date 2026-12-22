@@ -11,7 +11,7 @@ The integrated evidence is from a local chain-97 fork with public synthetic vect
 | FR-05 | PARTIAL | Factory pins legacy address, code hash and trustee. Convene.attestLegacy, deposit, executeLaunch. testCreatorCannotSwapLegacyOrBypassPortal | WBNB is the synthetic legacy asset. External authority evidence, independent holders and deployed successor missing |
 | FR-06 | PARTIAL | Convene.freeze, submitDecision, _advance. testAll36Decisions, testCascade, testSnapshotAndRedirection | Independent reconnect, additional circuit differentials and live liveness |
 | FR-07 | PARTIAL | Partner.launch, initializeDistribution, testIntegratedPortal and testPortalRevertPreservesRefunds | Live deployment, configuration and launch receipts |
-| FR-08 | PARTIAL | `redeem`, Convene._finish and _pay. _redeemAll checks payout and replay | Live claims, app recipient consent, relayer and class analysis |
+| FR-08 | PARTIAL | `redeem`, Convene._finish and _pay. _redeemAll checks payout and replay; recovery shows a conservative public class-size upper bound | Live claims, app recipient consent, relayer and class analysis |
 | FR-09 | PARTIAL | `reclaim`, cancelExpired, SDK backups, ops/recover.js, testWithheldProofCancelAll and testPausePreservesExits | Enrolled-seat recovery and outage testing; [live unenrolled and enrolled-note refunds](evidence/deployments/testnet-replacement-abort-verified.json) used synthetic actors |
 | FR-10 | PARTIAL | `disclose`, verifyDisclosure and SDK disclose. testIntegratedPortal accepts matching challenge and rejects a different one | Client consent/export UX and relying party single-use challenge management |
 | A01 | BLOCKED | [Factory and fork launch](evidence/flap-convene-149852905.log), [live cancellation receipt](evidence/deployments/testnet-cancellation-verified.json), [economics](evidence/flap-economics-149853012.log), [reduced allocation and claims](evidence/flap-economics-micro.log) | No actual token or pool launch receipt |
@@ -24,11 +24,11 @@ The integrated evidence is from a local chain-97 fork with public synthetic vect
 | A08 | PARTIAL | [Browser requests](evidence/studio.json), [ABI](circuits/protocol/public-inputs.json), [privacy analysis](PRIVACY.md) | Full storage, traffic, production operator logs, inference and collusion review |
 | A08a | PARTIAL | [EVM proof mutations](evidence/proofs/browser-evm.log), SDK ABI gate, testSnapshotAndRedirection, redeem and reclaim marker checks | Independent circuit and application review including export and noncanonical input coverage |
 | A08b | PARTIAL | [36 verified decisions and withheld proof](evidence/flap-convene-149851150.log), [raw times](evidence/proofs/synthetic-benchmarks.json) | Relay quotas, reconnect and real block latency, availability across clients |
-| A08c | BLOCKED | [Visibility matrix](PRIVACY.md), local browser inspection | Independent protected-flow and low-privacy reproduction |
+| A08c | BLOCKED | [Visibility matrix](PRIVACY.md), local browser inspection | Independent protected-flow and low-privacy reproduction; public class counts do not measure anonymity |
 | A09 | PARTIAL | Persistent public indexer with restart/reorg tests, relay ambiguous-nonce recovery tests, clean-context restoration, direct recovery screen, and [WASM recovery](evidence/proofs/local-recovery.log) | Live independent transport and crash/retry recovery, including resolving uncertain relay broadcasts |
 | A10 | BLOCKED | Desktop and mobile automated studio checks and screenshots in evidence | Complete application, five independent testers, comprehension results |
 | A11 | PARTIAL | Pinned packages, [npm SBOM](evidence/deployments/npm.cdx.json), setup hashes, deployment dry run, CI definition | Independent reproduction, deployment manifests for live contracts, full license review |
-| A12 | PARTIAL | [Live studio](https://convene-research-preview.vercel.app/studio.html), [continuous proof verification](evidence/video/fork-proof-checks.webm) | Three-minute actual Testnet pitch, public source release and authorized submission |
+| A12 | PARTIAL | [Live studio](https://convene-research-preview.vercel.app/studio.html), [continuous proof verification](evidence/video/fork-proof-checks.webm) | Three-minute actual Testnet pitch, X introduction, licensing review and authorized submission |
 
 ## Evidence boundaries
 

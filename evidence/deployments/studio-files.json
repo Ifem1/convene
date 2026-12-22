@@ -163,13 +163,13 @@
     },
     {
       "file": "recovery.html",
-      "size": 4349,
-      "sha256": "f195c209e641f9b1962d5c47e0583980eda2f57f6901a3625ea5fe1afea46e2c"
+      "size": 4577,
+      "sha256": "dbb91be806f2932df77118269d78f7139788949cb2981f3fab2ecfd62a764161"
     },
     {
       "file": "recovery.js",
-      "size": 317874,
-      "sha256": "bd8d388a201f31f06b0855d244cbb366d3c5e599bb23c3f99090a17f5a4ffd58"
+      "size": 318723,
+      "sha256": "3a095a83cbb7fd3be1a9e3efbdb302d761597e008b5a764f09441f266cf5162e"
     },
     {
       "file": "recovery.js.LEGAL.txt",

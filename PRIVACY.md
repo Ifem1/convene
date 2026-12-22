@@ -24,3 +24,6 @@ The pilot demonstrates functional proof verification on synthetic inputs. No ano
 ## Live synthetic Testnet evidence
 
 The two recorded Testnet cancellation journeys were operated from one host. Their wallet funding, transaction timing, issuers, public events and direct transaction senders can be correlated. They establish specific state transitions and refunds, not independent participants, anonymity or observational unlinkability. Browser note openings and proof witnesses are intended to remain client-side; complete network, extension, device and independent adversarial audits remain outstanding.
+
+
+The recovery screen can show a public upper bound for the selected deposit or terminal entitlement class. It counts matching public commitments before subtracting consumed notes or accounting for timing, role knowledge, counterparties, wallet reuse, issuer data or other side information. It is neither a measured effective anonymity set nor a count of distinct people; the real candidate set may be one. Independent inference measurement and privacy review remain outstanding.

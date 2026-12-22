@@ -11,6 +11,7 @@ const {chromium}=require('playwright');const fs=require('node:fs');const path=re
   await page.getByText('Direct actions').click();assert.match(await page.title(),/recovery/i);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.equal(await page.locator('#send').isDisabled(),true);
+  assert.equal(await page.getByText(/displayed class count is only an upper bound/).isVisible(),true);
   assert.equal(await page.locator('#credential-fields').isVisible(),true);
   await page.selectOption('#kind','decision');assert.equal(await page.locator('#slot-field').isVisible(),true);assert.equal(await page.locator('#recipient-field').isHidden(),true);
   await page.selectOption('#kind','disclose');assert.equal(await page.locator('#disclosure-fields').isVisible(),true);

@@ -25,10 +25,12 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   await page.locator('#note').setInputFiles({name:'note.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(encrypted))});
   await page.fill('#passphrase','synthetic local browser test passphrase');await page.fill('#recipient',address);await page.click('#prepare');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Proof verified locally'),null,{timeout:120000});
-  assert.equal(await page.locator('#send').isEnabled(),true);await page.click('#send');
+  assert.equal(await page.locator('#send').isEnabled(),true);
+  assert.match(await page.locator('#details').innerText(),/1 commitments at most; this is not an anonymity guarantee/);
+  await page.click('#send');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not confirmed'),null,{timeout:30000});
   assert(!methods.includes('eth_sendTransaction'));assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  fs.writeFileSync('evidence/deployments/recovery-browser-live.json',JSON.stringify({chainId:97,launcher:'0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4',browser:browser.version(),localProofVerified:true,spentReclaimRejected:true,broadcast:false,requestMethods:[...new Set(methods)],errors},null,2)+'\n');
+  fs.writeFileSync('evidence/deployments/recovery-browser-live.json',JSON.stringify({chainId:97,launcher:'0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4',browser:browser.version(),localProofVerified:true,publicClassUpperBound:1,spentReclaimRejected:true,broadcast:false,requestMethods:[...new Set(methods)],errors},null,2)+'\n');
   console.log('PASS: browser produced a local recovery proof and refused the already-spent note');await ctx.close();
  }finally{await browser.close();}
 })().catch(()=>{console.error('Live recovery browser check failed');process.exitCode=1});

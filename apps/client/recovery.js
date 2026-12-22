@@ -4,6 +4,7 @@ import {restoreNote,F} from '../../packages/sdk/src/notes.js';
 import {reclaim,redeem,enrollment,decision,disclose} from '../../packages/sdk/src/protocol.js';
 import {connectWallet,transactionForProof,submitDirect} from '../../packages/sdk/src/transactions.js';
 import {disclosureReceipt} from '../../packages/sdk/src/disclosure.js';
+import {publicClassUpperBound} from '../../packages/sdk/src/privacy.js';
 import abi from '../../contracts/Convene.abi.json' with {type:'json'};
 const el=id=>document.getElementById(id);
 let prepared,busy=false;
@@ -61,7 +62,9 @@ el('recover-form').onsubmit=async event=>{
   prepared={tx,wallet,manifest,snapshot,kind,params};
   const common=[['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Snapshot block',snapshot.height.toString()],['Wallet sender',wallet.address]];
   const action=kind==='enroll'?[['Action','Enroll funded note'],['Public role',['Liquidity','Builder','Supporter','Legacy holder'][params.role]],['Public slot',String(params.slot)],['Credential uniqueness marker',String(params.unique)]]:kind==='decision'?[['Action','Submit clearing decision'],['Public slot',String(params.slot)],['Public pass',String(params.pass)],['Public result',params.result?'Stay':'Leave']]:[['Recipient',recipient],['Asset',params.asset===0n?'tBNB':getAddress('0x'+params.asset.toString(16).padStart(40,'0'))],['Amount in base units',params.amount.toString()],['Relay fee','0'],['Proof expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()]];
-  details([...common,...action]);
+  const classBound=['enroll','unused','allocation','refund','departed'].includes(choice)?publicClassUpperBound(snapshot,choice,Number(params.bucket)):null;
+  const visibility=classBound===null?[]:[['Public class size before other information',String(classBound)+' commitments at most; this is not an anonymity guarantee']];
+  details([...common,...action,...visibility]);
   el('status').textContent='Proof verified locally. Review the details before submitting.';el('send').disabled=false;
  }catch(error){el('status').textContent='Could not prepare this request. Check the files, passphrase, action, wallet network and deployment. No transaction was sent.';}
  finally{el('passphrase').value='';for(const control of el('recover-form').elements)control.disabled=false;busy=false;}

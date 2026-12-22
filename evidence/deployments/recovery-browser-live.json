@@ -15,5 +15,6 @@
     "eth_getStorageAt",
     "eth_accounts"
   ],
-  "errors": []
+  "errors": [],
+  "publicClassUpperBound": 1
 }
