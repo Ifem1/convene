@@ -1,0 +1,42 @@
+{
+  "chainId": 97,
+  "block": 149927566,
+  "results": [
+    {
+      "name": "enroll0",
+      "address": "0x757dadB2E7ED9F2ddc0671810c3D9BE4bB2faaca",
+      "valid": true,
+      "mutatedAccepted": false
+    },
+    {
+      "name": "consent",
+      "address": "0x46457d1c30F17bAA342c01aab4D76Cf599bD8cAB",
+      "valid": true,
+      "mutatedAccepted": false
+    },
+    {
+      "name": "d0-0",
+      "address": "0xc97b45f51C04fD508FCD23e07941792eA83A88B8",
+      "valid": true,
+      "mutatedAccepted": false
+    },
+    {
+      "name": "reclaim",
+      "address": "0x981FA49488567358A79FCDc8603b9a1Ce9e48aE7",
+      "valid": true,
+      "mutatedAccepted": false
+    },
+    {
+      "name": "launch0",
+      "address": "0x24198FB63c5Ec7F340a5033e308121De6BcEaDb4",
+      "valid": true,
+      "mutatedAccepted": false
+    },
+    {
+      "name": "disclose",
+      "address": "0x0e0EaCeB2f2AEDaF2458F50A3Cb6E0352783cAaC",
+      "valid": true,
+      "mutatedAccepted": false
+    }
+  ]
+}

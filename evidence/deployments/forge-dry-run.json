@@ -1,0 +1,91 @@
+{
+  "status": "simulation only",
+  "chain": 97,
+  "receiptCount": 0,
+  "deployments": [
+    {
+      "contractName": "Partner",
+      "gas": 2354041
+    },
+    {
+      "contractName": "ZKTranscriptLib",
+      "gas": 1893511
+    },
+    {
+      "contractName": "RelationsLib",
+      "gas": 2543716
+    },
+    {
+      "contractName": "ZKTranscriptLib",
+      "gas": 1893543
+    },
+    {
+      "contractName": "RelationsLib",
+      "gas": 2543716
+    },
+    {
+      "contractName": "ZKTranscriptLib",
+      "gas": 1893543
+    },
+    {
+      "contractName": "RelationsLib",
+      "gas": 2543716
+    },
+    {
+      "contractName": "ZKTranscriptLib",
+      "gas": 1893543
+    },
+    {
+      "contractName": "RelationsLib",
+      "gas": 2543716
+    },
+    {
+      "contractName": "ZKTranscriptLib",
+      "gas": 1893543
+    },
+    {
+      "contractName": "RelationsLib",
+      "gas": 2693329
+    },
+    {
+      "contractName": "ZKTranscriptLib",
+      "gas": 1893543
+    },
+    {
+      "contractName": "RelationsLib",
+      "gas": 2693329
+    },
+    {
+      "contractName": "Poseidon2Yul_BN254",
+      "gas": 3284232
+    },
+    {
+      "contractName": "HonkVerifier",
+      "gas": 4949496
+    },
+    {
+      "contractName": "HonkVerifier",
+      "gas": 4947265
+    },
+    {
+      "contractName": "HonkVerifier",
+      "gas": 4949496
+    },
+    {
+      "contractName": "HonkVerifier",
+      "gas": 4949512
+    },
+    {
+      "contractName": "HonkVerifier",
+      "gas": 4949231
+    },
+    {
+      "contractName": "HonkVerifier",
+      "gas": 4949465
+    },
+    {
+      "contractName": "ConveneFactory",
+      "gas": 8078831
+    }
+  ]
+}

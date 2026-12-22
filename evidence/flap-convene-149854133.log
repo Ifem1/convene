@@ -1,0 +1,24 @@
+Compiling 1 files with Solc 0.8.27
+Solc 0.8.27 finished in 40.21s
+Compiler run successful!
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 2 tests for test/Protocol.t.sol:EconomicsForkTest
+[PASS] testBelowMinimum() (gas: 87752817)
+[PASS] testMinimum() (gas: 90838838)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 18.12s (14.84s CPU time)
+
+Ran 10 tests for test/Protocol.t.sol:ProtocolForkTest
+[PASS] testAll36Decisions() (gas: 112816831)
+[PASS] testCascade() (gas: 79367079)
+[PASS] testCreatorCannotSwapLegacyOrBypassPortal() (gas: 160816)
+[PASS] testEnrollmentAndCutoffRaces() (gas: 25654305)
+[PASS] testIntegratedPortal() (gas: 84303502)
+[PASS] testPausePreservesExits() (gas: 56445758)
+[PASS] testPortalRevertPreservesRefunds() (gas: 77148416)
+[PASS] testPullPaymentIsolation() (gas: 35200096)
+[PASS] testSnapshotAndRedirection() (gas: 34414840)
+[PASS] testWithheldProofCancelAll() (gas: 59227254)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 20.78s (13.09s CPU time)
+
+Ran 2 test suites in 20.79s (38.90s CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

@@ -9,8 +9,8 @@ import { h, tree, condition, rights, funding, F } from '../packages/sdk/src/note
 import { clearInventory } from '../packages/policy/src/clearing.js';
 
 const variant=process.argv[2]??'';
-assert(['','floor','below'].includes(variant));
-const dir='contracts/fixtures/'+variant, tmp=mkdtempSync(tmpdir()+'/convene-synthetic-');
+assert(['','floor','below','exits'].includes(variant));
+const dir='contracts/fixtures/'+(variant==='exits'?'':variant), tmp=mkdtempSync(tmpdir()+'/convene-synthetic-');
 process.on('exit',()=>rmSync(tmp,{recursive:true,force:true}));
 const crs=process.env.CONVENE_CRS_DIR;
 assert(crs);
@@ -83,8 +83,19 @@ const enrol=(i,slot,revision)=>({
 const old=rights(notes[0]),replacement=rights(notes[8]);
 const consent={policy,slot:0,revision:0,condition:condition(notes[0],0),role:0,bucket:0,current_owner:old.owner,current_output:old.output,
   new_owner:replacement.owner,new_output:replacement.output,marker:funded(8).marker,refund:old.refund,expiry:cutoff-1,...owner(0),refund_key:notes[0].refund_key};
-await prove('consent','consent',consent,[{owner_key:42n},{terminal:77n},{refund_key:33n}]);
+if(variant!=='exits')await prove('consent','consent',consent,[{owner_key:42n},{terminal:77n},{refund_key:33n}]);
 const payout={asset:0,amount:nativeUnit,recipient:0xabc200,fee:0,expiry};
+if(variant==='exits'){
+  const failed=[0,2,3,4,5,6,7],leaves=failed.map(i=>h(20,notes[i].bucket,rights(notes[i]).output));
+  for(const [index,i] of failed.entries()){
+    const {root,path}=tree(leaves,index),bucket=notes[i].bucket;
+    await prove('redeem','failedRefund'+index,{...payout,policy,tree:root,branch:0,bucket,recipient:0xabc201+index,amount:bucket?unit:2n*unit,
+      asset:bucket?BigInt(legacy):0n,marker:h(14,policy,notes[i].terminal),...owner(i),path,index});
+  }
+  for(const i of [0,1,8])await prove('reclaim','unused'+i,{...funded(i),...payout,recipient:0xabc260+i});
+  write('evidence/proofs/exit-benchmarks.json',JSON.stringify({cpu:cpus()[0].model,node:process.version,metrics},null,2)+'\n');
+  process.exit(0);
+}
 await prove('reclaim','reclaim',{...funded(9),...payout},[{index:0},{marker:5n}]);
 const enrollmentDigest=(prev,x)=>digest(prev,x.slot,x.revision,x.role,x.bucket,x.condition,x.owner_commit,x.output,x.unique,x.marker,issuer_root);
 const trace=async(prefix,ids,includeReplacement)=>{

@@ -1,0 +1,76 @@
+# Reproduction and operations
+
+## Environment
+
+Use Linux x86-64, Node 24.22.3, npm, curl, Python 3, Chromium, Playwright 1.62.1, Foundry 1.11.0 and Solidity 0.8.27 for the pilot. The upstream examples used 0.8.26. Noir 1.0.0 and Barretenberg 6.1.0 are needed to regenerate keys. `scripts/ci-tools.sh` downloads explicit GitHub releases and checks their SHA-256 before extraction to a fresh RUNNER_TEMP. The observed solc 0.8.27 executable SHA-256 was `b9977d500c17cba6f0032ca939ef98c4decf6363f19f386d05fb02f708115264`. Compare independent upstream checksums before deployment. Check the npm lockfile, third-party licenses, [SBOM](evidence/deployments/npm.cdx.json), generated verifier license, [source pins](evidence/deployments/flap-source.sha256) and security notes.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+sha256sum --check evidence/deployments/flap-source.sha256
+export CONVENE_CRS_DIR="$(mktemp -d)"
+cp dist/g1.bin "$CONVENE_CRS_DIR/bn254_g1_compressed.dat"
+cp dist/g2.bin "$CONVENE_CRS_DIR/bn254_g2.dat"
+bash scripts/build-verifiers.sh
+git diff --exit-code -- contracts/src/generated evidence/proofs
+npm run build
+nargo test --program-dir circuits/experiments/threshold_decision
+forge test --root circuits/experiments/threshold_decision/evm -vv
+node scripts/test-local-prover.js
+node scripts/privacy-check.js
+```
+
+Building the web bundle from a clean checkout uses the pinned ABI/ACIR and verification keys. With Nargo artifacts present the build compares their ABI and bytecode. Native fixtures are randomized. To regenerate use **a separate checkout** and run `node scripts/prove-fixtures.js` with no argument, then again with each of `floor`, `below` and `exits`. Regeneration changes serialized proofs and benchmark timings. Never supply real witnesses. Only synthetic public vectors are accepted by this generator.
+
+## Browser and contract verification
+
+```sh
+npx --no-install playwright install chromium
+export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+node scripts/test-backup-browser.cjs
+TRIALS=30 node scripts/test-proof-browser.cjs
+node scripts/test-studio.cjs
+node scripts/test-browser-journey.cjs
+forge test --root contracts --match-contract VerifierTest --fuzz-runs 256 -vv
+export BSC_TESTNET_RPC=https://data-seed-prebsc-1-s1.bnbchain.org:8545
+python3 scripts/inspect-flap-testnet.py
+forge test --root contracts --fork-url "$BSC_TESTNET_RPC" --match-contract '.*ForkTest' -vv
+bash scripts/browser-fork.sh
+python3 scripts/verify-site.py
+```
+
+The browser tests write evidence files and can change the browser fixture proof. Run in a disposable checkout. The site hash check expects the original committed native fixtures. The fork tests select a current head. To replay a specific historical run add `--fork-block-number` with its recorded block on a chain-97 archive provider. The public endpoint pruned an earlier block. All funding, deployment and time changes in these tests are ephemeral. They are not explorer evidence.
+
+## Isolated services
+
+The static client uses the existing isolated Vercel project. See [infrastructure](docs/infrastructure.md) for the deployment and [file digests](evidence/deployments/studio-files.json). Publish only the contents of `dist`. Never upload a workspace archive. To roll back, select an earlier verified deployment on that project. Keep older verification artifacts available for outstanding obligations. There is no enabled live settlement route or deployed gas sponsor.
+
+`services/relay/src/relay.js` is a single-process Node SQLite component. A dedicated signer and known chain-97 launcher pins, bounded gas budget and private database path are required. It accepts only exact signed, proof-bearing calldata. It preflights using estimateGas, stores a hash before dispatch and reconciles independently by transaction hash. Restart with the same ledger. Never silently change the recipient, retry an ambiguous send with another nonce or share the signer. The host must implement endpoint controls, enforce ingress size limits, avoid raw request logging and invoke the 24-hour purge. A hash recorded before a crash can remain unknown. No production HTTP, funding or retention guarantees are claimed.
+
+## Dry deployment and live dependencies
+
+`contracts/script/Deploy.s.sol` checks chain, known proxy and EIP-1967 implementation code hashes, deploys the hash implementation, verification suite and factory, and rechecks suite addresses. This command simulates the pilot with an explicitly synthetic trustee and never broadcasts.
+
+```sh
+cd contracts
+forge script script/Deploy.s.sol:Deploy --sig 'run(address,address)' \
+  0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd 0x0000000000000000000000000000000000abc124 \
+  --rpc-url "$BSC_TESTNET_RPC" --sender 0x1D3e74FB0E098070270B5a975F80Cce0e5AEd9BE
+```
+
+[Simulation](evidence/deployments/forge-dry-run.json) produced 21 contract creations and zero receipts. No predicted address is a deployment. An actual pilot requires a funded, owner-recoverable testnet-only signer, a verified legacy contract and trustee, approved code hashes, independently checked signing configuration and a fresh Portal preflight. Never supply a key on the command line. Pin every linked runtime hash, transaction hash, verification key, chain ID, creation block and confirmed launcher record from actual receipts. On mismatch or reorg suspend new writes, rewind public projections and recheck receipts. Never reassign live funds to a replacement implementation.
+
+## Recovery
+
+After a live deployment has been authenticated, use a local manifest containing `chainId` 97, checksummed `launcher`, `factory`, decimal-string `policy` and `runtime` keyed by checksummed contract address with Keccak runtime hashes for the Portal, factory, launcher, hasher and six verifiers. Independently check the pinned proxy implementations and linked libraries. There is no live manifest today.
+
+`node ops/recover.js MANIFEST NOTE METHOD DESTINATION OUTPUT` reads the passphrase from file descriptor 3 supplied by a confidential local source. Methods are `unused`, `allocation`, `refund` or `departed`. It queries the entire public inventory at one block, checks the hash again, restores the note locally and writes a new mode-0600 unsigned transaction file. It does not broadcast, guarantee finality or check that a marker is unspent via a holder-specific lookup. Check current state, network, destination, fees, data and expiry before submitting. Direct submission can reveal sender linkage. Do not use the studio's synthetic note for this procedure. The full CLI has not been validated against a live deployment.
+
+## Custody
+
+`node scripts/role-vault.js check` validates local role custody without outputting keys. The temporary owner-only directory is `~/.local/state/convene-97`. Only `addresses.json` contains the role-address inventory. Do not publish the role mapping. Do not copy or expose the local identity. Once an authenticated owner age public recipient is supplied, `node scripts/role-vault.js handover PUBLIC_RECIPIENT` creates a new private `owner.age` encrypted to that recipient. Transfer ciphertext using restricted owner-controlled storage and confirm independent restore and address checks. The workflow does not overwrite an existing vault. No owner export has been made. Temporary workspace storage can disappear. Never use these disposable keys for any other chain or real assets.
+
+## Current Testnet pilot contracts
+
+The factory at `0x64B191D795A252cCffDaDBEA29A2F48e131281AD` and its verifier suite were deployed on chain 97 in 21 confirmed transactions. Public receipts and runtime hashes are in `evidence/deployments/testnet-contracts.json`, and the onchain factory configuration is in `evidence/deployments/testnet-configuration.json`. Six proof verifiers were exercised with valid and mutated public inputs through read-only Testnet calls at block 149927566. Explorer source verification remains outstanding. The synthetic WBNB asset and trustee are fixed in the factory. There is no registered launcher or live pool yet. The deployment was performed from the locally held disposable deployer and remains subject to the owner handover described above.

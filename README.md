@@ -1,0 +1,35 @@
+# Convene
+
+A privacy-first pilot for coordinating conditional participation in Flap Pool Launch. A funded cohort can include a replacement participant and voluntary legacy-token holders. Each active seat proves its own decision on every pass. The launcher enforces the complete inventory, and a missed proof leads to cancellation and recovery.
+
+**[Open the browser proof studio](https://convene-research-preview.vercel.app/studio.html)** · [Verification matrix](REPORT.md) · [Protocol design](ARCHITECTURE.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Reproduction](DEPLOYMENT.md)
+
+**Current boundary** — The site uses synthetic examples. Solidity and real Flap Portal code have executed on a local fork of BSC Testnet with simulated actors, balances and time. The factory, hasher and verifiers are deployed on BSC Testnet with recorded receipts. No live launcher, integrated launch, independent audit or approved listing exists. Do not deposit assets.
+
+## Try it
+
+Use **Verify proofs** to check the successful run, missing-role cascade, withheld-proof abort and eight-pass cascade. **Private note** generates a fresh decision proof on this device. Export an encrypted synthetic note and restore it in another browser. The recorded round cannot be joined. The website uses local WASM and has no wallet or operator telemetry integration.
+
+## Reproduce locally
+
+Use Node 24.22.3. The initial build fetches two public setup files over HTTPS and checks SHA-256. For offline builds with an existing pinned CRS directory set `CONVENE_CRS_DIR`. A Chromium executable and Playwright's ffmpeg are needed for recordings.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+node scripts/test-local-prover.js
+node scripts/test-studio.cjs
+forge test --root contracts --match-contract VerifierTest -vv
+forge test --root contracts --fork-url https://data-seed-prebsc-1-s1.bnbchain.org:8545 --match-contract '.*ForkTest' -vv
+```
+
+The [deployment guide](DEPLOYMENT.md) includes versions, reproduction commands and restrictions. [Raw evidence](evidence/) includes the clean checkout log, proof timings, the continuous studio recording, fork checks and site hashes. See [measured costs](docs/benchmarks.md). The original six reference tests and December 20 specification are preserved. [PRD.md](PRD.md) is the canonical December 21 specification.
+
+## Repository map
+
+- `contracts/src` contains the factory, per-round implementation, partner library, official Flap interfaces and generated EVM verifiers. Tests and synthetic fixture proofs are under `contracts/test` and `contracts/fixtures`.
+- `circuits/protocol` holds the Noir statements, public field order and browser bytecode. The original comparison experiment is isolated in `circuits/experiments`.
+- `packages/sdk` implements independent note secrets, commitments, encrypted transfer and recovery, public-state reconstruction, witness construction and local proving. `packages/policy` is a synthetic plaintext oracle only.
+- `apps/web` and `apps/client` supply the site and worker. `services/indexer` and `services/relay` are local components. `ops/recover.js` prepares unsigned exit calldata against independently pinned live state when available.
+- `CHECKPOINT.md` records the current continuation point. `REPORT.md` lists every FR and A gate with its limitations.

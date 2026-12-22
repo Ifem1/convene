@@ -1,0 +1,96 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "node": "v24.22.3",
+  "metrics": [
+    {
+      "p": "redeem",
+      "name": "failedRefund0",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 255.56908700000008,
+      "proveAndVerifyMs": 1301.244532
+    },
+    {
+      "p": "redeem",
+      "name": "failedRefund1",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 13.017084999999952,
+      "proveAndVerifyMs": 929.8839360000002
+    },
+    {
+      "p": "redeem",
+      "name": "failedRefund2",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 11.587111999999706,
+      "proveAndVerifyMs": 509.012835
+    },
+    {
+      "p": "redeem",
+      "name": "failedRefund3",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 14.447559000000183,
+      "proveAndVerifyMs": 497.79403600000023
+    },
+    {
+      "p": "redeem",
+      "name": "failedRefund4",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 13.266805000000204,
+      "proveAndVerifyMs": 447.62053900000046
+    },
+    {
+      "p": "redeem",
+      "name": "failedRefund5",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 4.773503999999775,
+      "proveAndVerifyMs": 445.97959900000023
+    },
+    {
+      "p": "redeem",
+      "name": "failedRefund6",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 10,
+      "witnessMs": 7.928450000000339,
+      "proveAndVerifyMs": 523.4703079999999
+    },
+    {
+      "p": "reclaim",
+      "name": "unused0",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 9,
+      "witnessMs": 8.955793000000085,
+      "proveAndVerifyMs": 564.7505599999995
+    },
+    {
+      "p": "reclaim",
+      "name": "unused1",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 9,
+      "witnessMs": 6.98370900000009,
+      "proveAndVerifyMs": 583.7416720000001
+    },
+    {
+      "p": "reclaim",
+      "name": "unused8",
+      "negativeWitnessCases": 0,
+      "bytes": 7232,
+      "publicWords": 9,
+      "witnessMs": 3.4238390000000436,
+      "proveAndVerifyMs": 828.6669039999997
+    }
+  ]
+}

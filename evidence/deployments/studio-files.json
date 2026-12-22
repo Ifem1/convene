@@ -68,8 +68,8 @@
     },
     {
       "file": "index.html",
-      "size": 9190,
-      "sha256": "accd1f5e5c42ba2929ecad8f00426d645d6d2ee1643ad3380bd05245715d9cfb"
+      "size": 9244,
+      "sha256": "1b609e43ae2181eb3437106000186f1aecca815082d54236be93e6cdb9c05a69"
     },
     {
       "file": "manifest.json",
@@ -108,8 +108,8 @@
     },
     {
       "file": "studio.html",
-      "size": 8669,
-      "sha256": "d488edf26173edfe67dd80a7c1996da4f53d0fca8a262ed670ba9196e56cf0fd"
+      "size": 8719,
+      "sha256": "938586593fba5f9f2c503e4f6a1bd63b150ef159ff97d784ce94d096e17d657a"
     },
     {
       "file": "studio.js",

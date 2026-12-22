@@ -1,0 +1,173 @@
+5b13aedd4732fb984e3d2b8dd1db05bbff79cb3a
+
+added 43 packages in 12s
+
+> convene@0.0.0 test
+> node --test packages/policy/test/*.test.js packages/sdk/test/*.test.js services/indexer/test/*.test.js services/relay/test/*.test.js
+
+✔ eight-seat simultaneous cascade and stability (3.42883ms)
+✔ self counts, circular dependencies, zero and empty (2.974268ms)
+✔ quote evaluated from current cohort using exact integer arithmetic (0.235004ms)
+✔ greatest feasible subset matches brute force across all small threshold configurations (152.602901ms)
+✔ public criteria report separate failures for final cohort (0.492296ms)
+✔ reject malformed inventory and arithmetic overflow (2.301787ms)
+✔ eight single-seat removals require 36 decisions plus empty stability check (1.377906ms)
+✔ random bounded cohorts match exhaustive independent quote-aware feasible-set oracle (113.618794ms)
+✔ encrypted export imports across JSON serialization without plaintext (398.855075ms)
+✔ fresh exports use independent salt and IV (389.416755ms)
+✔ wrong password and mutations of ciphertext, salt and IV fail authentication (1151.134284ms)
+✔ rejects unsupported parameters, malformed envelope and out-of-bounds inputs (204.244253ms)
+✔ encrypted note restoration preserves commitments and enforces round (698.323412ms)
+✔ complete bucket paths and scoped ownership rotate with fresh refund rights (221.982019ms)
+✔ redemption ABI has no public slot, owner, funding, credential or path identifiers (2.063936ms)
+✔ recipient-specific condition transfer preserves fresh spending secrets and rejects stale revisions (264.926396ms)
+✔ append sorts public logs, tracks depth and deduplicates repeated batches (7.41148ms)
+✔ reorg removes orphaned public events and replaces branch atomically (6.534624ms)
+✔ rejects gaps, wrong ancestry, stale tips, duplicate logs and conflicting same-block data (1.726159ms)
+✔ copies allowed public fields and rejects cross-chain or malformed log identities (1.405389ms)
+✔ a reorg can revoke depth confirmation without preserving orphan logs (2.726467ms)
+✔ ephemeral signature covers exact calldata, domain and expiry. Reject overlong payloads and private extras (290.08953ms)
+✔ synthetic transport failure after signing remains unknown, deduplicated and reorg-aware (156.629236ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5831.131511
+contracts/src/flap/Distribution.sol: OK
+contracts/src/flap/ILauncher.sol: OK
+contracts/src/flap/IPortal.sol: OK
+contracts/src/flap/IStrategy.sol: OK
+contracts/src/flap/IVaultSchemas.sol: OK
+contracts/src/flap/LaunchExtensionHelper.sol: OK
+contracts/src/flap/LaunchVaultAddresses.sol: OK
+contracts/src/flap/LauncherFactoryBase.sol: OK
+contracts/src/flap/LauncherHelper.sol: OK
+
+> convene@0.0.0 build
+> node scripts/build-web.js
+
+Built static research preview in dist/
+Scheme is: ultra_honk, num threads: 3 (mem: 5.02 MiB)
+CircuitProve: Proving key computed in 24 ms (mem: 12.55 MiB)
+VK saved to "circuits/protocol/decision/target/vk" (mem: 35.90 MiB)
+VK Hash saved to "circuits/protocol/decision/target/vk_hash" (mem: 35.90 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.49 MiB)
+ZK Honk solidity verifier saved to "contracts/src/generated/decision.sol" (mem: 6.54 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.12 MiB)
+CircuitProve: Proving key computed in 19 ms (mem: 14.29 MiB)
+VK saved to "circuits/protocol/enroll/target/vk" (mem: 46.01 MiB)
+VK Hash saved to "circuits/protocol/enroll/target/vk_hash" (mem: 46.01 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.49 MiB)
+ZK Honk solidity verifier saved to "contracts/src/generated/enroll.sol" (mem: 6.54 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.12 MiB)
+CircuitProve: Proving key computed in 13 ms (mem: 12.66 MiB)
+VK saved to "circuits/protocol/consent/target/vk" (mem: 35.73 MiB)
+VK Hash saved to "circuits/protocol/consent/target/vk_hash" (mem: 35.73 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.49 MiB)
+ZK Honk solidity verifier saved to "contracts/src/generated/consent.sol" (mem: 6.54 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.12 MiB)
+CircuitProve: Proving key computed in 15 ms (mem: 13.29 MiB)
+VK saved to "circuits/protocol/redeem/target/vk" (mem: 36.40 MiB)
+VK Hash saved to "circuits/protocol/redeem/target/vk_hash" (mem: 36.40 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.49 MiB)
+ZK Honk solidity verifier saved to "contracts/src/generated/redeem.sol" (mem: 6.54 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.12 MiB)
+CircuitProve: Proving key computed in 17 ms (mem: 13.16 MiB)
+VK saved to "circuits/protocol/reclaim/target/vk" (mem: 36.27 MiB)
+VK Hash saved to "circuits/protocol/reclaim/target/vk_hash" (mem: 36.27 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.49 MiB)
+ZK Honk solidity verifier saved to "contracts/src/generated/reclaim.sol" (mem: 6.54 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.12 MiB)
+CircuitProve: Proving key computed in 17 ms (mem: 13.08 MiB)
+VK saved to "circuits/protocol/disclose/target/vk" (mem: 36.25 MiB)
+VK Hash saved to "circuits/protocol/disclose/target/vk_hash" (mem: 36.25 MiB)
+Scheme is: ultra_honk, num threads: 3 (mem: 5.49 MiB)
+ZK Honk solidity verifier saved to "contracts/src/generated/disclose.sol" (mem: 6.54 MiB)
+
+> convene@0.0.0 build
+> node scripts/build-web.js
+
+Built static research preview in dist/
+[threshold_decision_experiment] Running 6 test functions
+[threshold_decision_experiment] Testing false_decision ... ok
+[threshold_decision_experiment] Testing reject_threshold_out_of_range ... ok
+[threshold_decision_experiment] Testing reject_wrong_false ... ok
+[threshold_decision_experiment] Testing reject_wrong_true ... ok
+[threshold_decision_experiment] Testing true_decision ... ok
+[threshold_decision_experiment] Testing reject_count_out_of_range ... ok
+[threshold_decision_experiment] 6 tests passed
+PASS: full bucket reconstruction, WASM proof, pinned verification key and reclaim calldata
+Browser/Node backup interoperability: passed (synthetic data)
+{
+  browser: '156.0.8078.79',
+  requests: [
+    '/index.html',
+    '/styles.css',
+    '/app.js',
+    '/fonts/dm-sans-latin.woff2',
+    '/fonts/dm-serif-regular-latin.woff2',
+    '/fonts/dm-serif-italic-latin.woff2',
+    '/clearing.js',
+    '/prover.js',
+    '/g1.bin',
+    '/g2.bin',
+    '/relations.json',
+    '/barretenberg-QHL2KO6R.js',
+    '/noirc_abi_wasm_bg.wasm',
+    '/acvm_js_bg.wasm'
+  ],
+  violations: [],
+  ms: [ 10211.899999999441 ],
+  bytes: 7232
+}
+Compiling 25 files with Solc 0.8.27
+Solc 0.8.27 finished in 14.91s
+Compiler run successful!
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 2 tests for test/Protocol.t.sol:VerifierTest
+[PASS] testBrowserProof() (gas: 2250136)
+[PASS] testPublicFieldMutations() (gas: 45587299)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 201.52ms (201.10ms CPU time)
+
+Ran 1 test suite in 203.04ms (201.52ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+Compiling 2 files with Solc 0.8.27
+Solc 0.8.27 finished in 2.32s
+Compiler run successful!
+
+Ran 3 tests for test/Verifier.t.sol:ExperimentalVerifierTest
+[PASS] testChangedProofFails() (gas: 532736)
+[PASS] testEachChangedPublicInputFails() (gas: 4545148)
+[PASS] testValidSyntheticProof() (gas: 2721868)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 21.59ms (27.06ms CPU time)
+
+Ran 1 test suite in 26.89ms (21.59ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+No files changed, compilation skipped
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 2 tests for test/Protocol.t.sol:EconomicsForkTest
+[PASS] testBelowMinimum() (gas: 87752817)
+[PASS] testMinimum() (gas: 90838838)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 19.17s (15.96s CPU time)
+
+Ran 9 tests for test/Protocol.t.sol:ProtocolForkTest
+[PASS] testAll36Decisions() (gas: 112816919)
+[PASS] testCascade() (gas: 52055023)
+[PASS] testCreatorCannotSwapLegacyOrBypassPortal() (gas: 160794)
+[PASS] testEnrollmentAndCutoffRaces() (gas: 25654305)
+[PASS] testIntegratedPortal() (gas: 84303503)
+[PASS] testPausePreservesExits() (gas: 56445737)
+[PASS] testPortalRevertPreservesRefunds() (gas: 77148395)
+[PASS] testSnapshotAndRedirection() (gas: 34414818)
+[PASS] testWithheldProofCancelAll() (gas: 59227233)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 21.52s (13.93s CPU time)
+
+Ran 2 test suites in 21.52s (40.69s CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)
+success 29 of 29 proof records verified locally.
+cascade 20 of 20 proof records verified locally.
+withheld 21 of 21 proof records verified locally.
+worst 44 of 44 proof records verified locally.
+VERIFIED_BUILD_COMPLETED

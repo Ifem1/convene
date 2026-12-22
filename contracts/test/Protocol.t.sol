@@ -19,7 +19,7 @@ interface Vm {
     function prank(address, address) external;
     function warp(uint256) external;
     function expectRevert() external;
-    function chainId(uint256) external;
+    function etch(address account, bytes calldata code) external;
 }
 
 interface Wrapped is Token {
@@ -58,6 +58,15 @@ contract VerifierTest is Fixtures {
 
     function setUp() public {
         install();
+    }
+
+    function testFuzzChangedRedemptionField(uint8 fieldIndex, bytes32 delta) public view {
+        Convene.Evidence memory e = evidence("launch5");
+        bytes32[] memory a = new bytes32[](e.inputs.length);
+        for (uint256 j; j < a.length; j++) a[j] = bytes32(e.inputs[j]);
+        uint256 i = uint256(fieldIndex) % a.length;
+        a[i] = bytes32(addmod(uint256(a[i]), 1 + uint256(delta) % (F - 1), F));
+        _reject(suite[4], e.proof, a);
     }
 
     function testBrowserProof() public view {
@@ -175,6 +184,21 @@ contract EconomicsForkTest is RoundFork {
 
     function testBelowMinimum() public {
         checkFloor("below", false);
+    }
+}
+
+contract ReentrantReceiver {
+    bool public blocked;
+    bytes private nested;
+
+    function configure(bytes calldata data) external {
+        nested = data;
+    }
+
+    receive() external payable {
+        (bool ok, bytes memory reason) = msg.sender.call(nested);
+        require(!ok && bytes4(reason) == Convene.Closed.selector);
+        blocked = true;
     }
 }
 
@@ -375,6 +399,28 @@ contract ProtocolForkTest is RoundFork {
         _redeemAll("cancel");
     }
 
+    function testPullPaymentIsolation() public {
+        _replace();
+        vm.warp(round.deadline());
+        round.cancelExpired();
+        Convene.Evidence memory e = evidence("cancel0");
+        address recipient = address(uint160(e.inputs[7]));
+        require(recipient.code.length == 0);
+        vm.etch(recipient, hex"60006000fd");
+        vm.expectRevert();
+        round.redeem(e);
+        require(!round.spent(e.inputs[2]) && round.principal(0) == 14 ether);
+        round.redeem(evidence("cancel1"));
+        require(round.principal(0) == 12 ether);
+        vm.etch(recipient, type(ReentrantReceiver).runtimeCode);
+        Convene.Evidence memory another = evidence("cancel2");
+        ReentrantReceiver(payable(recipient)).configure(abi.encodeCall(Convene.redeem, (another)));
+        round.redeem(e);
+        require(!round.spent(another.inputs[2]));
+        round.redeem(another);
+        require(ReentrantReceiver(payable(recipient)).blocked() && round.principal(0) == 8 ether);
+    }
+
     function testCascade() public {
         round.enroll(evidence("enroll0"));
         for (uint256 i = 1; i < 7; i++) round.enroll(evidence(string.concat("failenroll", vm.toString(i))));
@@ -386,6 +432,17 @@ contract ProtocolForkTest is RoundFork {
             if (i != 1) round.submitDecision(evidence(string.concat("faild1-", vm.toString(i))));
         }
         require(round.mask() == 0 && round.phase() == Convene.Phase.Cancelled);
+        for (uint256 i; i < 7; i++) round.redeem(evidence(string.concat("failedRefund", vm.toString(i))));
+        Convene.Evidence memory spent = evidence("unused0");
+        vm.expectRevert();
+        round.reclaim(spent);
+        round.reclaim(evidence("unused1"));
+        round.reclaim(evidence("unused8"));
+        round.reclaim(evidence("reclaim"));
+        require(
+            round.principal(0) == 0 && round.principal(1) == 0 && address(round).balance == 0
+                && legacy.balanceOf(address(round)) == 0
+        );
     }
 
     function testAll36Decisions() public {
