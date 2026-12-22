@@ -1,0 +1,1335 @@
+{
+  "version": 1,
+  "revision": "15dc569ff6fba04aa94ef03abda82ddfee8b9929",
+  "node": "v24.22.3",
+  "browser": "156.0.8078.79",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "reportedHostMemoryBytes": 10452434944,
+  "environment": "headless Chromium on the same cloud host, one proof worker, intercepted local assets",
+  "method": "one cold warm-up; 30 sequential samples per relation in round-robin order; enrollment and decision cycle eight synthetic statements, other paths vary one public field each time; timings include witness generation, proof generation and local proof verification",
+  "requestedTrialsPerRelation": 30,
+  "raw": [
+    {
+      "kind": "warmup",
+      "trial": 0,
+      "ms": 5815.60000000149,
+      "bytes": 7616
+    },
+    {
+      "kind": "enroll",
+      "trial": 0,
+      "ms": 1009.3000000044703,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 0,
+      "ms": 412.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 0,
+      "ms": 407.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 0,
+      "ms": 468.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 0,
+      "ms": 465.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 0,
+      "ms": 488.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 1,
+      "ms": 673,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 1,
+      "ms": 375.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 1,
+      "ms": 360,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 1,
+      "ms": 447.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 1,
+      "ms": 464.79999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 1,
+      "ms": 438.79999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 2,
+      "ms": 621.0999999940395,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 2,
+      "ms": 371.80000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 2,
+      "ms": 369,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 2,
+      "ms": 450.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 2,
+      "ms": 460.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 2,
+      "ms": 436.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 3,
+      "ms": 641.6000000014901,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 3,
+      "ms": 368.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 3,
+      "ms": 365.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 3,
+      "ms": 451,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 3,
+      "ms": 430.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 3,
+      "ms": 457.80000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 4,
+      "ms": 606.1000000014901,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 4,
+      "ms": 335,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 4,
+      "ms": 349.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 4,
+      "ms": 513.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 4,
+      "ms": 433.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 4,
+      "ms": 442.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 5,
+      "ms": 624.8999999985099,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 5,
+      "ms": 340.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 5,
+      "ms": 363.69999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 5,
+      "ms": 465.80000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 5,
+      "ms": 435.90000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 5,
+      "ms": 442.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 6,
+      "ms": 620.3999999985099,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 6,
+      "ms": 344,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 6,
+      "ms": 364.40000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 6,
+      "ms": 538.2999999970198,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 6,
+      "ms": 442.69999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 6,
+      "ms": 431.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 7,
+      "ms": 607.3000000044703,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 7,
+      "ms": 346.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 7,
+      "ms": 383.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 7,
+      "ms": 458.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 7,
+      "ms": 501.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 7,
+      "ms": 500.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 8,
+      "ms": 630.4000000059605,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 8,
+      "ms": 363.6000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 8,
+      "ms": 416.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 8,
+      "ms": 611.6000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 8,
+      "ms": 586.0999999940395,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 8,
+      "ms": 446.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 9,
+      "ms": 607.0999999940395,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 9,
+      "ms": 338.79999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 9,
+      "ms": 398.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 9,
+      "ms": 450.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 9,
+      "ms": 437,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 9,
+      "ms": 427.90000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 10,
+      "ms": 596.3999999985099,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 10,
+      "ms": 365,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 10,
+      "ms": 391.6000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 10,
+      "ms": 438.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 10,
+      "ms": 441,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 10,
+      "ms": 433.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 11,
+      "ms": 629.3999999985099,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 11,
+      "ms": 348.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 11,
+      "ms": 352.40000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 11,
+      "ms": 460.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 11,
+      "ms": 439.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 11,
+      "ms": 436.40000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 12,
+      "ms": 600.5,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 12,
+      "ms": 346.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 12,
+      "ms": 345.59999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 12,
+      "ms": 455.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 12,
+      "ms": 436.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 12,
+      "ms": 426.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 13,
+      "ms": 597.6000000014901,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 13,
+      "ms": 342,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 13,
+      "ms": 348.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 13,
+      "ms": 441.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 13,
+      "ms": 438.90000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 13,
+      "ms": 434.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 14,
+      "ms": 592.4000000059605,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 14,
+      "ms": 343.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 14,
+      "ms": 352,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 14,
+      "ms": 450.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 14,
+      "ms": 437.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 14,
+      "ms": 428.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 15,
+      "ms": 609.3000000044703,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 15,
+      "ms": 341.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 15,
+      "ms": 356,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 15,
+      "ms": 439.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 15,
+      "ms": 430.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 15,
+      "ms": 430.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 16,
+      "ms": 587.1999999955297,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 16,
+      "ms": 342.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 16,
+      "ms": 347.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 16,
+      "ms": 445.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 16,
+      "ms": 433,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 16,
+      "ms": 424.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 17,
+      "ms": 603.1999999955297,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 17,
+      "ms": 393.69999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 17,
+      "ms": 355.80000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 17,
+      "ms": 441.6000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 17,
+      "ms": 424.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 17,
+      "ms": 428.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 18,
+      "ms": 598.5,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 18,
+      "ms": 341.80000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 18,
+      "ms": 440.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 18,
+      "ms": 445,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 18,
+      "ms": 477.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 18,
+      "ms": 442.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 19,
+      "ms": 605,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 19,
+      "ms": 382.69999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 19,
+      "ms": 356.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 19,
+      "ms": 439,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 19,
+      "ms": 443.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 19,
+      "ms": 429,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 20,
+      "ms": 613,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 20,
+      "ms": 354.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 20,
+      "ms": 356.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 20,
+      "ms": 439.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 20,
+      "ms": 432.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 20,
+      "ms": 432.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 21,
+      "ms": 614.6999999955297,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 21,
+      "ms": 344.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 21,
+      "ms": 350.29999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 21,
+      "ms": 490.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 21,
+      "ms": 433.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 21,
+      "ms": 421,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 22,
+      "ms": 588.5,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 22,
+      "ms": 337.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 22,
+      "ms": 354.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 22,
+      "ms": 439.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 22,
+      "ms": 437.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 22,
+      "ms": 435.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 23,
+      "ms": 607.1999999955297,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 23,
+      "ms": 341.40000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 23,
+      "ms": 396,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 23,
+      "ms": 437.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 23,
+      "ms": 430.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 23,
+      "ms": 448.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 24,
+      "ms": 674.7999999970198,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 24,
+      "ms": 339.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 24,
+      "ms": 349.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 24,
+      "ms": 443.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 24,
+      "ms": 444.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 24,
+      "ms": 423,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 25,
+      "ms": 589,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 25,
+      "ms": 338.6000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 25,
+      "ms": 355.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 25,
+      "ms": 434.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 25,
+      "ms": 435.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 25,
+      "ms": 429.19999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 26,
+      "ms": 674.4000000059605,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 26,
+      "ms": 360.59999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 26,
+      "ms": 352.79999999701977,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 26,
+      "ms": 442.6000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 26,
+      "ms": 459.19999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 26,
+      "ms": 498.80000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 27,
+      "ms": 593.1000000014901,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 27,
+      "ms": 336.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 27,
+      "ms": 352.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 27,
+      "ms": 437.40000000596046,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 27,
+      "ms": 446.1000000014901,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 27,
+      "ms": 430.3999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 28,
+      "ms": 603.5,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 28,
+      "ms": 379.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 28,
+      "ms": 351.20000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 28,
+      "ms": 436.8999999985099,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 28,
+      "ms": 434.5,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 28,
+      "ms": 427.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "enroll",
+      "trial": 29,
+      "ms": 599.6000000014901,
+      "bytes": 7616,
+      "verified": true
+    },
+    {
+      "kind": "consent",
+      "trial": 29,
+      "ms": 341.70000000298023,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "decision",
+      "trial": 29,
+      "ms": 348.69999999552965,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "redeem",
+      "trial": 29,
+      "ms": 439.09999999403954,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "reclaim",
+      "trial": 29,
+      "ms": 431.30000000447035,
+      "bytes": 7232,
+      "verified": true
+    },
+    {
+      "kind": "disclose",
+      "trial": 29,
+      "ms": 429,
+      "bytes": 7232,
+      "verified": true
+    }
+  ],
+  "errors": [],
+  "completed": true,
+  "enroll": {
+    "count": 30,
+    "medianMs": 607.0999999940395,
+    "p95Ms": 674.7999999970198,
+    "minMs": 587.1999999955297,
+    "maxMs": 1009.3000000044703,
+    "bytes": 7616
+  },
+  "consent": {
+    "count": 30,
+    "medianMs": 344,
+    "p95Ms": 393.69999999552965,
+    "minMs": 335,
+    "maxMs": 412.8999999985099,
+    "bytes": 7232
+  },
+  "decision": {
+    "count": 30,
+    "medianMs": 355.80000000447035,
+    "p95Ms": 416.70000000298023,
+    "minMs": 345.59999999403954,
+    "maxMs": 440.29999999701977,
+    "bytes": 7232
+  },
+  "redeem": {
+    "count": 30,
+    "medianMs": 445,
+    "p95Ms": 538.2999999970198,
+    "minMs": 434.3999999985099,
+    "maxMs": 611.6000000014901,
+    "bytes": 7232
+  },
+  "reclaim": {
+    "count": 30,
+    "medianMs": 437.09999999403954,
+    "p95Ms": 501.30000000447035,
+    "minMs": 424.30000000447035,
+    "maxMs": 586.0999999940395,
+    "bytes": 7232
+  },
+  "disclose": {
+    "count": 30,
+    "medianMs": 432.3999999985099,
+    "p95Ms": 498.80000000447035,
+    "minMs": 421,
+    "maxMs": 500.20000000298023,
+    "bytes": 7232
+  },
+  "constraints": {
+    "enrollmentAndDecisionDistinctStatements": 8,
+    "otherPaths": "one varying public field per sample",
+    "independentUsers": false,
+    "mobileHardware": false
+  }
+}

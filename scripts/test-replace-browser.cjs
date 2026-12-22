@@ -6,6 +6,11 @@ const {chromium}=require('playwright');const fs=require('node:fs');const path=re
  const label=await page.locator('#identity-status').innerText(),recipient=label.match(/age1[a-z0-9]+/)[0];assert.equal(await page.locator('#identity-password').inputValue(),'');
  const pending=page.waitForEvent('download');await page.click('#identity-download');const contents=fs.readFileSync(await (await pending).path());assert(!contents.includes('AGE-SECRET-KEY-'));
  const plain=await decryptBackup(JSON.parse(contents),'synthetic transfer passphrase'),identity=new TextDecoder().decode(plain);assert.equal(await age.identityToRecipient(identity),recipient);plain.fill(0);
+ assert.equal(await page.locator('#consent-relay-settings').isHidden(),true);
+ await page.selectOption('#consent-delivery','relay');assert.equal(await page.locator('#consent-relay-settings').isVisible(),true);
+ await page.fill('#consent-relay-url','https://relay.example');await page.check('#consent-relay-ack');await page.fill('#consent-relay-url','https://other.example');
+ assert.equal(await page.locator('#consent-relay-ack').isChecked(),false);
+ await page.selectOption('#consent-delivery','direct');assert.equal(await page.locator('#consent-relay-settings').isHidden(),true);
  assert.equal(await page.locator('#offer-download').isDisabled(),true);assert.equal(await page.locator('#consent-send').isDisabled(),true);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
  fs.writeFileSync('evidence/replace-browser.json',JSON.stringify({browser:browser.version(),errors,encryptedIdentityRoundTrip:true},null,2)+'\n');console.log('PASS: mobile replacement identity encryption and recovery');await ctx.close();
  }finally{await browser.close()}})().catch(()=>{console.error('Replacement browser test failed');process.exitCode=1});

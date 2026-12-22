@@ -1,0 +1,28 @@
+{
+  "chainId": 97,
+  "block": 150042326,
+  "blockHash": "0xe9f3ae70b6104964f17ce95e5519ed6eebfbea72efd0d8cdd4f6086448af67dd",
+  "blockTimestamp": 1797979543,
+  "portal": "0x000042108465206185A077Edc3F3fd2b49060000",
+  "factory": "0x64B191D795A252cCffDaDBEA29A2F48e131281AD",
+  "pinnedRuntimeCount": 25,
+  "quoteEnabled": true,
+  "quotePriceUsdWad": "600000000000000000000",
+  "factoryEnabled": false,
+  "factoryMultiplierRawBps": "10000",
+  "effectiveAssumedMultiplierBps": "10000",
+  "deployer": "0x1D3e74FB0E098070270B5a975F80Cce0e5AEd9BE",
+  "deployerBalanceWei": "490012621001179333",
+  "gasPriceWei": "100000000",
+  "registrationSimulation": "passed",
+  "scenario": "Five native seats, three 0.001-WBNB legacy seats, one prefunded native replacement, 99% pool allocation; same-host synthetic actors.",
+  "budget": {
+    "minQuoteWei": "1262626262626262627",
+    "unitWei": "252525252525252526",
+    "acceptedWei": "1262626262626262630",
+    "legacyCollateralWei": "3000000000000000",
+    "peakWei": "1518151515151515156",
+    "remainingWei": "1028138894150335823"
+  },
+  "limitations": "Read-only indicative arithmetic using the documented 750 USD creation floor. Excludes gas and assumes an unenabled factory uses the 1x default. Not a live token launch or settlement simulation, not a quote guarantee, and not authorization to fund. Partner state, price, permissions, salt, wallet balances and gas may change. Independently recheck all conditions and recovery before funding."
+}

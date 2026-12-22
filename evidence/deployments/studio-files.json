@@ -38,8 +38,8 @@
     },
     {
       "file": "create.js",
-      "size": 321244,
-      "sha256": "db8646f5cedb3c38d47185160a9f29f189896a3ea9e7e2b5a1196acfa43e6405"
+      "size": 321272,
+      "sha256": "5e3b4722ea97716c43ed83603efc571291d1c486fd6c0dd1fd912726eb3012c2"
     },
     {
       "file": "create.js.LEGAL.txt",
@@ -163,18 +163,18 @@
     },
     {
       "file": "recovery.html",
-      "size": 4577,
-      "sha256": "dbb91be806f2932df77118269d78f7139788949cb2981f3fab2ecfd62a764161"
+      "size": 5680,
+      "sha256": "e2bcf2b748dd77754b117e47ac29c061c5538c77ff5741f5e8eb8c5b4783f85b"
     },
     {
       "file": "recovery.js",
-      "size": 318752,
-      "sha256": "8ca3cf58d25e6e1991bf4cf1769c03398122300112a37eb3869d0de222235ae1"
+      "size": 400450,
+      "sha256": "d035ded56024bedcebae263371b902c49f3ac736020a83551743a6d44482f033"
     },
     {
       "file": "recovery.js.LEGAL.txt",
-      "size": 429,
-      "sha256": "effc00ca170983407c4aa26b3823027c1438c80309dc18c41b882e68e8cc715c"
+      "size": 543,
+      "sha256": "a7a24399922256a919da1074b2e40287579f03491db8bcdde6c2d925802a4a23"
     },
     {
       "file": "relations.json",
@@ -183,18 +183,18 @@
     },
     {
       "file": "replace.html",
-      "size": 5953,
-      "sha256": "b116ae2525745dfb3b6011708184a92ad62210849192732abc0d347541904c4b"
+      "size": 7057,
+      "sha256": "734b4d1a3250f2075d3785f47d07c24cce2fa530bff6c6d8560f68dc9110830c"
     },
     {
       "file": "replace.js",
-      "size": 497486,
-      "sha256": "43dfec217908825309b2b8950cd4069637060dea642f3bc85e026b0280f5631e"
+      "size": 579397,
+      "sha256": "0dace5b9bf3bbc0c7f0002989429b2e53c6ea0ce95f847ac9b9f471f055b13e7"
     },
     {
       "file": "replace.js.LEGAL.txt",
-      "size": 1363,
-      "sha256": "fa9312ab100e8851d53b56352048efcced8a91c8d19594bb76149c267a3a1125"
+      "size": 1477,
+      "sha256": "d0615521901e2cb9a6120197f586a15104f94d909092d4b79b064cc4f14939fc"
     },
     {
       "file": "salt-worker.js",

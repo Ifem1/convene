@@ -1,0 +1,14 @@
+{
+  "chainId": 97,
+  "launcher": "0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4",
+  "browser": "156.0.8078.79",
+  "relay": "simulated",
+  "receipt": "simulated absent",
+  "localProofVerified": true,
+  "publicCalldataOnly": true,
+  "explicitDisclosureRequired": true,
+  "falseRelayConfirmationRejected": true,
+  "ambiguousRequestRetriedExactly": true,
+  "broadcast": false,
+  "errors": []
+}

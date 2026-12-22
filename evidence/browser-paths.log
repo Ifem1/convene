@@ -1,0 +1,12 @@
+Completed 18 measured proofs
+Completed 36 measured proofs
+Completed 54 measured proofs
+Completed 72 measured proofs
+Completed 90 measured proofs
+Completed 108 measured proofs
+Completed 126 measured proofs
+Completed 144 measured proofs
+Completed 162 measured proofs
+Completed 180 measured proofs
+PASS: six browser proof paths, 30 varied statements each
+Correction: enrollment and decision cycle eight distinct synthetic statements; only the other four paths vary one public field for each of their 30 samples. These are repeated local measurements, not independent users.

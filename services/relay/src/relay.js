@@ -1,5 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';
-import {getAddress,keccak256,Transaction,verifyTypedData} from 'ethers';
+import {getAddress,keccak256,toUtf8Bytes,Transaction,verifyTypedData} from 'ethers';
 import {relayDomain,relayTypes,relayMessage,requestDigest,roundInterface} from '../../../packages/sdk/src/relay.js';
 import {F} from '../../../packages/sdk/src/notes.js';
 
@@ -27,6 +27,21 @@ export function validate(request,allowed,now){
  return requestDigest(request);
 }
 
+// These are hashes of public, contract-enforced operation identifiers, not
+// witnesses. They suppress concurrent copies of the same single-use action.
+export function publicOperationKeys(request){
+ const parsed=roundInterface.parseTransaction({data:request.data}),a=parsed.args[0].inputs,scope=request.launcher.toLowerCase();
+ const key=(kind,...values)=>keccak256(toUtf8Bytes([scope,kind,...values.map(String)].join('|')));
+ if(parsed.name==='enroll'||parsed.name==='reclaim')return [key('funding',a[3])];
+ if(parsed.name==='substitute'){
+   const consent=parsed.args[1].inputs;
+   return [key('funding',a[3]),key('replacement-slot',consent[1],consent[2])];
+ }
+ if(parsed.name==='redeem')return [key('terminal',a[2])];
+ if(parsed.name==='submitDecision')return [key('decision',a[4],a[5],a[12])];
+ throw Error('Unsupported operation');
+}
+
 // One dedicated signer and one process per database. No raw envelope, IP,
 // signature, witness, caller wallet, or operation capability is persisted.
 export class Relay {
@@ -42,9 +57,13 @@ export class Relay {
    for(const [name,type] of [['nonce','INTEGER'],['gasPrice','TEXT'],['gasLimit','TEXT'],['retryCount','INTEGER NOT NULL DEFAULT 0'],['lastRetry','INTEGER']]){
      if(!columns.includes(name))this.db.exec(`ALTER TABLE ops ADD COLUMN ${name} ${type}`);
    }
-   // Keep a minimal, permanent nonce-to-public-transaction reservation even
+   // Keep a minimal, permanent nonce-to-transaction-hash reservation even
    // when terminal request records are purged. A deep reorg may lower pending.
-   this.db.exec('CREATE TABLE IF NOT EXISTS nonce_reservations (nonce INTEGER PRIMARY KEY,tx TEXT NOT NULL UNIQUE); CREATE TABLE IF NOT EXISTS relay_identity (id INTEGER PRIMARY KEY CHECK(id=1), signer TEXT NOT NULL, chain INTEGER NOT NULL)');
+   const existingClaims=Boolean(this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='operation_claims'").get());
+   this.db.exec('CREATE TABLE IF NOT EXISTS nonce_reservations (nonce INTEGER PRIMARY KEY,tx TEXT NOT NULL UNIQUE); CREATE TABLE IF NOT EXISTS relay_identity (id INTEGER PRIMARY KEY CHECK(id=1), signer TEXT NOT NULL, chain INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS operation_claims (key TEXT PRIMARY KEY,tx TEXT NOT NULL); CREATE INDEX IF NOT EXISTS claims_tx_idx ON operation_claims(tx); CREATE TABLE IF NOT EXISTS relay_metadata (key TEXT PRIMARY KEY,value TEXT NOT NULL)');
+   // Older ledgers have no public-operation keys and cannot be reconstructed
+   // from transaction hashes alone. Keep them readable, but do not guess.
+   if(!existingClaims&&this.db.prepare('SELECT 1 FROM ops LIMIT 1').get())this.db.prepare("INSERT OR IGNORE INTO relay_metadata VALUES ('legacyClaims','unresolved')").run();
    for(const row of this.db.prepare('SELECT nonce,tx FROM ops WHERE nonce IS NOT NULL').all()){
      this.db.prepare('INSERT OR IGNORE INTO nonce_reservations(nonce,tx) VALUES (?,?)').run(row.nonce,row.tx);
      check(this.db.prepare('SELECT tx FROM nonce_reservations WHERE nonce=?').get(row.nonce)?.tx===row.tx);
@@ -64,6 +83,9 @@ export class Relay {
      return {status:202,id:request.id,tx:known.tx,state:this.lookup(request.id).state};
    }
    if(this.busy||this.db.prepare('SELECT COUNT(*) AS n FROM ops WHERE created>?').get(now-60).n>=this.limit)return {status:429};
+   if(this.db.prepare("SELECT 1 FROM relay_metadata WHERE key='legacyClaims'").get())return {status:503};
+   const keys=publicOperationKeys(request);
+   if(keys.some(key=>this.db.prepare('SELECT 1 FROM operation_claims WHERE key=?').get(key)))return {status:409};
    this.busy=true;
    try{
      const p=this.provider,to=request.launcher;
@@ -101,6 +123,7 @@ export class Relay {
      try{
        this.db.prepare("INSERT INTO ops (key,digest,tx,created,state,block,nonce,gasPrice,gasLimit) VALUES (?,?,?,?,'unknown',NULL,?,?,?)").run(keccak256(request.id),digest,tx.hash,now,nonce,String(gasPrice),String(gasLimit));
        this.db.prepare('INSERT INTO nonce_reservations(nonce,tx) VALUES (?,?)').run(nonce,tx.hash);
+       for(const key of keys)this.db.prepare('INSERT INTO operation_claims(key,tx) VALUES (?,?)').run(key,tx.hash);
        this.db.exec('COMMIT');
      }catch(error){this.db.exec('ROLLBACK');throw error;}
      try{
@@ -151,7 +174,14 @@ export class Relay {
        }
      }else if(block)state='orphaned';
      else if(await p.getTransaction(op.tx))state='pending';
-     this.db.prepare('UPDATE ops SET state=?,block=? WHERE tx=?').run(state,block,op.tx);
+     this.db.exec('BEGIN IMMEDIATE');
+     try{
+       this.db.prepare('UPDATE ops SET state=?,block=? WHERE tx=?').run(state,block,op.tx);
+       // Only a depth-confirmed revert releases a single-use public action for
+       // a fresh proof. Pending/unknown/orphaned transactions remain reserved.
+       if(state==='reverted')this.db.prepare('DELETE FROM operation_claims WHERE tx=?').run(op.tx);
+       this.db.exec('COMMIT');
+     }catch(error){this.db.exec('ROLLBACK');throw error;}
      return {status:200,tx:op.tx,state};
    }catch{return {status:503};}
  }

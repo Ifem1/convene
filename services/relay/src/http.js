@@ -14,15 +14,13 @@ export function createRelayServer(relay,{maxBytes=65536,allowedOrigin}={}){
       if(request.headers.origin && request.headers.origin!==allowedOrigin)return json(response,403,{error:'Origin not allowed'});
       if(request.headers.origin){response.setHeader('Access-Control-Allow-Origin',allowedOrigin);response.setHeader('Vary','Origin');}
       if(request.method==='OPTIONS'){
-        if(request.url!=='/v1/relay'||!request.headers.origin||request.headers['access-control-request-method']!=='POST'||(request.headers['access-control-request-headers']??'').toLowerCase()!=='content-type')return json(response,403,{error:'Preflight not allowed'});
+        if(!['/v1/relay','/v1/status'].includes(request.url)||!request.headers.origin||request.headers['access-control-request-method']!=='POST'||(request.headers['access-control-request-headers']??'').toLowerCase()!=='content-type')return json(response,403,{error:'Preflight not allowed'});
         response.writeHead(204,{'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store'});return response.end();
       }
       const url=new URL(request.url,'http://localhost');
       if(url.search || url.hash)return json(response,404,{error:'Not found'});
       if(request.method==='GET'&&url.pathname==='/health')return json(response,200,{status:'ok'});
-      const match=url.pathname.match(/^\/v1\/operations\/(0x[a-f0-9]{64})$/);
-      if(request.method==='GET'&&match){const result=await relay.status(match[1]);return json(response,result.status,result);}
-      if(request.method!=='POST'||url.pathname!=='/v1/relay')return json(response,404,{error:'Not found'});
+      if(request.method!=='POST'||!['/v1/relay','/v1/status'].includes(url.pathname))return json(response,404,{error:'Not found'});
       if(request.headers['content-type']!=='application/json')return json(response,415,{error:'Expected JSON'});
       const chunks=[];let size=0;
       for await(const chunk of request){
@@ -32,6 +30,10 @@ export function createRelayServer(relay,{maxBytes=65536,allowedOrigin}={}){
       }
       let payload;
       try{payload=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return json(response,422,{error:'Invalid request'});}
+      if(url.pathname==='/v1/status'){
+        if(!payload||typeof payload!=='object'||Array.isArray(payload)||Object.keys(payload).join()!=='id'||typeof payload.id!=='string'||!/^0x[a-f0-9]{64}$/.test(payload.id))return json(response,422,{error:'Invalid request'});
+        const result=await relay.status(payload.id);return json(response,result.status,result);
+      }
       const result=await relay.submit(payload);
       return json(response,result.status,result);
     }catch{return json(response,503,{error:'Service unavailable'});}

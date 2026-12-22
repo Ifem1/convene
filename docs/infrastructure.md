@@ -24,3 +24,13 @@ Latest isolated synthetic preview: Vercel deployment `dpl_GFURpemYgeWXRKxpZjypif
 Latest isolated preview: deployment `dpl_3zJxwHtBusmmoL2WrVgcyemokXPr`, READY, including the conservative recovery class warning. All 49 static files matched the locally tested build in `evidence/deployments/studio-files.json`. No relay, indexer or external monitoring was deployed.
 
 Current preview deployment is `dpl_FtDMU8CXkJKvdtP5WjVVhkjkHusy`, READY, with 49 local-build file hashes verified.
+
+## Relay hosting research
+
+The connected Cloudflare account is accessible, but the existing relay is a long-running single-process Node service using `node:sqlite` and a local durable ledger. Cloudflare's [Node compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-nodesqlite-module) describe `node:sqlite` as a stub in Workers; copying the process directly to a Worker would not provide its SQLite behavior. [SQLite-backed Durable Objects](https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/) are a possible separately implemented coordination and persistence design, and [Cloudflare's pricing documentation](https://developers.cloudflare.com/durable-objects/platform/pricing/) lists a Free tier with hard limits. Account-specific remaining quota, safe single-signer nonce coordination, signer custody, backup/recovery, runtime cost, ingress and privacy behavior have not been validated for such a port. No Cloudflare Worker, Durable Object, database, scheduled trigger or paid resource was created.
+
+[Workers Logs documentation](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) says invocation logs can include request URLs, headers and client IP metadata, and redaction is heuristic; request bodies are not included by default. The relay's status capability now travels in a POST body rather than a URL path, but an operator or proxy could still log bodies or correlate requests. Any future hosted design needs explicit privacy-safe logging configuration and verification; turning off invocation logs does not remove all infrastructure metadata or establish anonymity.
+
+Latest preview deployment: `dpl_GSH933zAsbdvo7kr16nPraoABd23`, READY; all 49 static files matched the local build. The user-selected relay controls do not imply a hosted Convene relay.
+
+Current static preview: deployment `dpl_3X7AxTvfPLSiYa3Cu75c2GfT7ghR`, READY, with all 49 published asset hashes checked. It does not host the relay.

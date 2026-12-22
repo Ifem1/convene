@@ -22,3 +22,18 @@ A separate 99% pool allocation with eight seats and a 10,000-token reserve was c
 The `micro` fork fixture at block 149942851 used six equal native deposits including a replacement and three 0.001 WBNB legacy deposits. It verified all eight claims and the previous owner's native refund after the launch. The peak synthetic collateral was 1.518151515151515156 tBNB equivalent, before gas. The excess native unit was refunded to the departing owner after activation. See `evidence/flap-economics-micro.log` and the test source. The live pool floor and gas can change.
 
 The latest low-liquidity fixture also executes eight allocation claims and the previous owner's refund with actual token and native balance checks. No unused native note is included in this fixture. It verifies a reduced capital requirement only for this synthetic policy, not for every policy or future Portal configuration.
+
+## Six browser proof paths
+
+A subsequent local run used headless Chromium 156.0.8078.79 on the same Xeon model, with a two-CPU quota and 8 GiB memory limit. `node scripts/benchmark-browser-paths.cjs` generated and locally verified one cold enrollment warm-up and 30 measured proofs for each of the six relations. The round-robin timings include local witness generation, proving, verification and worker messaging. The cold warm-up was 5,816 ms. All 180 measured attempts completed without a recorded error; raw samples and environment details are in `evidence/proofs/browser-paths.json`, with the run log in `evidence/browser-paths.log`.
+
+| Relation | Samples | Median ms | p95 ms | Maximum ms | Proof bytes |
+|---|---:|---:|---:|---:|---:|
+| Enrollment | 30 | 607 | 675 | 1,009 | 7,616 |
+| Replacement consent | 30 | 344 | 394 | 413 | 7,232 |
+| Clearing decision | 30 | 356 | 417 | 440 | 7,232 |
+| Allocation/refund redemption | 30 | 445 | 538 | 612 | 7,232 |
+| Unenrolled refund | 30 | 437 | 501 | 586 | 7,232 |
+| Selective disclosure | 30 | 432 | 499 | 500 | 7,232 |
+
+Enrollment and decision cycle through eight synthetic statements each; the other four paths vary one public field per sample. These are repeated measurements on one machine and one warmed worker, not 30 independent people, real mobile-device measurements, network latency or live transaction times. Nearest-rank percentiles are descriptive for this run. The proof code was built from base commit `15dc569`; the benchmark harness was a new uncommitted file during the run and is now included for reproduction. No submitted transaction, balance or user feedback is implied.

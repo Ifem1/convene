@@ -1,0 +1,5 @@
+
+> convene@0.0.0 build
+> node scripts/build-web.js
+
+Built static research preview in dist/

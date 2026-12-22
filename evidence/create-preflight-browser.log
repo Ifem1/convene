@@ -1,0 +1,2 @@
+PASS: browser simulated creation through the live Portal without sending a transaction
+Clarification: this was launcher registration only; no token launch was simulated.

@@ -6,10 +6,11 @@ import {restoreNote,backupNote,F} from '../../packages/sdk/src/notes.js';
 import {sealTerms,openTerms} from '../../packages/sdk/src/transfer.js';
 import {enrollment,consent} from '../../packages/sdk/src/protocol.js';
 import {connectWallet,submitDirect,transactionForReplacement} from '../../packages/sdk/src/transactions.js';
+import {relayOrigin,prepareRelayRequest,submitRelay,relayStatus,observeRelayTransaction} from '../../packages/sdk/src/relay-client.js';
 import fields from '../../circuits/protocol/public-inputs.json' with {type:'json'};
 import abi from '../../contracts/Convene.abi.json' with {type:'json'};
 const el=id=>document.getElementById(id),encoder=new TextEncoder(),decoder=new TextDecoder();
-let identity,terms,offer,offerSaved=false,prepared,busy=false;
+let identity,terms,offer,offerSaved=false,prepared,busy=false,consentRelay;
 const file=async(input,max)=>{const f=el(input).files[0];if(!f||f.size>max)throw Error();return f;};
 const json=async(input,max)=>JSON.parse(await (await file(input,max)).text());
 function save(name,data,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);}
@@ -50,11 +51,39 @@ el('consent-form').onsubmit=async event=>{event.preventDefault();if(busy)return;
  const successorProof={proof:getBytes(publicOffer.proof),publicInputs:publicOffer.publicInputs};await work({kind:'enroll',record:successorProof});
  const note=await restoreNote(backup,el('consent-password').value,s.policy),expiry=s.timestamp+600n<s.cutoff?s.timestamp+600n:s.cutoff,authorization=consent(s,note,successor.slot,successor,expiry),authorizationProof=await work({kind:'consent',params:authorization});
  const tx=transactionForReplacement(successor,successorProof,authorization,authorizationProof,manifest.launcher);prepared={manifest,wallet:w,snapshot:s,successor,authorization,tx};
- details([['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Public slot',String(successor.slot)],['Current version',String(authorization.revision)],['Role',['Liquidity','Builder','Supporter','Legacy holder'][successor.role]],['Funding asset',successor.bucket?getAddress(s.legacy):'tBNB'],['Refund amount in base units',String(successor.bucket?s.legacyUnit:s.unit)],['Refund commitment',String(authorization.refund)],['Authorization expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()],['Wallet sender',w.address]]);
+ details([['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Public slot',String(successor.slot)],['Current version',String(authorization.revision)],['Role',['Liquidity','Builder','Supporter','Legacy holder'][successor.role]],['Funding asset',successor.bucket?getAddress(s.legacy):'tBNB'],['Refund amount in base units',String(successor.bucket?s.legacyUnit:s.unit)],['Refund commitment',String(authorization.refund)],['Authorization expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()],['Connected wallet (visible to RPC)',w.address]]);
  el('consent-status').textContent='Both proofs verified locally. Review the exact transition before authorizing.';el('consent-send').disabled=false;
  }catch{el('consent-status').textContent='Could not prepare consent. Check the offer, note, current round and wallet. No transaction was sent.';}finally{el('consent-password').value='';setForm('consent-form',false);busy=false;}};
-el('consent-send').onclick=async()=>{if(!prepared||busy)return;busy=true;el('consent-send').disabled=true;const item=prepared;prepared=undefined;try{
+el('consent-delivery').onchange=()=>{el('consent-relay-settings').hidden=el('consent-delivery').value!=='relay';el('consent-relay-ack').checked=false;};
+el('consent-relay-url').addEventListener('input',()=>{el('consent-relay-ack').checked=false;});
+function relayControls(){
+ el('consent-relay-retry').hidden=!consentRelay||(consentRelay.tx&&consentRelay.state!=='unknown')||Date.now()/1000>=consentRelay.request.expires;
+ el('consent-relay-check').hidden=!consentRelay?.tx;el('consent-relay-forget').hidden=!consentRelay;
+}
+async function dispatchRelay(){const op=consentRelay;try{
+ const result=await submitRelay(op.origin,op.request);op.tx=result.tx;op.state=result.state;
+ el('consent-relay-status').textContent='Relay accepted the request. Transaction '+result.tx+'; this is not yet chain confirmation.';
+ }catch{el('consent-relay-status').textContent='The relay response was not confirmed. It may already have broadcast. Retry only this exact request or check the chain.';}finally{relayControls();}}
+el('consent-send').onclick=async()=>{if(!prepared||busy)return;
+ if(el('consent-delivery').value==='relay'){
+  try{if(consentRelay||!el('consent-relay-ack').checked)throw Error();relayOrigin(el('consent-relay-url').value.trim());}
+  catch{el('consent-status').textContent='Enter a relay HTTPS origin and acknowledge the privacy disclosure. Finish tracking or forget any prior relay request first.';return;}
+ }
+ busy=true;el('consent-send').disabled=true;const item=prepared;prepared=undefined;try{
  const s=await snapshot(item.manifest,item.wallet.provider),old=item.snapshot.seats[item.successor.slot],now=s.seats[item.successor.slot];
  if(s.policy!==item.snapshot.policy||s.issuerRoot!==item.snapshot.issuerRoot||s.roots[item.successor.bucket]!==item.snapshot.roots[item.successor.bucket]||!now||now.revision!==old.revision||now.owner!==old.owner||now.output!==old.output||now.condition!==old.condition)throw Error();
- await submitDirect(item.wallet,item.tx,{onUpdate:update=>{const labels={awaiting_signature:'Review replacement in your wallet.',pending:'Pending. Waiting for confirmations.',confirmed:'Confirmed at the requested depth. Reorganizations remain possible.',orphaned:'The confirming block changed. Check the chain.',reverted:'The transaction reverted.'};el('consent-status').textContent=labels[update.state]??'Checking transaction…';if(update.hash)details([['Transaction hash',update.hash],['Launcher',item.tx.to],['Public slot',String(item.successor.slot)]]);}});
+ if(el('consent-delivery').value==='relay'){
+  if(consentRelay||!el('consent-relay-ack').checked)throw Error();
+  const origin=relayOrigin(el('consent-relay-url').value.trim()),request=await prepareRelayRequest(item.tx,Math.floor(Date.now()/1000)+120);
+  consentRelay={origin,request,id:request.id,provider:item.wallet.provider,expected:item.tx,tx:null};relayControls();
+  el('consent-status').textContent='Sending the proof transaction to the selected relay. The encrypted terms and note are not included.';await dispatchRelay();
+ }else await submitDirect(item.wallet,item.tx,{onUpdate:update=>{const labels={awaiting_signature:'Review replacement in your wallet.',pending:'Pending. Waiting for confirmations.',confirmed:'Confirmed at the requested depth. Reorganizations remain possible.',orphaned:'The confirming block changed. Check the chain.',reverted:'The transaction reverted.'};el('consent-status').textContent=labels[update.state]??'Checking transaction…';if(update.hash)details([['Transaction hash',update.hash],['Launcher',item.tx.to],['Public slot',String(item.successor.slot)]]);}});
  }catch{el('consent-status').textContent='Replacement was not confirmed. Check the round and wallet history before retrying.';}finally{busy=false;}};
+el('consent-relay-retry').onclick=async()=>{if(!consentRelay||busy)return;busy=true;try{await dispatchRelay();}finally{busy=false;}};
+el('consent-relay-check').onclick=async()=>{if(!consentRelay?.tx||busy)return;busy=true;const op=consentRelay;try{
+ let reported='unavailable';try{reported=await relayStatus(op.origin,op);op.state=reported;relayControls();}catch{}
+ const observed=await observeRelayTransaction(op.provider,op.tx,op.expected);
+ const labels={pending:'No depth-confirmed receipt yet.',orphaned:'The receipt block is no longer canonical.',confirmed:'Confirmed at 12 blocks by the selected RPC; a reorganization remains possible.',reverted:'The transaction reverted at the selected confirmation depth.'};
+ el('consent-relay-status').textContent=labels[observed.state]+' Relay report: '+reported+'. Transaction '+op.tx+'.';
+ }catch{el('consent-relay-status').textContent='Could not verify the receipt with the selected RPC. Do not assume confirmation. Transaction '+op.tx+'.';}finally{busy=false;}};
+el('consent-relay-forget').onclick=()=>{if(!consentRelay||busy)return;consentRelay=undefined;el('consent-relay-status').textContent='Tracking removed. The transaction may still be pending or confirmed; inspect the chain before retrying.';relayControls();};

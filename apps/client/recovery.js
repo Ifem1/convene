@@ -5,14 +5,17 @@ import {reclaim,redeem,enrollment,decision,disclose} from '../../packages/sdk/sr
 import {connectWallet,transactionForProof,submitDirect} from '../../packages/sdk/src/transactions.js';
 import {disclosureReceipt} from '../../packages/sdk/src/disclosure.js';
 import {publicClassUpperBound} from '../../packages/sdk/src/privacy.js';
+import {relayOrigin,prepareRelayRequest,submitRelay,relayStatus,observeRelayTransaction} from '../../packages/sdk/src/relay-client.js';
 import abi from '../../contracts/Convene.abi.json' with {type:'json'};
 const el=id=>document.getElementById(id);
-let prepared,busy=false;
+let prepared,busy=false,relayOperation;
 let disclosure;
 const clear=()=>{prepared=undefined;disclosure=undefined;el('send').disabled=true;el('download-proof').hidden=true;el('details').replaceChildren();};
 for(const id of ['manifest','note','passphrase','kind','recipient','credentials','role','credential-expiry','slot','purpose','challenge','displaced'])el(id).addEventListener('input',clear);
 function showFields(){const kind=el('kind').value,enrolling=kind==='enroll',deciding=kind==='decision',disclosing=kind==='disclose';el('disclosure-fields').hidden=!disclosing;el('purpose').required=disclosing;el('challenge').required=disclosing;el('recipient-label').textContent=disclosing?'Disclosure recipient':'Receiving address';el('credential-fields').hidden=!enrolling;el('credentials').required=enrolling;el('credential-expiry').required=enrolling;el('slot-field').hidden=!deciding;el('slot').required=deciding;el('recipient-field').hidden=enrolling||deciding;el('recipient').required=!enrolling&&!deciding;}
 el('kind').addEventListener('change',showFields);showFields();
+el('delivery').onchange=()=>{el('relay-settings').hidden=el('delivery').value!=='relay';el('relay-ack').checked=false;};
+el('relay-url').addEventListener('input',()=>{el('relay-ack').checked=false;});
 async function jsonFile(file,max){if(!file||file.size>max)throw Error('Invalid file');return JSON.parse(await file.text());}
 function details(rows){el('details').replaceChildren();for(const [name,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;el('details').append(dt,dd);}}
 function prove(kind,params){return new Promise((resolve,reject)=>{
@@ -60,7 +63,7 @@ el('recover-form').onsubmit=async event=>{
   }
   const tx=transactionForProof(kind,params,result,manifest.launcher);
   prepared={tx,wallet,manifest,snapshot,kind,params};
-  const common=[['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Snapshot block',snapshot.height.toString()],['Wallet sender',wallet.address]];
+  const common=[['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Snapshot block',snapshot.height.toString()],['Connected wallet (visible to RPC)',wallet.address]];
   const action=kind==='enroll'?[['Action','Enroll funded note'],['Public role',['Liquidity','Builder','Supporter','Legacy holder'][params.role]],['Public slot',String(params.slot)],['Credential uniqueness marker',String(params.unique)]]:kind==='decision'?[['Action','Submit clearing decision'],['Public slot',String(params.slot)],['Public pass',String(params.pass)],['Public result',params.result?'Stay':'Leave']]:[['Recipient',recipient],['Asset',params.asset===0n?'tBNB':getAddress('0x'+params.asset.toString(16).padStart(40,'0'))],['Amount in base units',params.amount.toString()],['Relay fee','0'],['Proof expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()]];
   const classBound=['enroll','unused','allocation','refund','departed'].includes(choice)?publicClassUpperBound(snapshot,choice,Number(params.bucket)):null;
   const visibility=classBound===null?[]:[['Public class size before other information','At most '+classBound+' public '+(classBound===1?'commitment':'commitments')+'; this is not an anonymity guarantee']];
@@ -69,19 +72,56 @@ el('recover-form').onsubmit=async event=>{
  }catch(error){el('status').textContent='Could not prepare this request. Check the files, passphrase, action, wallet network and deployment. No transaction was sent.';}
  finally{el('passphrase').value='';for(const control of el('recover-form').elements)control.disabled=false;busy=false;}
 };
+function relayControls(){
+ el('relay-retry').hidden=!relayOperation||(relayOperation.tx&&relayOperation.state!=='unknown')||Date.now()/1000>=relayOperation.request.expires;
+ el('relay-check').hidden=!relayOperation?.tx;
+ el('relay-forget').hidden=!relayOperation;
+}
+async function dispatchRelay(){
+ const op=relayOperation;
+ try{
+  const result=await submitRelay(op.origin,op.request);
+  op.tx=result.tx;op.state=result.state;
+  el('relay-status').textContent='Relay accepted the request. Transaction '+result.tx+'; this is not yet chain confirmation.';
+ }catch{
+  el('relay-status').textContent='The relay response was not confirmed. It may already have broadcast. Retry only this exact request or check the chain; do not assume it failed.';
+ }finally{relayControls();}
+}
 el('send').onclick=async()=>{
- if(busy||!prepared)return;busy=true;el('send').disabled=true;
+ if(busy||!prepared)return;
+ if(el('delivery').value==='relay'){
+  try{if(relayOperation||!el('relay-ack').checked)throw Error();relayOrigin(el('relay-url').value.trim());}
+  catch{el('status').textContent='Enter a relay HTTPS origin and acknowledge the privacy disclosure. Finish tracking or forget any prior relay request first.';return;}
+ }
+ busy=true;el('send').disabled=true;
  const item=prepared;prepared=undefined;
  try{
   const current=await readRound(item.wallet.provider,abi,item.manifest.launcher,item.manifest);
   if(current.policy!==item.snapshot.policy||current.phase!==item.snapshot.phase||current.outcome!==item.snapshot.outcome||current.roots[item.params.bucket]!==item.snapshot.roots[item.params.bucket]||(item.kind==='enroll'&&(current.issuerRoot!==item.snapshot.issuerRoot||current.seats.length!==item.snapshot.seats.length))||(item.kind==='decision'&&(current.frozen!==item.snapshot.frozen||current.mask!==item.snapshot.mask||current.pass!==item.snapshot.pass||current.answered!==item.snapshot.answered)))throw Error('Round changed');
-  await submitDirect(item.wallet,item.tx,{onUpdate:update=>{
+  if(el('delivery').value==='relay'){
+   if(relayOperation||!el('relay-ack').checked)throw Error('Relay acknowledgement required');
+   const origin=relayOrigin(el('relay-url').value.trim()),expires=Math.floor(Date.now()/1000)+120;
+   const request=await prepareRelayRequest(item.tx,expires);
+   relayOperation={origin,request,id:request.id,provider:item.wallet.provider,expected:item.tx,tx:null};relayControls();
+   el('status').textContent='Sending the proof transaction to the selected relay. Your note and witnesses are not included.';
+   await dispatchRelay();
+  }else{
+   await submitDirect(item.wallet,item.tx,{onUpdate:update=>{
     const labels={awaiting_signature:'Review the transaction in your wallet.',pending:'Pending. Waiting for confirmations.',confirmed:'Confirmed at the requested depth. Reorganizations remain possible.',orphaned:'The confirming block changed. Check the chain before retrying.',reverted:'The transaction reverted.'};
     el('status').textContent=labels[update.state]??'Checking transaction…';
     if(update.hash)details([['Transaction hash',update.hash],['Launcher',item.tx.to],...(['enroll','decision'].includes(item.kind)?[['Public slot',String(item.params.slot)]]:[['Recipient',getAddress('0x'+item.params.recipient.toString(16).padStart(40,'0'))]])]);
-  }});
+   }});
+  }
  }catch{el('status').textContent='The request was not confirmed. Check your wallet and transaction history before retrying.';}
  finally{busy=false;}
 };
+el('relay-retry').onclick=async()=>{if(!relayOperation||busy)return;busy=true;try{await dispatchRelay();}finally{busy=false;}};
+el('relay-check').onclick=async()=>{if(!relayOperation?.tx||busy)return;busy=true;const op=relayOperation;try{
+ let reported='unavailable';try{reported=await relayStatus(op.origin,op);op.state=reported;relayControls();}catch{}
+ const observed=await observeRelayTransaction(op.provider,op.tx,op.expected);
+ const labels={pending:'No depth-confirmed receipt yet.',orphaned:'The receipt block is no longer canonical.',confirmed:'Confirmed at 12 blocks by the selected RPC; a reorganization remains possible.',reverted:'The transaction reverted at the selected confirmation depth.'};
+ el('relay-status').textContent=labels[observed.state]+' Relay report: '+reported+'. Transaction '+op.tx+'.';
+ }catch{el('relay-status').textContent='Could not verify the receipt with the selected RPC. Do not assume confirmation. Transaction '+op.tx+'.';}finally{busy=false;}};
+el('relay-forget').onclick=()=>{if(!relayOperation||busy)return;relayOperation=undefined;el('relay-status').textContent='Tracking removed. The transaction may still be pending or confirmed; inspect the chain before retrying.';relayControls();};
 
 el('download-proof').onclick=()=>{if(!disclosure)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(disclosure)],{type:'application/json'}));link.download='convene-disclosure.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);};
