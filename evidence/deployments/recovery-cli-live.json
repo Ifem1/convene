@@ -1,0 +1,10 @@
+{
+  "chainId": 97,
+  "launcher": "0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4",
+  "method": "reclaim",
+  "amountWei": "1000000000000000",
+  "locallyGeneratedProof": true,
+  "unsignedTransaction": true,
+  "spentReclaimRejected": true,
+  "broadcast": false
+}
