@@ -45,10 +45,38 @@ test('poller rejects wrong chain, stale sources and mixed-block snapshots withou
   assert.equal(chain.snapshot().blocks.length,0);invalidLog=false;
   assert.deepEqual(await pollChain(chain,rpc,[address]),{added:2,removed:0,tip:12});
   assert.equal(chain.logs().length,1);assert.equal(chain.logs()[0].confirmed,true);assert.equal('sensitive' in chain.logs()[0],false);
+  const before=JSON.stringify(chain.snapshot());
+  await assert.rejects(pollChain(chain,rpc,[address,'0x'+'22'.repeat(20)]),/Watched addresses differ/);
+  assert.equal(JSON.stringify(chain.snapshot()),before);
   chainId='0x38';await assert.rejects(pollChain(chain,rpc,[address]));chainId='0x61';
   blocks[12]=block(12,22,11);reorg=true;
   await assert.rejects(pollChain(chain,rpc,[address]));
   assert.equal(chain.snapshot().blocks.at(-1).hash,hash(12));
   assert.deepEqual(await pollChain(chain,rpc,[address]),{added:1,removed:1,tip:12});
+ }finally{chain.close();}
+});
+
+test('watched addresses are pinned across restarts, reordering and reorgs',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'convene-index-')),path=join(dir,'index.sqlite'),other='0x'+'22'.repeat(20);
+ let chain=new PersistentChain(path,config);
+ try{
+  chain.bindAddresses([other,address]);assert.deepEqual(chain.watchedAddresses(),[address,other]);
+  chain.apply([block(11,11,10)]);chain.close();chain=new PersistentChain(path,config);
+  chain.bindAddresses([address,other]);assert.throws(()=>chain.bindAddresses([address]),/Watched addresses differ/);
+  assert.throws(()=>chain.bindAddresses([address,other,'0x'+'33'.repeat(20)]),/Watched addresses differ/);
+  assert.equal(chain.snapshot().blocks.at(-1).hash,hash(11));
+  const forbidden='0x'+'44'.repeat(20),bad={...block(12,12,11),logs:[{blockNumber:12,blockHash:hash(12),transactionHash:hash(50),transactionIndex:0,logIndex:0,address:forbidden,topics:[],data:'0x'}]};
+  assert.throws(()=>chain.apply([bad]),/outside watched addresses/);assert.equal(chain.snapshot().blocks.length,1);
+  chain.apply([block(11,21,10),block(12,22,21)]);assert.deepEqual(chain.watchedAddresses(),[address,other]);
+ }finally{chain.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('old unbound checkpoints cannot silently adopt an unverifiable watched set',()=>{
+ const chain=new PersistentChain(':memory:',config);
+ try{
+  chain.apply([block(11,11,10)]);assert.equal(chain.watchedAddresses(),null);
+  assert.throws(()=>chain.bindAddresses([address]),/Unbound historical checkpoint/);
+  assert.throws(()=>chain.logs(),/Unbound historical checkpoint/);
+  assert.equal(chain.watchedAddresses(),null);assert.equal(chain.snapshot().blocks.length,1);
  }finally{chain.close();}
 });

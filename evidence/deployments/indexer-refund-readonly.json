@@ -10,5 +10,7 @@
     "tip": 149947938
   },
   "publicLogCount": 1,
-  "refundTransactionFound": true
+  "refundTransactionFound": true,
+  "watchSetPersisted": true,
+  "changedWatchSetRejected": true
 }

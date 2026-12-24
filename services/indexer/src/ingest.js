@@ -11,6 +11,7 @@ export async function pollChain(store,provider,addresses,{maxBlocks=128}={}){
   if(!Array.isArray(addresses)||addresses.length<1||addresses.some(a=>!/^0x[0-9a-f]{40}$/.test(a))||new Set(addresses).size!==addresses.length)throw Error('Invalid watched addresses');
   if(!Number.isSafeInteger(maxBlocks)||maxBlocks<1||maxBlocks>1024)throw Error('Invalid batch bound');
   if(await provider.send('eth_chainId',[])!=='0x61')throw Error('Expected BSC Testnet');
+  store.bindAddresses(addresses);
   const state=store.snapshot(),head=number(await provider.send('eth_blockNumber',[]));
   const tip=state.blocks.at(-1)?.number??state.anchor.number;
   if(head<tip)throw Error('Provider head behind local checkpoint');
