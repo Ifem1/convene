@@ -80,3 +80,28 @@ test('old unbound checkpoints cannot silently adopt an unverifiable watched set'
   assert.equal(chain.watchedAddresses(),null);assert.equal(chain.snapshot().blocks.length,1);
  }finally{chain.close();}
 });
+
+test('optional second RPC must agree on chain, headers and every returned public log',async()=>{
+ const chain=new PersistentChain(':memory:',config),event={blockNumber:'0xb',blockHash:hash(11),transactionHash:hash(50),transactionIndex:'0x0',logIndex:'0x0',address,topics:[hash(60)],data:'0x'};
+ let mismatch='logs',secondNetwork='0x61',primaryAnchorCorrupt=false;
+ const blocks={10:block(10,10,9),11:block(11,11,10),12:block(12,12,11)};
+ const rpc=secondary=>({send:async(method,args)=>{
+  if(method==='eth_chainId')return secondary?secondNetwork:'0x61';
+  if(method==='eth_blockNumber')return '0xc';
+  if(method==='eth_getLogs')return secondary&&mismatch==='logs'?[]:[event];
+  if(method==='eth_getBlockByNumber'){
+   const n=Number(BigInt(args[0])),b=blocks[n];if(!b)return null;
+   return {number:'0x'+(n+Number(!secondary&&primaryAnchorCorrupt&&n===10)).toString(16),hash:secondary&&mismatch==='block'&&n===12?hash(99):b.hash,parentHash:b.parentHash};
+  }
+ }});
+ const primary=rpc(false),secondary=rpc(true);
+ try{
+  primaryAnchorCorrupt=true;await assert.rejects(pollChain(chain,primary,[address],{secondProvider:secondary}),/Anchor mismatch/);assert.equal(chain.snapshot().blocks.length,0);
+  primaryAnchorCorrupt=false;await assert.rejects(pollChain(chain,primary,[address],{secondProvider:secondary}),/disagree on logs/);assert.equal(chain.snapshot().blocks.length,0);
+  mismatch='block';await assert.rejects(pollChain(chain,primary,[address],{secondProvider:secondary}),/disagree on blocks/);assert.equal(chain.snapshot().blocks.length,0);
+  mismatch='none';assert.deepEqual(await pollChain(chain,primary,[address],{secondProvider:secondary}),{added:2,removed:0,tip:12});assert.equal(chain.logs().length,1);
+  secondNetwork='0x38';await assert.rejects(pollChain(chain,primary,[address],{secondProvider:secondary}),/Expected BSC Testnet/);
+  secondNetwork='0x61';mismatch='block';await assert.rejects(pollChain(chain,primary,[address],{secondProvider:secondary}),/anchor mismatch/);
+  assert.equal(chain.snapshot().blocks.at(-1).hash,hash(12));
+ }finally{chain.close();}
+});
