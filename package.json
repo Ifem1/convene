@@ -7,7 +7,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test packages/policy/test/*.test.js packages/sdk/test/*.test.js services/indexer/test/*.test.js services/relay/test/*.test.js",
+    "test": "node --test packages/policy/test/*.test.js packages/sdk/test/*.test.js services/indexer/test/*.test.js services/relay/test/*.test.js ops/test/*.test.js",
     "build": "node scripts/build-web.js"
   },
   "dependencies": {
