@@ -38,3 +38,5 @@ Current static preview: deployment `dpl_3X7AxTvfPLSiYa3Cu75c2GfT7ghR`, READY, wi
 Current static preview: deployment `dpl_BnqPUSdzhBuiTddWK76xiqvW58F1`, READY, with all 49 published asset hashes checked. The issuer workflow has only been exercised through a local fork; no hosted relay was added.
 
 Current static preview: deployment `dpl_9vkk9PX2G5aXFqbnahiP1FpySQNH`, READY, from locally built commit `541bfcb`. All 49 hosted assets matched the local build. The automatic recovery selector does not establish that an entitlement is unspent; the relay and indexer remain unhosted.
+
+Current static preview: deployment `dpl_5xXdja8x7B4nNTGC1h7JEkwM6RqU`, READY, from locally built commit `de9ba34`. All 49 hosted files matched. The deadline is now read within the verified snapshot; this does not guarantee RPC honesty, chain finality or successful live settlement.

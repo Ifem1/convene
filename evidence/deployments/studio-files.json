@@ -53,8 +53,8 @@
     },
     {
       "file": "credential.js",
-      "size": 311798,
-      "sha256": "79aded44063fe63230320ccb7a84ee5117aaae72e5c201ea1a8ef677e11ae487"
+      "size": 311824,
+      "sha256": "fea329f28dc94132345d9ed41fe6e9d547b43fbbdaeff6cb6ee221ccf90f0875"
     },
     {
       "file": "credential.js.LEGAL.txt",
@@ -68,8 +68,8 @@
     },
     {
       "file": "deposit.js",
-      "size": 317276,
-      "sha256": "0991d4118ba24d94c47f86650e376caef6d8bec5ceac5994d0497b7acf0a06bf"
+      "size": 317302,
+      "sha256": "bb52227a5d38ce46313848b11f7ddd67ed86acfd1aec65eb555cd199cf25c715"
     },
     {
       "file": "deposit.js.LEGAL.txt",
@@ -128,8 +128,8 @@
     },
     {
       "file": "manage.js",
-      "size": 306679,
-      "sha256": "c8a6ef16a22a7bbeaca44b2591da5699c80264af8ac7bb0d55ad63d2e1522046"
+      "size": 306647,
+      "sha256": "74741c29e9b24627d38fe76a2213f310f38dff29b422ab05b7726bd3bf22cfa4"
     },
     {
       "file": "manage.js.LEGAL.txt",
@@ -168,8 +168,8 @@
     },
     {
       "file": "recovery.js",
-      "size": 402256,
-      "sha256": "daa59f251770d297521f7ec2a14a5082932bad2c0a21fc22bff12262136d3bea"
+      "size": 402282,
+      "sha256": "035906b8af63f7043031cfd3ef2ff1812f2fd214ad5c234027ea1abe131d0b94"
     },
     {
       "file": "recovery.js.LEGAL.txt",
@@ -188,8 +188,8 @@
     },
     {
       "file": "replace.js",
-      "size": 579397,
-      "sha256": "0dace5b9bf3bbc0c7f0002989429b2e53c6ea0ce95f847ac9b9f471f055b13e7"
+      "size": 579423,
+      "sha256": "3c86e6f67196213dfa99a73997084d45d542d7f771f6494ee68a11996dceefb6"
     },
     {
       "file": "replace.js.LEGAL.txt",
@@ -238,8 +238,8 @@
     },
     {
       "file": "verify-disclosure.js",
-      "size": 305161,
-      "sha256": "e2573daf48aa619e2e9b12fb2fe6f660c1e601c33bd19978fc487bb824a60cdc"
+      "size": 305187,
+      "sha256": "cc473d1175a8acca0c5a83de1957dc3e6ec622bf84ef76ef94944638357b8cba"
     },
     {
       "file": "verify-disclosure.js.LEGAL.txt",
