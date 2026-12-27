@@ -2,13 +2,18 @@
 // Restricted temporary custody is separate from a durable owner handover.
 import * as age from 'age-encryption';
 import {Wallet} from 'ethers';
-import {mkdir,writeFile,readFile,lstat} from 'node:fs/promises';
+import {mkdir,open,readFile,lstat,readdir} from 'node:fs/promises';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
+import {encryptOwnerBundle} from '../ops/lib/owner-handover.js';
 process.umask(0o077);
 const dir=join(homedir(),'.local','state','convene-97');
 const roles=['deployer','creator','trustee','issuer','relay',...Array.from({length:10},(_,i)=>'synthetic-'+i),...Array.from({length:10},(_,i)=>'recipient-'+i)];
-const save=(name,data)=>writeFile(join(dir,name),data,{flag:'wx',mode:0o600});
+async function save(name,data){
+  const file=await open(join(dir,name),'wx',0o600);
+  try{await file.writeFile(data);await file.sync();}finally{await file.close();}
+  const directory=await open(dir,'r');try{await directory.sync();}finally{await directory.close();}
+}
 async function encrypt(data,recipient){
   const out=new age.Encrypter();
   out.addRecipient(recipient);
@@ -38,7 +43,13 @@ async function main(){
   if(process.argv[2]==='handover'){
     const recipient=process.argv[3];
     if(!/^age1[a-z0-9]+$/.test(recipient)) throw Error();
-    await save('owner.age',await encrypt(body,recipient));
+    const names=(await readdir(dir)).filter(name=>/^[a-z0-9-]*note[a-z0-9-]*\.age$/.test(name)).sort(),notes=[];
+    for(const name of names){
+      const status=await lstat(join(dir,name));
+      if(!status.isFile()||status.uid!==process.getuid()||(status.mode&0o077))throw Error();
+      notes.push({name,note:JSON.parse(await dec.decrypt(await readFile(join(dir,name)),'text'))});
+    }
+    await save('owner.age',await encryptOwnerBundle({chainId,wallets},notes,recipient));
   }
   console.log(JSON.stringify({chainId,verifiedRoles:wallets.length,deployer:wallets[0].address,ownerExport:process.argv[2]==='handover'}));
 }

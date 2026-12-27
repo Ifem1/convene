@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
  for(const k of ['policy','secret','blind','owner_key','terminal','salt','holder','refund_key','minimum'])raw[k]=BigInt(raw[k]);
  const encrypted=await backupNote(raw,'synthetic local browser test passphrase'),manifest=fs.readFileSync('evidence/deployments/testnet-cancellation-manifest.json');
  const root=path.resolve('dist'),errors=[],methods=[],address='0x1D3e74FB0E098070270B5a975F80Cce0e5AEd9BE';
+ const mode=process.env.CONVENE_RECOVERY_METHOD||'unused';assert(['auto','unused'].includes(mode));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true});
  try{const ctx=await browser.newContext({viewport:{width:390,height:844}});
   await ctx.route('**/*',route=>{const req=route.request(),url=new URL(req.url()),file=path.resolve(root,'.'+url.pathname);if(url.origin!=='https://convene.test'||url.search||req.method()!=='GET'||!file.startsWith(root+path.sep)||!fs.existsSync(file)){errors.push('unexpected request');return route.abort();}return route.fulfill({path:file});});
@@ -20,17 +21,21 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
    if(result.error){const e=new Error('RPC rejected');e.code=result.error.code;e.data=result.error.data;throw e;}return result.result;
   });
   await page.addInitScript(()=>{window.ethereum={request:request=>window.testnetRpc(request),on:()=>{},removeListener:()=>{}};});
-  await page.goto('https://convene.test/recovery.html');await page.selectOption('#kind','unused');
+  await page.goto('https://convene.test/recovery.html');await page.selectOption('#kind',mode);
   await page.locator('#manifest').setInputFiles({name:'manifest.json',mimeType:'application/json',buffer:manifest});
   await page.locator('#note').setInputFiles({name:'note.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(encrypted))});
   await page.fill('#passphrase','synthetic local browser test passphrase');await page.fill('#recipient',address);await page.click('#prepare');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Proof verified locally'),null,{timeout:120000});
   assert.equal(await page.locator('#send').isEnabled(),true);
   assert.match(await page.locator('#details').innerText(),/At most 1 public commitment; this is not an anonymity guarantee/);
+  if(mode==='auto'){
+   assert.match(await page.locator('#details').innerText(),/Refund unenrolled deposit/);
+   assert.match(await page.locator('#status').innerText(),/does not check whether the entitlement was already spent/);
+  }
   await page.click('#send');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not confirmed'),null,{timeout:30000});
   assert(!methods.includes('eth_sendTransaction'));assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  fs.writeFileSync('evidence/deployments/recovery-browser-live.json',JSON.stringify({chainId:97,launcher:'0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4',browser:browser.version(),localProofVerified:true,publicClassUpperBound:1,spentReclaimRejected:true,broadcast:false,requestMethods:[...new Set(methods)],errors},null,2)+'\n');
+  fs.writeFileSync(mode==='auto'?'evidence/deployments/recovery-browser-auto-live.json':'evidence/deployments/recovery-browser-live.json',JSON.stringify({chainId:97,launcher:'0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4',mode,browser:browser.version(),localProofVerified:true,publicClassUpperBound:1,spentReclaimRejected:true,broadcast:false,requestMethods:[...new Set(methods)],errors},null,2)+'\n');
   console.log('PASS: browser produced a local recovery proof and refused the already-spent note');await ctx.close();
  }finally{await browser.close();}
 })().catch(()=>{console.error('Live recovery browser check failed');process.exitCode=1});

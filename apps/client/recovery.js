@@ -2,6 +2,7 @@ import {getAddress,keccak256,toUtf8Bytes} from 'ethers';
 import {readRound} from '../../packages/sdk/src/snapshot.js';
 import {restoreNote,F} from '../../packages/sdk/src/notes.js';
 import {reclaim,redeem,enrollment,decision,disclose} from '../../packages/sdk/src/protocol.js';
+import {recoveryCandidate} from '../../packages/sdk/src/recovery-candidate.js';
 import {connectWallet,transactionForProof,submitDirect} from '../../packages/sdk/src/transactions.js';
 import {disclosureReceipt} from '../../packages/sdk/src/disclosure.js';
 import {publicClassUpperBound} from '../../packages/sdk/src/privacy.js';
@@ -29,11 +30,16 @@ el('recover-form').onsubmit=async event=>{
  try{
   const manifest=await jsonFile(el('manifest').files[0],250000),envelope=await jsonFile(el('note').files[0],140000);
   if(manifest.chainId!==97)throw Error('Manifest is for another chain');
-  const choice=el('kind').value,recipient=['enroll','decision'].includes(choice)?null:getAddress(el('recipient').value.trim());
+  let choice=el('kind').value;const automatic=choice==='auto',recipient=['enroll','decision'].includes(choice)?null:getAddress(el('recipient').value.trim());
   el('status').textContent='Connecting wallet and checking public round data…';
   const wallet=await connectWallet(window.ethereum);
   const snapshot=await readRound(wallet.provider,abi,manifest.launcher,manifest);
   const note=await restoreNote(envelope,el('passphrase').value,snapshot.policy);el('passphrase').value='';
+  if(automatic){
+    choice=recoveryCandidate(snapshot,note).method;
+    if(choice==='wait'){el('status').textContent='No claim or refund is available at this snapshot. Check again after the relevant deadline or round outcome.';return;}
+    if(choice==='not-deposited'){el('status').textContent='This note was not found in the verified funding inventory. Check the recovery file and round.';return;}
+  }
   if(choice==='unused' && snapshot.phase!==5 && snapshot.timestamp<snapshot.cutoff)throw Error('Unenrolled refunds are not available yet');
   const expiry=snapshot.timestamp+3600n,kind=choice==='enroll'?'enroll':choice==='decision'?'decision':choice==='disclose'?'disclose':choice==='unused'?'reclaim':'redeem';
   let params;
@@ -64,11 +70,11 @@ el('recover-form').onsubmit=async event=>{
   const tx=transactionForProof(kind,params,result,manifest.launcher);
   prepared={tx,wallet,manifest,snapshot,kind,params};
   const common=[['Network','BNB Smart Chain Testnet (97)'],['Launcher',tx.to],['Snapshot block',snapshot.height.toString()],['Connected wallet (visible to RPC)',wallet.address]];
-  const action=kind==='enroll'?[['Action','Enroll funded note'],['Public role',['Liquidity','Builder','Supporter','Legacy holder'][params.role]],['Public slot',String(params.slot)],['Credential uniqueness marker',String(params.unique)]]:kind==='decision'?[['Action','Submit clearing decision'],['Public slot',String(params.slot)],['Public pass',String(params.pass)],['Public result',params.result?'Stay':'Leave']]:[['Recipient',recipient],['Asset',params.asset===0n?'tBNB':getAddress('0x'+params.asset.toString(16).padStart(40,'0'))],['Amount in base units',params.amount.toString()],['Relay fee','0'],['Proof expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()]];
+  const action=kind==='enroll'?[['Action','Enroll funded note'],['Public role',['Liquidity','Builder','Supporter','Legacy holder'][params.role]],['Public slot',String(params.slot)],['Credential uniqueness marker',String(params.unique)]]:kind==='decision'?[['Action','Submit clearing decision'],['Public slot',String(params.slot)],['Public pass',String(params.pass)],['Public result',params.result?'Stay':'Leave']]:[['Action',({unused:'Refund unenrolled deposit',refund:'Refund seat',departed:'Refund replaced participant',allocation:'Claim allocation'})[choice]],['Recipient',recipient],['Asset',params.asset===0n?'tBNB':getAddress('0x'+params.asset.toString(16).padStart(40,'0'))],['Amount in base units',params.amount.toString()],['Relay fee','0'],['Proof expiry (UTC)',new Date(Number(expiry)*1000).toUTCString()]];
   const classBound=['enroll','unused','allocation','refund','departed'].includes(choice)?publicClassUpperBound(snapshot,choice,Number(params.bucket)):null;
   const visibility=classBound===null?[]:[['Public class size before other information','At most '+classBound+' public '+(classBound===1?'commitment':'commitments')+'; this is not an anonymity guarantee']];
   details([...common,...action,...visibility]);
-  el('status').textContent='Proof verified locally. Review the details before submitting.';el('send').disabled=false;
+  el('status').textContent=automatic?'Proof verified locally. This does not check whether the entitlement was already spent; review before submitting.':'Proof verified locally. Review the details before submitting.';el('send').disabled=false;
  }catch(error){el('status').textContent='Could not prepare this request. Check the files, passphrase, action, wallet network and deployment. No transaction was sent.';}
  finally{el('passphrase').value='';for(const control of el('recover-form').elements)control.disabled=false;busy=false;}
 };

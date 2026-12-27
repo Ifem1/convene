@@ -1,0 +1,20 @@
+{
+  "chainId": 97,
+  "launcher": "0x382865c8E5DF169526Fa4915e3Ef5846dBc2729B",
+  "sameHost": true,
+  "results": [
+    {
+      "candidate": "departed",
+      "generatedLocally": true,
+      "unsigned": true,
+      "spentConflict": true
+    },
+    {
+      "candidate": "refund",
+      "generatedLocally": true,
+      "unsigned": true,
+      "spentConflict": true
+    }
+  ],
+  "broadcast": false
+}

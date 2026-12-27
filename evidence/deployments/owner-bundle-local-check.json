@@ -1,0 +1,8 @@
+{
+  "chainId": 97,
+  "walletCount": 25,
+  "noteCount": 5,
+  "ephemeralRecipient": true,
+  "ownerHandover": false,
+  "ciphertextPersisted": false
+}
