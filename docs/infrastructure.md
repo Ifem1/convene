@@ -40,3 +40,5 @@ Current static preview: deployment `dpl_BnqPUSdzhBuiTddWK76xiqvW58F1`, READY, wi
 Current static preview: deployment `dpl_9vkk9PX2G5aXFqbnahiP1FpySQNH`, READY, from locally built commit `541bfcb`. All 49 hosted assets matched the local build. The automatic recovery selector does not establish that an entitlement is unspent; the relay and indexer remain unhosted.
 
 Current static preview: deployment `dpl_5xXdja8x7B4nNTGC1h7JEkwM6RqU`, READY, from locally built commit `de9ba34`. All 49 hosted files matched. The deadline is now read within the verified snapshot; this does not guarantee RPC honesty, chain finality or successful live settlement.
+
+Current static preview: deployment `dpl_E7GUAhyJWvhkaRD7wAVNKEHvkUq5`, READY, from locally built commit `54ae665`. All 49 hosted files matched. Automatic recovery checks both funding buckets and entitlement inventory locally; spend status remains unknown until checked by the contract.
