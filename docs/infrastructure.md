@@ -36,3 +36,5 @@ Latest preview deployment: `dpl_GSH933zAsbdvo7kr16nPraoABd23`, READY; all 49 sta
 Current static preview: deployment `dpl_3X7AxTvfPLSiYa3Cu75c2GfT7ghR`, READY, with all 49 published asset hashes checked. It does not host the relay.
 
 Current static preview: deployment `dpl_BnqPUSdzhBuiTddWK76xiqvW58F1`, READY, with all 49 published asset hashes checked. The issuer workflow has only been exercised through a local fork; no hosted relay was added.
+
+Current static preview: deployment `dpl_9vkk9PX2G5aXFqbnahiP1FpySQNH`, READY, from locally built commit `541bfcb`. All 49 hosted assets matched the local build. The automatic recovery selector does not establish that an entitlement is unspent; the relay and indexer remain unhosted.
