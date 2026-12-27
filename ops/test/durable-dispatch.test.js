@@ -11,7 +11,7 @@ test('dispatch journals encrypted signed bytes before an ambiguous send and retr
  let calls=0,rawSeen,receipt=null,builds=0;
  const provider={send:async method=>method==='eth_chainId'?'0x61':'0x1',estimateGas:async()=>21000n,getTransactionCount:async()=>0,
   broadcastTransaction:async raw=>{calls++;const j=JSON.parse(readFileSync(path));assert.equal(j.transactions[0].state,'prepared');assert.equal(j.transactions[0].hash,Transaction.from(raw).hash);assert(!readFileSync(join(dir,j.transactions[0].file)).includes(Buffer.from(raw)));if(rawSeen)assert.equal(raw,rawSeen);else rawSeen=raw;if(calls===1)throw Error('ambiguous');return {hash:Transaction.from(raw).hash};},
-  waitForTransaction:async()=>receipt,getTransactionReceipt:async()=>receipt,getBlock:async()=>({hash:'0x'+'ab'.repeat(32)})};
+  waitForTransaction:async()=>receipt,getTransactionReceipt:async()=>receipt,getBlock:async()=>({hash:'0x'+'ab'.repeat(32)}),getBlockNumber:async()=>13};
  const check=(label,tx)=>{assert.equal(label,'step');assert.equal(tx.value,0n);assert.equal(tx.to,'0x0000000000000000000000000000000000000001');};
  const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:path,journal,checkTransaction:check});
  try{
@@ -47,7 +47,7 @@ test('a reverted transaction is persisted and never rebroadcast on resume',async
  const dir=mkdtempSync(join(root,'dispatch-')),identity=await age.generateIdentity(),recipient=await age.identityToRecipient(identity),wallet=Wallet.createRandom(),journal={chainId:97,transactions:[]},path=join(dir,'journal.json');let calls=0,receipt;
  const provider={send:async method=>method==='eth_chainId'?'0x61':'0x1',estimateGas:async()=>21000n,getTransactionCount:async()=>0,
   broadcastTransaction:async raw=>{calls++;receipt={hash:Transaction.from(raw).hash,status:0,blockNumber:12,blockHash:'0x'+'ab'.repeat(32),gasUsed:21000n};},
-  waitForTransaction:async()=>receipt,getTransactionReceipt:async()=>receipt,getBlock:async()=>({hash:receipt.blockHash})};
+  waitForTransaction:async()=>receipt,getTransactionReceipt:async()=>receipt,getBlock:async()=>({hash:receipt.blockHash}),getBlockNumber:async()=>13};
  const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:path,journal,checkTransaction:()=>{}});
  try{
   await assert.rejects(dispatch.step('revert',wallet,async()=>({to:'0x0000000000000000000000000000000000000001'})),/reverted/);
@@ -73,4 +73,18 @@ test('asynchronous transaction validation rejects before signing or broadcast',a
  const provider={send:async()=> '0x61',broadcastTransaction:async()=>{sent=true;}};
  const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:join(dir,'journal.json'),journal:{chainId:97,transactions:[]},checkTransaction:async()=>{throw Error('disallowed transaction');}});
  try{await assert.rejects(dispatch.step('bad',wallet,async()=>({to:'0x0000000000000000000000000000000000000001'})),/disallowed transaction/);assert.equal(sent,false);}finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('a reorganization or lost confirmation depth blocks subsequent signing',async()=>{
+ const dir=mkdtempSync(join(root,'dispatch-')),identity=await age.generateIdentity(),recipient=await age.identityToRecipient(identity),wallet=Wallet.createRandom();
+ const entry={label:'prior',hash:'0x'+'12'.repeat(32),state:'confirmed',block:12,blockHash:'0x'+'ab'.repeat(32)},journal={chainId:97,transactions:[entry]};
+ let blockHash=entry.blockHash,head=13,built=false;
+ const provider={send:async()=> '0x61',getTransactionReceipt:async()=>({hash:entry.hash,status:1,blockNumber:12,blockHash}),getBlock:async()=>({hash:blockHash}),getBlockNumber:async()=>head};
+ const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:join(dir,'journal.json'),journal,checkTransaction:()=>{}});
+ const build=async()=>{built=true;throw Error('must not build');};
+ try{
+  blockHash='0x'+'cd'.repeat(32);await assert.rejects(dispatch.step('next',wallet,build),/finalized transaction changed/);
+  blockHash=entry.blockHash;head=12;await assert.rejects(dispatch.step('next',wallet,build),/lacks confirmation depth/);
+  assert.equal(built,false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });

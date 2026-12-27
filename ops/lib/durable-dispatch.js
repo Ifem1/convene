@@ -37,6 +37,14 @@ export class DurableDispatch{
   Object.assign(this,{provider,identity,recipient,runDir,journalPath,journal,gasPriceCap,gasLimitCap,confirmations,checkTransaction});this.busy=false;
  }
  async save(){await atomicJson(this.journalPath,this.journal);}
+ async checkFinalized(entry){
+  const p=this.provider,r=await p.getTransactionReceipt(entry.hash),block=r&&await p.getBlock(r.blockNumber);
+  const expected=entry.state==='confirmed'?1:0;
+  if(!r||r.hash!==entry.hash||r.status!==expected||r.blockNumber!==entry.block||r.blockHash!==entry.blockHash||block?.hash!==r.blockHash)throw Error('Previously finalized transaction changed');
+  const head=await p.getBlockNumber();
+  if(head-r.blockNumber+1<this.confirmations)throw Error('Previously finalized transaction lacks confirmation depth');
+  return r;
+ }
  async step(label,wallet,build){
   if(this.busy)throw Error('Another transaction step is active');this.busy=true;
   try{return await this.runStep(label,wallet,build);}finally{this.busy=false;}
@@ -55,6 +63,10 @@ export class DurableDispatch{
    // transaction is signed, even if an RPC reports a stale pending nonce.
    if(this.journal.transactions.some(x=>x.state==='prepared'))throw Error('A previously prepared transaction is unresolved');
    if(this.journal.transactions.some(x=>x.state==='reverted'))throw Error('A reverted transaction requires manual recovery');
+   for(const prior of this.journal.transactions){
+    if(prior.state!=='confirmed')throw Error('Invalid journal entry');
+    await this.checkFinalized(prior);
+   }
    const request=await build();if(!request)throw Error('Missing transaction');
    const to=getAddress(request.to),data=request.data??'0x',value=BigInt(request.value??0);
    await this.checkTransaction(label,{from,to,data,value});
@@ -70,9 +82,7 @@ export class DurableDispatch{
    entry={label,hash:parsed.hash,file,state:'prepared'};this.journal.transactions.push(entry);await this.save();
   }
   if(entry.state==='confirmed'||entry.state==='reverted'){
-   const r=await p.getTransactionReceipt(entry.hash),block=r&&await p.getBlock(r.blockNumber);
-   const expected=entry.state==='confirmed'?1:0;
-   if(!r||r.hash!==entry.hash||r.status!==expected||block?.hash!==r.blockHash)throw Error('Previously finalized transaction changed');
+   const r=await this.checkFinalized(entry);
    if(entry.state==='reverted')throw Error('Transaction reverted; manual recovery required');
    return r;
   }

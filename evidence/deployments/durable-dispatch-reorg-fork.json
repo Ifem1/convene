@@ -1,0 +1,11 @@
+{
+  "chainId": 97,
+  "environment": "local Anvil fork; ephemeral synthetic balances and keys",
+  "forkBlock": 150925123,
+  "transaction": "0x960047b3beed88a929d98f2578a92afc164fb6d1b65f473b589c61246512d3ef",
+  "block": 150925124,
+  "status": 1,
+  "reloadedJournal": true,
+  "resumedWithoutRebuild": true,
+  "orphanedReceiptBlocked": true
+}
