@@ -44,7 +44,7 @@
       "viewport": 320,
       "documentWidth": 320,
       "unnamed": [],
-      "focusable": 10,
+      "focusable": 14,
       "orderMatches": true
     },
     {
@@ -90,6 +90,24 @@
       "documentWidth": 320,
       "unnamed": [],
       "focusable": 25,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "entry",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 15,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "file",
+      "viewport": 320,
+      "documentWidth": 320,
+      "unnamed": [],
+      "focusable": 15,
       "orderMatches": true
     },
     {
@@ -170,7 +188,7 @@
       "viewport": 390,
       "documentWidth": 390,
       "unnamed": [],
-      "focusable": 10,
+      "focusable": 14,
       "orderMatches": true
     },
     {
@@ -216,6 +234,24 @@
       "documentWidth": 390,
       "unnamed": [],
       "focusable": 25,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "entry",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 15,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "file",
+      "viewport": 390,
+      "documentWidth": 390,
+      "unnamed": [],
+      "focusable": 15,
       "orderMatches": true
     },
     {
@@ -296,7 +332,7 @@
       "viewport": 1440,
       "documentWidth": 1440,
       "unnamed": [],
-      "focusable": 10,
+      "focusable": 14,
       "orderMatches": true
     },
     {
@@ -342,6 +378,24 @@
       "documentWidth": 1440,
       "unnamed": [],
       "focusable": 25,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "entry",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 15,
+      "orderMatches": true
+    },
+    {
+      "page": "credential.html",
+      "state": "file",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "unnamed": [],
+      "focusable": 15,
       "orderMatches": true
     },
     {

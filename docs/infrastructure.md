@@ -34,3 +34,5 @@ The connected Cloudflare account is accessible, but the existing relay is a long
 Latest preview deployment: `dpl_GSH933zAsbdvo7kr16nPraoABd23`, READY; all 49 static files matched the local build. The user-selected relay controls do not imply a hosted Convene relay.
 
 Current static preview: deployment `dpl_3X7AxTvfPLSiYa3Cu75c2GfT7ghR`, READY, with all 49 published asset hashes checked. It does not host the relay.
+
+Current static preview: deployment `dpl_BnqPUSdzhBuiTddWK76xiqvW58F1`, READY, with all 49 published asset hashes checked. The issuer workflow has only been exercised through a local fork; no hosted relay was added.

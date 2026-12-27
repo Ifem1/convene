@@ -1,0 +1,15 @@
+{
+  "chainId": 97,
+  "environment": "isolated local fork of BSC Testnet",
+  "forkBlock": 150919926,
+  "forkBlockHash": "0x50c6bdd297df367149257ce1a40dcb956e6ed65ae76254232f4429da9da5bfbc",
+  "syntheticActors": true,
+  "sameHost": true,
+  "rootMatchesCanonicalSdk": true,
+  "downloadedCompleteSnapshot": true,
+  "populatedMobileDetailsNotClipped": true,
+  "publicNetworkBroadcast": false,
+  "setupRegistrationTransactions": 1,
+  "browserPublicationTransactions": 1,
+  "errors": []
+}

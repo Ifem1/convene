@@ -1,14 +1,32 @@
 import {Interface,getAddress} from 'ethers';
 import {readRound} from '../../packages/sdk/src/snapshot.js';
-import {restoreNote,h,tree,field} from '../../packages/sdk/src/notes.js';
-import {credential} from '../../packages/sdk/src/protocol.js';
+import {restoreNote,h,field,F} from '../../packages/sdk/src/notes.js';
+import {issuerSnapshot} from '../../packages/sdk/src/issuer.js';
 import {connectWallet,submitDirect} from '../../packages/sdk/src/transactions.js';
 import abi from '../../contracts/Convene.abi.json' with {type:'json'};
-const el=id=>document.getElementById(id),iface=new Interface(abi);let prepared,busy=false,downloaded=false;
+const el=id=>document.getElementById(id),iface=new Interface(abi);let prepared,busy=false,downloaded=false;const builtEntries=[];
 const json=async(file,max)=>{if(!file||file.size>max)throw Error();return JSON.parse(await file.text());};
 function details(rows){el('issuer-details').replaceChildren();for(const [name,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;el('issuer-details').append(dt,dd);}}
 function reset(){prepared=undefined;downloaded=false;el('download').disabled=true;el('publish').disabled=true;el('issuer-details').replaceChildren();}
-for(const id of ['issuer-manifest','entries'])el(id).addEventListener('input',reset);
+for(const id of ['issuer-manifest','entries','entries-source'])el(id).addEventListener('input',reset);
+function entrySource(){const imported=el('entries-source').value==='file';el('entries-field').hidden=!imported;el('entries').required=imported;}
+el('entries-source').addEventListener('change',entrySource);entrySource();
+function renderEntries(){
+ const list=el('entry-list');list.replaceChildren();
+ for(const [index,entry] of builtEntries.entries()){
+  const item=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');
+  label.textContent=['Liquidity','Builder','Supporter','Legacy holder'][entry.role]+' · expires '+new Date(Number(entry.expires)*1000).toUTCString()+' · commitment '+entry.issuance;
+  remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove entry '+String(index+1));remove.onclick=()=>{if(busy)return;builtEntries.splice(index,1);reset();renderEntries();};item.append(label,document.createTextNode(' '),remove);list.append(item);
+ }
+ el('entry-status').textContent=builtEntries.length?String(builtEntries.length)+' of 16 entries added locally.':'No entries added.';
+}
+el('entry-form').onsubmit=event=>{event.preventDefault();if(busy){el('entry-status').textContent='Wait for the issuer action to finish.';return;}try{
+ const issuance=el('entry-commitment').value.trim(),role=Number(el('entry-role').value),time=Date.parse(el('entry-expiry').value),expires=Math.floor(time/1000);
+ if(!/^[1-9][0-9]{0,76}$/.test(issuance)||BigInt(issuance)>=F||!Number.isInteger(role)||role<0||role>3||!Number.isSafeInteger(expires)||expires<=Math.floor(Date.now()/1000)||builtEntries.length>=16)throw Error();
+ const entry={issuance,role,expires:String(expires)};
+ if(builtEntries.some(x=>x.issuance===entry.issuance&&x.role===entry.role&&x.expires===entry.expires))throw Error();
+ builtEntries.push(entry);reset();renderEntries();el('entry-commitment').value='';
+ }catch{el('entry-status').textContent='Could not add this entry. Check the commitment, future expiry, duplicates and 16-entry limit.';}};
 el('request-form').onsubmit=async event=>{
  event.preventDefault();try{
   const manifest=await json(el('request-manifest').files[0],250000),envelope=await json(el('request-note').files[0],140000);
@@ -21,16 +39,11 @@ el('request-form').onsubmit=async event=>{
 el('issuer-form').onsubmit=async event=>{
  event.preventDefault();if(busy)return;busy=true;reset();for(const control of event.target.elements)control.disabled=true;
  try{
-  const manifest=await json(el('issuer-manifest').files[0],250000),entries=await json(el('entries').files[0],12000);
+  const manifest=await json(el('issuer-manifest').files[0],250000),entries=el('entries-source').value==='builder'?builtEntries.map(entry=>({...entry})):await json(el('entries').files[0],12000);
   if(manifest.chainId!==97||!Array.isArray(entries)||entries.length<1||entries.length>16)throw Error();
   const wallet=await connectWallet(window.ethereum),snapshot=await readRound(wallet.provider,abi,manifest.launcher,manifest);
   if(wallet.address!==getAddress(snapshot.issuer)||snapshot.phase!==0||snapshot.timestamp>=snapshot.cutoff)throw Error();
-  const leaves=entries.map(entry=>{
-   if(!entry||Object.keys(entry).sort().join()!=='expires,issuance,role'||typeof entry.issuance!=='string'||!/^[1-9][0-9]{0,76}$/.test(entry.issuance)||!Number.isInteger(entry.role)||entry.role<0||entry.role>3||typeof entry.expires!=='string'||!/^[1-9][0-9]{0,19}$/.test(entry.expires)||BigInt(entry.expires)<snapshot.cutoff)throw Error();
-   return credential(snapshot.policy,BigInt(entry.issuance),entry.role,BigInt(entry.expires));
-  });
-  if(new Set(leaves).size!==leaves.length)throw Error();
-  const root=tree(leaves).root;prepared={manifest,wallet,snapshot,root,leaves};
+  const {leaves,root}=issuerSnapshot(snapshot.policy,snapshot.cutoff,entries);prepared={manifest,wallet,snapshot,root,leaves};
   details([['Network','BNB Smart Chain Testnet (97)'],['Launcher',getAddress(manifest.launcher)],['Issuer',wallet.address],['Credential count',String(leaves.length)],['New public root',String(root)],['Snapshot block',String(snapshot.height)]]);
   el('issuer-status').textContent='Snapshot prepared. Download and make the complete list available before publishing.';el('download').disabled=false;
  }catch{el('issuer-status').textContent='Could not prepare the snapshot. Check the manifest, entries, issuer account and round state. No transaction was sent.';}

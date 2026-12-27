@@ -1,6 +1,6 @@
 // Automated synthetic checks only; not a substitute for independent users or WCAG audit.
 const {chromium}=require('playwright'),{writeFileSync,existsSync}=require('node:fs'),path=require('node:path');
-const root=path.resolve('dist'),pages=['index.html','studio.html','create.html','deposit.html','credential.html','replace.html','recovery.html','verify-disclosure.html','manage.html'].map(name=>({name,state:'default'})).concat([{name:'create.html',state:'legacy'},{name:'replace.html',state:'relay'},{name:'recovery.html',state:'relay'},{name:'recovery.html',state:'disclosure'},{name:'recovery.html',state:'decision'}]);
+const root=path.resolve('dist'),pages=['index.html','studio.html','create.html','deposit.html','credential.html','replace.html','recovery.html','verify-disclosure.html','manage.html'].map(name=>({name,state:'default'})).concat([{name:'create.html',state:'legacy'},{name:'credential.html',state:'entry'},{name:'credential.html',state:'file'},{name:'replace.html',state:'relay'},{name:'recovery.html',state:'relay'},{name:'recovery.html',state:'disclosure'},{name:'recovery.html',state:'decision'}]);
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true}),results={browser:browser.version(),scope:'synthetic default and selected expanded states; no assistive technology, contrast or independent-user study',checks:[],errors:[]};
  try{for(const viewport of [{width:320,height:800},{width:390,height:844},{width:1440,height:900}]){
@@ -10,6 +10,8 @@ const root=path.resolve('dist'),pages=['index.html','studio.html','create.html',
   for(const {name,state} of pages){
    await page.goto('https://convene.test/'+name,{waitUntil:'load'});
    if(state==='legacy')await page.selectOption('#legacy','synthetic');
+   if(state==='file')await page.selectOption('#entries-source','file');
+   if(state==='entry'){await page.fill('#entry-commitment',String(2n**253n));await page.fill('#entry-expiry','2099-01-01T12:00');await page.locator('#entry-form button').click();await page.waitForSelector('#entry-list li');}
    if(state==='relay')await page.selectOption(name==='replace.html'?'#consent-delivery':'#delivery','relay');
    if(state==='disclosure'||state==='decision')await page.selectOption('#kind',state==='disclosure'?'disclose':'decision');
    const result=await page.evaluate(()=>{
@@ -25,7 +27,7 @@ const root=path.resolve('dist'),pages=['index.html','studio.html','create.html',
     const focusable=controls.filter(e=>!e.matches(':disabled')&&e.tabIndex>=0&&!e.closest('[inert]')).map(e=>({tag:e.tagName,id:e.id,href:e.getAttribute('href'),index:all.indexOf(e)}));
     return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,unnamed,focusable};
    });
-   const visited=[];await page.evaluate(()=>document.activeElement?.blur());
+   const visited=[];await page.evaluate(()=>{document.activeElement?.blur();document.body.tabIndex=-1;document.body.focus();});
    for(let i=0;i<result.focusable.length*10&&visited.length<result.focusable.length;i++){
     await page.keyboard.press('Tab');
     const focus=await page.evaluate(()=>({tag:document.activeElement?.tagName,id:document.activeElement?.id,href:document.activeElement?.getAttribute('href'),index:[...document.querySelectorAll('input:not([type=hidden]),select,textarea,button,a[href],summary')].indexOf(document.activeElement)}));

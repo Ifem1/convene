@@ -48,13 +48,13 @@
     },
     {
       "file": "credential.html",
-      "size": 3169,
-      "sha256": "af2f647db5cf556145233702cc0c670d61c20c42a28ce327746cd5ec18dcf789"
+      "size": 4170,
+      "sha256": "2e00e5cc97fda3eba3b23132335e1c03f9719d29c59abf44ae028c27f226ba44"
     },
     {
       "file": "credential.js",
-      "size": 309872,
-      "sha256": "97f2038db5e1f667bd27dfa4340810c137183e2b5875e270dae11e609e6e3cd9"
+      "size": 311798,
+      "sha256": "79aded44063fe63230320ccb7a84ee5117aaae72e5c201ea1a8ef677e11ae487"
     },
     {
       "file": "credential.js.LEGAL.txt",
@@ -208,8 +208,8 @@
     },
     {
       "file": "studio.css",
-      "size": 4122,
-      "sha256": "eb834b55a48f0e7af21992bc78d905be0da8a50d870c5544d625e35da57dc1dd"
+      "size": 4248,
+      "sha256": "8d46920252d7a1c5a7cfc3149f6875a6238d7f1e49533ee8e54bb93dd21f8df2"
     },
     {
       "file": "studio.html",

@@ -5,6 +5,15 @@ const {chromium}=require('playwright');const fs=require('node:fs');const path=re
  const page=await ctx.newPage();page.on('pageerror',()=>errors.push('page error'));await page.goto('https://convene.test/credential.html');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.locator('#request-manifest').setInputFiles({name:'manifest.json',mimeType:'application/json',buffer:Buffer.from('{"chainId":97,"policy":"111"}')});await page.locator('#request-note').setInputFiles({name:'note.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(encrypted))});await page.fill('#request-password',password);await page.locator('#request-form button').click();
  await page.waitForFunction(()=>document.querySelector('#request-status').textContent.includes('Issuance commitment'));
- assert.match(await page.locator('#request-status').innerText(),new RegExp(String(h(10,111n,note.holder))));assert.equal(await page.locator('#request-password').inputValue(),'');assert.equal(await page.locator('#publish').isDisabled(),true);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
- fs.writeFileSync('evidence/credential-browser.json',JSON.stringify({browser:browser.version(),errors,localCommitmentVerified:true},null,2)+'\n');console.log('PASS: mobile local credential request');await ctx.close();
+ const issuance=String(h(10,111n,note.holder));assert.match(await page.locator('#request-status').innerText(),new RegExp(issuance));assert.equal(await page.locator('#request-password').inputValue(),'');
+ await page.fill('#entry-commitment',issuance);await page.fill('#entry-expiry','2099-01-01T12:00');await page.locator('#entry-form button').click();
+ assert.match(await page.locator('#entry-status').innerText(),/1 of 16/);assert.match(await page.locator('#entry-list').innerText(),new RegExp(issuance));
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.fill('#entry-commitment',issuance);await page.locator('#entry-form button').click();assert.match(await page.locator('#entry-status').innerText(),/duplicates/);
+ await page.selectOption('#entry-role','1');await page.locator('#entry-form button').click();assert.match(await page.locator('#entry-status').innerText(),/2 of 16/);
+ await page.getByRole('button',{name:'Remove entry 1'}).click();assert.match(await page.locator('#entry-status').innerText(),/1 of 16/);
+ await page.selectOption('#entries-source','file');assert.equal(await page.locator('#entries-field').isVisible(),true);assert.equal(await page.locator('#entries').evaluate(e=>e.required),true);
+ await page.selectOption('#entries-source','builder');assert.equal(await page.locator('#entries-field').isHidden(),true);assert.equal(await page.locator('#entries').evaluate(e=>e.required),false);
+ assert.equal(await page.locator('#publish').isDisabled(),true);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ fs.writeFileSync('evidence/credential-browser.json',JSON.stringify({browser:browser.version(),errors,localCommitmentVerified:true,entryBuilderVerified:true},null,2)+'\n');console.log('PASS: mobile local credential request and issuer entry builder');await ctx.close();
  }finally{await browser.close()}})().catch(()=>{console.error('Credential browser test failed');process.exitCode=1});

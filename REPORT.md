@@ -5,7 +5,7 @@ The integrated evidence is from a local chain-97 fork with public synthetic vect
 | ID | Status | Implementation and verification | Gap |
 |---|---|---|---|
 | FR-01 | PARTIAL | `ConveneFactory.sol`, `Partner.sol`, `apps/web/studio.html`, ProtocolForkTest and EconomicsForkTest | Broader policy configuration, integrated live wallet UX, independent review and successful token launch |
-| FR-02 | PARTIAL | `enroll`, `common`, Convene.deposit and enroll, SDK notes and protocol, testEnrollmentAndCutoffRaces | Issuer distribution and live browser issuance review, hosted relay and independent review |
+| FR-02 | PARTIAL | `enroll`, `common`, Convene.deposit and enroll, SDK notes, local issuer entry builder, [forked browser root publication](evidence/deployments/issuer-browser-fork.json), testEnrollmentAndCutoffRaces | Issuer distribution and live browser issuance review, hosted relay and independent review |
 | FR-03 | PARTIAL | `decision`, `common::terms`, studio worker, testBrowserProof, SDK tests | Live seat binding in the app, complete inference and browser review |
 | FR-04 | PARTIAL | `consent`, Convene.substitute, SDK transfer and optional user-selected relay, testIntegratedPortal, testEnrollmentAndCutoffRaces | Live browser exchange and relay testing, more race permutations and independent signers |
 | FR-05 | PARTIAL | Factory pins legacy address, code hash and trustee. Convene.attestLegacy, deposit, executeLaunch. testCreatorCannotSwapLegacyOrBypassPortal | WBNB is the synthetic legacy asset. External authority evidence, independent holders and deployed successor missing |
@@ -26,9 +26,9 @@ The integrated evidence is from a local chain-97 fork with public synthetic vect
 | A08b | PARTIAL | [36 verified decisions and withheld proof](evidence/flap-convene-149851150.log), [raw native times](evidence/proofs/synthetic-benchmarks.json), [six browser paths](evidence/proofs/browser-paths.json) | Relay quotas, reconnect, real block latency and independent clients; the browser samples use one host |
 | A08c | BLOCKED | [Visibility matrix](PRIVACY.md), local browser inspection | Independent protected-flow and low-privacy reproduction; public class counts do not measure anonymity |
 | A09 | PARTIAL | Persistent public indexer with watched-address binding, optional two-RPC checks and restart/reorg tests, relay exact-transaction retry, public-operation deduplication, local HTTP integration and ambiguous-nonce recovery tests, clean-context restoration, direct recovery screen, [read-only live CLI recovery](evidence/deployments/recovery-cli-live.json), and [WASM recovery](evidence/proofs/local-recovery.log) | Independent owner recovery and live unsigned-transaction submission, transport and crash/retry recovery, including resolving uncertain relay broadcasts |
-| A10 | BLOCKED | [42 automated keyboard, name and viewport checks](evidence/accessibility-audit.json) plus desktop/mobile screenshots | Complete application, screen-reader and contrast checks, five independent testers and comprehension results |
+| A10 | BLOCKED | [48 automated keyboard, name and viewport checks](evidence/accessibility-audit.json), [populated mobile issuer view](evidence/deployments/issuer-browser-fork.json) and screenshots | Complete application, screen-reader and contrast checks, five independent testers and comprehension results |
 | A11 | PARTIAL | Pinned packages, [npm SBOM](evidence/deployments/npm.cdx.json), setup hashes, deployment dry run, CI definition | Independent reproduction, deployment manifests for live contracts, full license review |
-| A12 | PARTIAL | [Live studio](https://convene-research-preview.vercel.app/studio.html), [continuous proof verification](evidence/video/fork-proof-checks.webm) | Three-minute actual Testnet pitch, X introduction, licensing review and authorized submission |
+| A12 | PARTIAL | [Live studio](https://convene-research-preview.vercel.app/studio.html), [continuous proof verification](evidence/video/fork-proof-checks.webm), [unsubmitted pitch draft](docs/submission-draft.md) | Three-minute actual Testnet pitch, X introduction, licensing review and authorized submission |
 
 ## Evidence boundaries
 
