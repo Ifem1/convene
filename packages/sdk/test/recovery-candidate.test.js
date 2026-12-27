@@ -32,8 +32,13 @@ test('recovery rejects incomplete, inconsistent and ambiguous public snapshots',
  assert.equal(recoveryCandidate(s,other).method,'not-deposited');
  assert.throws(()=>recoveryCandidate({...s,policy:112n},note),/Invalid recovery snapshot/);
  assert.throws(()=>recoveryCandidate({...s,roots:[1n,0n]},note),/Incomplete funding inventory/);
+ assert.throws(()=>recoveryCandidate({...s,roots:[s.roots[0],1n]},note),/Incomplete funding inventory/);
+ assert.throws(()=>recoveryCandidate({...s,mask:2},note),/Invalid recovery snapshot/);
  const duplicated=[funding(note).leaf,funding(note).leaf];
  assert.throws(()=>recoveryCandidate({...s,deposits:[duplicated,[]],roots:[tree(duplicated).root,0n]},note),/Ambiguous funding/);
+ const duplicateOtherBucket=[funding(note).leaf];
+ assert.throws(()=>recoveryCandidate({...s,deposits:[s.deposits[0],duplicateOtherBucket],roots:[s.roots[0],tree(duplicateOtherBucket).root]},note),/Ambiguous funding/);
+ assert.throws(()=>recoveryCandidate({...s,seats:[{bucket:0,output:12n},{bucket:1,output:12n}]},note),/Invalid entitlement inventory/);
  s.seats=[{bucket:0,output:rights(note).output}];terminal(s,4,1);s.outcome=1n;
  assert.throws(()=>recoveryCandidate(s,note),/mismatch/);
 });
