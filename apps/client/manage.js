@@ -1,4 +1,4 @@
-import {Contract,Interface,getAddress} from 'ethers';
+import {Interface,getAddress} from 'ethers';
 import {readRound} from '../../packages/sdk/src/snapshot.js';
 import {connectWallet,submitDirect} from '../../packages/sdk/src/transactions.js';
 import abi from '../../contracts/Convene.abi.json' with {type:'json'};
@@ -9,8 +9,7 @@ el('manifest').addEventListener('input',clear);
 function choose(){if(!item)return;const s=item.snapshot,valid={freeze:s.phase===0&&!s.paused&&s.timestamp>=s.cutoff&&s.timestamp<item.deadline,cancelExpired:s.phase<4&&(s.paused||s.timestamp>=item.deadline),executeLaunch:s.phase===3&&!s.paused&&s.timestamp<item.deadline};el('send').disabled=!valid[el('action').value];}
 el('action').onchange=choose;
 async function view(wallet,manifest){
- const s=await readRound(wallet.provider,abi,manifest.launcher,manifest),contract=new Contract(manifest.launcher,abi,wallet.provider);
- const deadline=await contract.deadline({blockTag:s.height});let counts=[0,0,0,0],quote=0n;
+ const s=await readRound(wallet.provider,abi,manifest.launcher,manifest),deadline=s.deadline;let counts=[0,0,0,0],quote=0n;
  for(const [i,seat] of s.seats.entries())if(s.mask&(1<<i)){counts[seat.role]++;if(seat.bucket===0)quote+=s.unit;}
  return {s,deadline,counts,quote};
 }

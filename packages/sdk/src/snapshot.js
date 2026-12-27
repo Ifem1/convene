@@ -30,8 +30,8 @@ export async function readRound(provider,abi,launcher,pins,depth=12){
   const roundImplementation=await factoryContract.implementation({blockTag});
   if(roundImplementation!==getAddress(pins.implementation))throw Error('Round implementation changed');
   await pin(roundImplementation);
-  const [policy,creator,config,phase,mask,answered,pass,frozen,issuerRoot,outcome,token,size,rotations,hasher,factory,paused,pool,reserve,remaining,legacyLocked]=await Promise.all(
-    ['policy','creator','config','phase','mask','answered','pass','frozen','issuerRoot','outcome','token','size','rotations','hasher','factory','paused','pool','reserve','remaining','legacyLocked'].map(fn=>get(fn)));
+  const [policy,creator,config,phase,mask,answered,pass,frozen,issuerRoot,outcome,token,size,rotations,hasher,factory,paused,pool,reserve,remaining,legacyLocked,deadline]=await Promise.all(
+    ['policy','creator','config','phase','mask','answered','pass','frozen','issuerRoot','outcome','token','size','rotations','hasher','factory','paused','pool','reserve','remaining','legacyLocked','deadline'].map(fn=>get(fn)));
   if(size>8n||rotations>8n||factory!==getAddress(pins.factory)||policy!==policyDomain(launcher,config,creator)||policy!==BigInt(pins.policy))throw Error('Unexpected policy');
   const all=(n,f)=>Promise.all(Array.from({length:Number(n)},(_,i)=>f(i)));
   if(!Array.isArray(pins.libraries)||pins.libraries.length!==13||new Set(pins.libraries.map(getAddress)).size!==13)throw Error('Incomplete verifier library pins');
@@ -55,7 +55,7 @@ export async function readRound(provider,abi,launcher,pins,depth=12){
   const {issuer,trustee,authority,salt,meta,window,enrollment,cutoff,unit,legacy,legacyUnit,allocation,conversion,batch,minima,floor,name,symbol}=config;
   const snapshot={policy,launcher,creator,paused,phase:Number(phase),mask:Number(mask),answered:Number(answered),pass:Number(pass),frozen,
     issuerRoot,outcome,token,roots,deposits,seats,credits,cutoff,unit,legacy,legacyUnit,allocation,conversion,batch:Number(batch),
-    issuer,trustee,authority,salt,meta,window,enrollment,minima:Array.from(minima,Number),floor,name,symbol,pool,reserve,remaining,legacyLocked,height:blockTag,hash:block.hash,timestamp:BigInt(block.timestamp)};
+    issuer,trustee,authority,salt,meta,window,enrollment,minima:Array.from(minima,Number),floor,name,symbol,pool,reserve,remaining,legacyLocked,deadline,height:blockTag,hash:block.hash,timestamp:BigInt(block.timestamp)};
   if(phase>=4n)outcomeLeaves(snapshot);
   const latest=await provider.send('eth_getBlockByNumber',['0x'+blockTag.toString(16),false]);
   if(latest?.hash!==block.hash || await provider.send('eth_chainId',[])!=='0x61')throw Error('Snapshot orphaned');
