@@ -37,6 +37,7 @@ jobs:
           node scripts/test-deposit-browser.cjs
           node scripts/test-credential-browser.cjs
           node scripts/test-disclosure-browser.cjs
+          node scripts/test-disclosure-store.cjs
           node scripts/test-replace-browser.cjs
           node scripts/test-create-browser.cjs
           node scripts/test-salt-browser.cjs

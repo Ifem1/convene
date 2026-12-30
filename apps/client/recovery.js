@@ -4,7 +4,7 @@ import {restoreNote,F} from '../../packages/sdk/src/notes.js';
 import {reclaim,redeem,enrollment,decision,disclose} from '../../packages/sdk/src/protocol.js';
 import {recoveryCandidate} from '../../packages/sdk/src/recovery-candidate.js';
 import {connectWallet,transactionForProof,submitDirect} from '../../packages/sdk/src/transactions.js';
-import {disclosureReceipt} from '../../packages/sdk/src/disclosure.js';
+import {disclosureReceipt,disclosureRequest,matchDisclosureRequest} from '../../packages/sdk/src/disclosure.js';
 import {publicClassUpperBound} from '../../packages/sdk/src/privacy.js';
 import {relayOrigin,prepareRelayRequest,submitRelay,relayStatus,observeRelayTransaction} from '../../packages/sdk/src/relay-client.js';
 import abi from '../../contracts/Convene.abi.json' with {type:'json'};
@@ -12,12 +12,20 @@ const el=id=>document.getElementById(id);
 let prepared,busy=false,relayOperation;
 let disclosure;
 const clear=()=>{prepared=undefined;disclosure=undefined;el('send').disabled=true;el('download-proof').hidden=true;el('details').replaceChildren();};
-for(const id of ['manifest','note','passphrase','kind','recipient','credentials','role','credential-expiry','slot','purpose','challenge','displaced'])el(id).addEventListener('input',clear);
+for(const id of ['manifest','note','passphrase','kind','recipient','credentials','role','credential-expiry','slot','purpose','challenge','displaced','disclosure-request'])el(id).addEventListener('input',clear);
 function showFields(){const kind=el('kind').value,enrolling=kind==='enroll',deciding=kind==='decision',disclosing=kind==='disclose';el('disclosure-fields').hidden=!disclosing;el('purpose').required=disclosing;el('challenge').required=disclosing;el('recipient-label').textContent=disclosing?'Disclosure recipient':'Receiving address';el('credential-fields').hidden=!enrolling;el('credentials').required=enrolling;el('credential-expiry').required=enrolling;el('slot-field').hidden=!deciding;el('slot').required=deciding;el('recipient-field').hidden=enrolling||deciding;el('recipient').required=!enrolling&&!deciding;}
 el('kind').addEventListener('change',showFields);showFields();
 el('delivery').onchange=()=>{el('relay-settings').hidden=el('delivery').value!=='relay';el('relay-ack').checked=false;};
 el('relay-url').addEventListener('input',()=>{el('relay-ack').checked=false;});
 async function jsonFile(file,max){if(!file||file.size>max)throw Error('Invalid file');return JSON.parse(await file.text());}
+el('disclosure-request').addEventListener('change',async()=>{
+ try{const request=await jsonFile(el('disclosure-request').files[0],10000),now=BigInt(Math.floor(Date.now()/1000));
+  const checked=disclosureRequest(request,now);
+  if(request.version!==1||request.chainId!==97)throw Error();
+  el('recipient').value=checked.audience;el('purpose').value=checked.purpose;el('challenge').value=checked.challenge;
+  el('status').textContent='Request loaded. Review the recipient and purpose before preparing the disclosure.';
+ }catch{el('status').textContent='Could not load this request. Check the file and its expiry.';}
+});
 function details(rows){el('details').replaceChildren();for(const [name,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;el('details').append(dt,dd);}}
 function prove(kind,params){return new Promise((resolve,reject)=>{
  const worker=new Worker('/prover.js',{type:'module'}),timer=setTimeout(()=>{worker.terminate();reject(Error('Proof timed out'));},120000);
@@ -41,7 +49,7 @@ el('recover-form').onsubmit=async event=>{
     if(choice==='not-deposited'){el('status').textContent='This note was not found in the verified funding inventory. Check the recovery file and round.';return;}
   }
   if(choice==='unused' && snapshot.phase!==5 && snapshot.timestamp<snapshot.cutoff)throw Error('Unenrolled refunds are not available yet');
-  const expiry=snapshot.timestamp+3600n,kind=choice==='enroll'?'enroll':choice==='decision'?'decision':choice==='disclose'?'disclose':choice==='unused'?'reclaim':'redeem';
+  let expiry=snapshot.timestamp+3600n;const kind=choice==='enroll'?'enroll':choice==='decision'?'decision':choice==='disclose'?'disclose':choice==='unused'?'reclaim':'redeem';
   let params;
   if(kind==='enroll'){
     if(snapshot.phase!==0||snapshot.timestamp<snapshot.enrollment||snapshot.timestamp>=snapshot.cutoff)throw Error('Enrollment is closed');
@@ -53,6 +61,12 @@ el('recover-form').onsubmit=async event=>{
   }else if(kind==='disclose'){
     const purpose=el('purpose').value.trim(),challenge=el('challenge').value.trim();
     if(!purpose||!/^0x[0-9a-fA-F]{64}$/.test(challenge))throw Error('Invalid disclosure scope');
+    if(el('disclosure-request').files[0]){
+      const request=await jsonFile(el('disclosure-request').files[0],10000);
+      disclosureRequest(request,snapshot.timestamp);
+      if(BigInt(request.expiry)<expiry)expiry=BigInt(request.expiry);
+      matchDisclosureRequest(request,{version:1,chainId:97,launcher:manifest.launcher,audience:recipient,purpose,challenge,expiry:String(expiry)},snapshot.timestamp);
+    }
     const purposeField=BigInt(keccak256(toUtf8Bytes(purpose)))%F,challengeField=BigInt(challenge)%F;
     params=disclose(snapshot,note,{audience:BigInt(recipient),purpose:purposeField,challenge:challengeField,expiry},el('displaced').checked);
   }else if(kind==='decision'){

@@ -10,6 +10,8 @@ A privacy-first pilot for coordinating conditional participation in Flap Pool La
 
 Use **Verify proofs** to check the successful run, missing-role cascade, withheld-proof abort and eight-pass cascade. **Private note** generates a fresh decision proof on this device. Export an encrypted synthetic note and restore it in another browser. The recorded round cannot be joined. The studio uses local WASM and has no operator telemetry integration. An experimental direct recovery screen can use a wallet with an independently obtained deployment manifest and encrypted note. Both recorded live rounds are closed after their synthetic refunds. The experimental transaction screens are unaudited and have not completed an end-to-end browser journey on Testnet.
 
+The experimental disclosure tool lets a recipient create a scoped request and a participant import it before generating a non-spending proof. The recipient’s browser records whether its request was used. This check does not carry across devices or survive clearing browser data; the proof does not establish identity or an unspent entitlement.
+
 ## Reproduce locally
 
 Use Node 24.22.3. The initial build fetches two public setup files over HTTPS and checks SHA-256. For offline builds with an existing pinned CRS directory set `CONVENE_CRS_DIR`. A Chromium executable and Playwright's ffmpeg are needed for recordings.

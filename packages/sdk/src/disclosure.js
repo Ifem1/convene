@@ -25,3 +25,20 @@ export function inspectDisclosure(receipt,manifest,now){
   if(words.some(x=>x<0n||x>=F)||words[0]!==BigInt(manifest.policy)||words[4]!==BigInt(scope.address)||words[5]!==scope.p||words[6]!==scope.c||words[7]!==BigInt(receipt.expiry)||words[7]<=BigInt(now))throw Error('Disclosure scope or expiry mismatch');
   return {root:words[1],branch:words[2],bucket:words[3],audience:scope.address,expiry:words[7]};
 }
+
+// The relying party creates this public request locally. It contains no note
+// secrets, but its audience and purpose are still potentially sensitive.
+export function disclosureRequest({launcher,audience,purpose,challenge,expiry},now){
+  const scope=scopeValues(audience,purpose,challenge),end=BigInt(expiry),start=BigInt(now);
+  if(BigInt(launcher)===0n||BigInt(challenge)>=F||end<=start||end>start+2592000n)throw Error('Invalid disclosure request');
+  return {version:1,chainId:97,launcher:getAddress(launcher),audience:scope.address,purpose,challenge:challenge.toLowerCase(),expiry:String(end)};
+}
+export function matchDisclosureRequest(request,receipt,now){
+  const keys=['audience','chainId','challenge','expiry','launcher','purpose','version'];
+  if(!request||Object.keys(request).sort().join()!==keys.join()||request.version!==1||request.chainId!==97)throw Error('Invalid disclosure request');
+  const normalized=disclosureRequest(request,BigInt(request.expiry)-1n);
+  if(Object.keys(normalized).some(key=>normalized[key]!==request[key])||BigInt(now)>=BigInt(request.expiry)||
+    receipt.version!==1||receipt.chainId!==97||getAddress(receipt.launcher)!==request.launcher||getAddress(receipt.audience)!==request.audience||
+    receipt.purpose!==request.purpose||receipt.challenge.toLowerCase()!==request.challenge||BigInt(receipt.expiry)>BigInt(request.expiry)||BigInt(receipt.expiry)<=BigInt(now))throw Error('Disclosure does not match request');
+  return true;
+}
