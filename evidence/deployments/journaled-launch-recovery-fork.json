@@ -1,7 +1,7 @@
 {
   "chainId": 97,
   "environment": "local Anvil fork",
-  "forkBlock": 151452730,
+  "forkBlock": 151454794,
   "syntheticActorsSameHost": true,
   "nativeDeposits": 6,
   "legacyDeposits": 3,
@@ -22,5 +22,7 @@
   "trusteeAttestationImpersonated": true,
   "resumedExactFirstTransaction": true,
   "idempotentRestart": true,
+  "matchedRecoverySnapshotAndPayments": true,
+  "comparisonSources": "two clients of the same fork; not independent",
   "broadcastToPublicChain": false
 }
