@@ -163,13 +163,13 @@
     },
     {
       "file": "recovery.html",
-      "size": 5733,
-      "sha256": "f5ecad52d3f232a0a1ab0d39eb90866ac869f4b55687652a8a8ffc534f67c068"
+      "size": 5981,
+      "sha256": "b493707dc3b8bc16404a6cf9d72473e8848a5dac2abcf690be8dc5bbd1b40e98"
     },
     {
       "file": "recovery.js",
-      "size": 403035,
-      "sha256": "fadca01720f087028db30e8441ff88353f88f94b9876684cdfd056ce8314665a"
+      "size": 404737,
+      "sha256": "6cb679f4ae21d5344509fd9c424d0e30f75d063d411ff9490419a34c8682788e"
     },
     {
       "file": "recovery.js.LEGAL.txt",
@@ -233,13 +233,13 @@
     },
     {
       "file": "verify-disclosure.html",
-      "size": 2232,
-      "sha256": "7e243abbdbe28b579193e11bdc89d261894a23a88ffc5653038fcb562f6bab78"
+      "size": 3405,
+      "sha256": "eaf029ba1da4f3529f88c19b24a653f9f8dc7837dc4632b7fafe507ad147cfa4"
     },
     {
       "file": "verify-disclosure.js",
-      "size": 305431,
-      "sha256": "e37e36a2d4aa9c3317046b7262e6d51d8f52387bdfb0971bbdf8d10ccacd41c5"
+      "size": 309033,
+      "sha256": "a2e94403529f8c07133e219403d5b725deed06350d70cd7aa52b591b04d66b50"
     },
     {
       "file": "verify-disclosure.js.LEGAL.txt",
