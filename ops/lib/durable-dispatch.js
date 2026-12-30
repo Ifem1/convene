@@ -52,7 +52,17 @@ export class DurableDispatch{
  async runStep(label,wallet,build){
   if(typeof label!=='string'||!label||!wallet||typeof build!=='function')throw Error('Invalid step');
   const p=this.provider;if(await p.send('eth_chainId',[])!=='0x61')throw Error('Wrong chain');
-  const from=getAddress(await wallet.getAddress());let entry=this.journal.transactions.find(x=>x.label===label),raw;
+  const from=getAddress(await wallet.getAddress()),index=this.journal.transactions.findIndex(x=>x.label===label);
+  let entry=index<0?undefined:this.journal.transactions[index],raw;
+  // Recheck every earlier step even when resuming a prepared transaction. A
+  // reorganization of a prerequisite must block rebroadcast of its successor.
+  const earlier=index<0?this.journal.transactions:this.journal.transactions.slice(0,index);
+  if(earlier.some(x=>x.state==='prepared'))throw Error('A previously prepared transaction is unresolved');
+  if(earlier.some(x=>x.state==='reverted'))throw Error('A reverted transaction requires manual recovery');
+  for(const prior of earlier){
+   if(prior.state!=='confirmed')throw Error('Invalid journal entry');
+   await this.checkFinalized(prior);
+  }
   if(entry){
    if(!/^0x[0-9a-f]{64}$/.test(entry.hash)||entry.file!=='signed-'+entry.hash.slice(2)+'.age'||!['prepared','confirmed','reverted'].includes(entry.state))throw Error('Invalid journal entry');
    raw=await decryptedRead(join(this.runDir,entry.file),this.identity);
@@ -61,12 +71,6 @@ export class DurableDispatch{
   }else{
    // An unresolved signed transaction must be resolved before a different
    // transaction is signed, even if an RPC reports a stale pending nonce.
-   if(this.journal.transactions.some(x=>x.state==='prepared'))throw Error('A previously prepared transaction is unresolved');
-   if(this.journal.transactions.some(x=>x.state==='reverted'))throw Error('A reverted transaction requires manual recovery');
-   for(const prior of this.journal.transactions){
-    if(prior.state!=='confirmed')throw Error('Invalid journal entry');
-    await this.checkFinalized(prior);
-   }
    const request=await build();if(!request)throw Error('Missing transaction');
    const to=getAddress(request.to),data=request.data??'0x',value=BigInt(request.value??0);
    await this.checkTransaction(label,{from,to,data,value});

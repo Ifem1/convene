@@ -1,0 +1,16 @@
+{
+  "chainId": 97,
+  "launcher": "0x382865c8E5DF169526Fa4915e3Ef5846dBc2729B",
+  "startBlock": 149973300,
+  "endBlock": 149974330,
+  "endBlockHash": "0x9fc773925cb48d6aaf6402359a85fe9edbe3870597742142a2ccdc0f96dbc20d",
+  "providers": [
+    "https://bsc-testnet-rpc.publicnode.com",
+    "https://bsc-prebsc-dataseed.bnbchain.org"
+  ],
+  "providerAdministrativeIndependence": "not established",
+  "publicPaymentCount": 4,
+  "allRecordedRefundReceiptsMatched": true,
+  "markerFilteredQueries": false,
+  "broadcast": false
+}

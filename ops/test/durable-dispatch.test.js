@@ -88,3 +88,20 @@ test('a reorganization or lost confirmation depth blocks subsequent signing',asy
   assert.equal(built,false);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('an orphaned prerequisite blocks rebroadcast of a prepared successor',async()=>{
+ const dir=mkdtempSync(join(root,'dispatch-')),identity=await age.generateIdentity(),recipient=await age.identityToRecipient(identity),wallet=Wallet.createRandom(),journal={chainId:97,transactions:[]},path=join(dir,'journal.json');
+ let broadcasts=0,latestReceipt=null,orphan=false;
+ const blockHash='0x'+'ab'.repeat(32),otherHash='0x'+'cd'.repeat(32);
+ const receipts=new Map();
+ const provider={send:async method=>method==='eth_chainId'?'0x61':'0x1',estimateGas:async()=>21000n,getTransactionCount:async()=>broadcasts,
+  broadcastTransaction:async raw=>{broadcasts++;const hash=Transaction.from(raw).hash;if(broadcasts===1){latestReceipt={hash,status:1,blockNumber:12,blockHash,gasUsed:21000n};receipts.set(hash,latestReceipt);}else latestReceipt=null;},
+  waitForTransaction:async()=>latestReceipt,getTransactionReceipt:async hash=>receipts.get(hash)??null,getBlock:async()=>({hash:orphan?otherHash:blockHash}),getBlockNumber:async()=>13};
+ const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:path,journal,checkTransaction:()=>{}}),build=async()=>({to:'0x0000000000000000000000000000000000000001'});
+ try{
+  await dispatch.step('prior',wallet,build);
+  await assert.rejects(dispatch.step('successor',wallet,build),/not confirmed/);assert.equal(broadcasts,2);
+  orphan=true;await assert.rejects(dispatch.step('successor',wallet,async()=>{throw Error('must not rebuild');}),/finalized transaction changed/);
+  assert.equal(broadcasts,2);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

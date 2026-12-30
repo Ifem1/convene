@@ -1,0 +1,20 @@
+{
+  "chainId": 97,
+  "environment": "local Anvil fork",
+  "forkBlock": 151125457,
+  "syntheticActorsSameHost": true,
+  "nativeDeposits": 4,
+  "legacyDeposits": 3,
+  "enrolledSeats": 2,
+  "replacements": 1,
+  "prematureCancellationBlocked": true,
+  "permissionlessCancellation": true,
+  "simulatedLostAcknowledgement": true,
+  "resumedExactFirstTransaction": true,
+  "refundsConfirmed": 7,
+  "externalRefundRecognized": true,
+  "nativePrincipalWei": "0",
+  "legacyPrincipalWei": "0",
+  "idempotentRestart": true,
+  "broadcastToPublicChain": false
+}

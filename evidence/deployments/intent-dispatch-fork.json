@@ -1,0 +1,10 @@
+{
+  "chainId": 97,
+  "environment": "local Anvil fork; synthetic balances and keys",
+  "forkBlock": 151125818,
+  "encryptedIntentRestored": true,
+  "simulatedLostAcknowledgement": true,
+  "signedTransactionRestored": true,
+  "orphanedReceiptBlocked": true,
+  "broadcastToPublicChain": false
+}
