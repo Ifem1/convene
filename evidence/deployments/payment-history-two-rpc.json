@@ -10,6 +10,7 @@
   ],
   "providerAdministrativeIndependence": "not established",
   "publicPaymentCount": 4,
+  "fullPublicEventsMatched": true,
   "allRecordedRefundReceiptsMatched": true,
   "markerFilteredQueries": false,
   "broadcast": false

@@ -1,0 +1,17 @@
+{
+  "chainId": 97,
+  "launcher": "0x382865c8E5DF169526Fa4915e3Ef5846dBc2729B",
+  "height": 151453623,
+  "blockHash": "0x581b1801eaed88c5d7779659aea31a8b1050e97cb350b313db09b2774022f173",
+  "providers": [
+    "PublicNode",
+    "BNB Testnet data-seed"
+  ],
+  "providerAdministrativeIndependence": "not established",
+  "fullPublicSnapshotMatched": true,
+  "phase": "cancelled",
+  "seatCount": 3,
+  "creditCount": 1,
+  "noteFilteredQueries": false,
+  "broadcast": false
+}

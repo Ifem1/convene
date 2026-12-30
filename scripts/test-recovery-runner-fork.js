@@ -75,7 +75,7 @@ try{
  stage='lost acknowledgement';const first=await child(true);if(first.status===0)throw Error('Fault injection was not observed');
  const firstJournal=JSON.parse(await readFile(join(dir,'recovery-journal.json')));
  if(await round.phase()!==5n||firstJournal.transactions.length!==2||firstJournal.transactions[0].label!=='cancel'||firstJournal.transactions[0].state!=='confirmed'||firstJournal.transactions[1].state!=='prepared')throw Error('Missing prepared recovery');
- const firstHash=firstJournal.transactions[1].hash,firstReceipt=await p.getTransactionReceipt(firstHash);
+ const firstHash=firstJournal.transactions[1].hash,firstReceipt=await p.waitForTransaction(firstHash,1,30000);
  if(!firstReceipt||firstReceipt.status!==1)throw Error('Synthetic first refund not mined');
  const externalPaid=process.env.CONVENE_FORK_EXTERNAL_PAID==='1';
  if(externalPaid){
@@ -98,7 +98,8 @@ try{
  if(reloaded.transactions.length!==expectedTransactions||reloaded.transactions.some((x,i)=>x.hash!==journal.transactions[i].hash))throw Error('Restart changed transactions');
  await writeFile(externalPaid?'evidence/deployments/recovery-runner-external-paid-fork.json':'evidence/deployments/recovery-runner-cancellation-fork.json',JSON.stringify({chainId:97,environment:'local Anvil fork',forkBlock:info.forkConfig.forkBlockNumber,
   syntheticActorsSameHost:true,nativeDeposits:4,legacyDeposits:3,enrolledSeats:2,replacements:1,prematureCancellationBlocked:true,permissionlessCancellation:true,simulatedLostAcknowledgement:true,
-  resumedExactFirstTransaction:true,refundsConfirmed:7,externalRefundRecognized:externalPaid,nativePrincipalWei:'0',legacyPrincipalWei:'0',idempotentRestart:true,broadcastToPublicChain:false},null,2)+'\n');
+  resumedExactFirstTransaction:true,refundsConfirmed:7,externalRefundRecognized:externalPaid,nativePrincipalWei:'0',legacyPrincipalWei:'0',idempotentRestart:true,
+  matchedSnapshotAndPayments:true,comparisonSources:'two clients of the same fork; not independent',broadcastToPublicChain:false},null,2)+'\n');
  console.log('PASS: fork cancellation recovered seven synthetic native and legacy notes after an interrupted broadcast');
 }catch(error){const detail=String(error.info?.error?.message??'');const reason=/missing trie node/i.test(detail)?'upstream fork state was pruned':(error.shortMessage??error.message);console.error('Synthetic fork test failed during '+stage+': '+reason);process.exitCode=1;}
 finally{p.destroy();await rm(dir,{recursive:true,force:true});}

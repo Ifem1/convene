@@ -93,7 +93,7 @@ try{
  stage='lost acknowledgement';const first=await child(true);if(first.status===0)throw Error('Fault injection was not observed');
  const firstJournal=JSON.parse(await readFile(join(dir,'recovery-journal.json')));
  if(await round.phase()!==4n||firstJournal.transactions.length!==1||firstJournal.transactions[0].state!=='prepared')throw Error('Missing prepared recovery');
- const firstHash=firstJournal.transactions[0].hash,firstReceipt=await p.getTransactionReceipt(firstHash);
+ const firstHash=firstJournal.transactions[0].hash,firstReceipt=await p.waitForTransaction(firstHash,1,30000);
  if(!firstReceipt||firstReceipt.status!==1)throw Error('Synthetic first refund not mined');
  await p.send('evm_mine',[]);
  stage='resume refund and claims';const resumed=await child(false);if(resumed.status!==0)throw Error('Recovery failed');

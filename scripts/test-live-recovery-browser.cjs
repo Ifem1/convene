@@ -8,8 +8,11 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
  const encrypted=await backupNote(raw,'synthetic local browser test passphrase'),manifest=fs.readFileSync('evidence/deployments/testnet-cancellation-manifest.json');
  const root=path.resolve('dist'),errors=[],methods=[],address='0x1D3e74FB0E098070270B5a975F80Cce0e5AEd9BE';
  const mode=process.env.CONVENE_RECOVERY_METHOD||'unused';assert(['auto','unused'].includes(mode));
+ const record=process.env.CONVENE_RECORD_VIDEO==='1',scratch=path.resolve('.scratch');fs.mkdirSync(scratch,{recursive:true,mode:0o700});
+ if(record&&mode!=='auto')throw Error('Recording requires the synthetic automatic recovery scenario');
+ const videoDir=record?fs.mkdtempSync(path.join(scratch,'recovery-video-')):null;
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true});
- try{const ctx=await browser.newContext({viewport:{width:390,height:844}});
+ try{const ctx=await browser.newContext({viewport:{width:390,height:844},...(record?{recordVideo:{dir:videoDir,size:{width:390,height:844}}}:{})});
   await ctx.route('**/*',route=>{const req=route.request(),url=new URL(req.url()),file=path.resolve(root,'.'+url.pathname);if(url.origin!=='https://convene.test'||url.search||req.method()!=='GET'||!file.startsWith(root+path.sep)||!fs.existsSync(file)){errors.push('unexpected request');return route.abort();}return route.fulfill({path:file});});
   const page=await ctx.newPage();page.on('pageerror',()=>errors.push('page error'));
   await page.exposeFunction('testnetRpc',async request=>{
@@ -36,6 +39,12 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not confirmed'),null,{timeout:30000});
   assert(!methods.includes('eth_sendTransaction'));assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
   fs.writeFileSync(mode==='auto'?'evidence/deployments/recovery-browser-auto-live.json':'evidence/deployments/recovery-browser-live.json',JSON.stringify({chainId:97,launcher:'0x5DCe82093e7a7F2AD4E0fc2818d12fD68B5eb6d4',mode,browser:browser.version(),localProofVerified:true,publicClassUpperBound:1,spentReclaimRejected:true,broadcast:false,requestMethods:[...new Set(methods)],errors},null,2)+'\n');
-  console.log('PASS: browser produced a local recovery proof and refused the already-spent note');await ctx.close();
- }finally{await browser.close();}
+  const video=page.video();await ctx.close();
+  if(video){
+   fs.mkdirSync('evidence/video',{recursive:true});
+   const destination='evidence/video/recovery-auto-readonly.webm';fs.renameSync(await video.path(),destination);
+   fs.writeFileSync('evidence/deployments/recovery-auto-video.json',JSON.stringify({scenario:'synthetic closed-round recovery; spent note rejected',chainId:97,continuous:true,recording:'evidence/video/recovery-auto-readonly.webm',broadcast:false,independentUser:false},null,2)+'\n');
+  }
+  console.log('PASS: browser produced a local recovery proof and refused the already-spent note');
+ }finally{await browser.close();if(videoDir)fs.rmSync(videoDir,{recursive:true,force:true});}
 })().catch(()=>{console.error('Live recovery browser check failed');process.exitCode=1});

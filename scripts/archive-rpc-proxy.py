@@ -11,7 +11,21 @@ import re
 import subprocess
 import sys
 
-UPSTREAM = 'https://bsc-testnet-rpc.publicnode.com'
+UPSTREAMS = {
+    'publicnode': 'https://bsc-testnet-rpc.publicnode.com',
+    'bnb': 'https://bsc-prebsc-dataseed.bnbchain.org',
+}
+provider = os.environ.get('CONVENE_ARCHIVE_PROVIDER', 'publicnode')
+if provider not in UPSTREAMS:
+    raise SystemExit('Unknown Testnet upstream')
+UPSTREAM = UPSTREAMS[provider]
+CURL_ENV = {key: os.environ[key] for key in ('PATH', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY', 'http_proxy', 'https_proxy', 'all_proxy', 'no_proxy', 'SSL_CERT_FILE', 'CURL_CA_BUNDLE') if key in os.environ}
+try:
+    port = int(os.environ.get('CONVENE_ARCHIVE_PORT', '18554'))
+except ValueError:
+    raise SystemExit('Invalid local port')
+if not 1024 <= port <= 65535:
+    raise SystemExit('Invalid local port')
 READ_METHODS = {
     'eth_chainId', 'net_version', 'web3_clientVersion', 'eth_blockNumber',
     'eth_getBlockByNumber', 'eth_getBlockByHash', 'eth_getBalance',
@@ -48,8 +62,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reject(400)
             return
         result = subprocess.run(
-            ['curl', '-fsS', '--max-time', '30', '-H', 'Content-Type: application/json', '--data-binary', '@-', UPSTREAM],
-            input=data, capture_output=True, check=False,
+            ['curl', '-q', '-fsS', '--max-time', '30', '-H', 'Content-Type: application/json', '--data-binary', '@-', UPSTREAM],
+            input=data, capture_output=True, check=False, env=CURL_ENV,
         )
         try:
             self.send_response(200 if result.returncode == 0 else 502)
@@ -64,4 +78,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    ThreadingHTTPServer(('127.0.0.1', 18554), Handler).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()

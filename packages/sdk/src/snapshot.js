@@ -7,7 +7,14 @@ import {tree} from './notes.js';
 export async function readRound(provider,abi,launcher,pins,depth=12){
   if(await provider.send('eth_chainId',[])!=='0x61' || !Number.isSafeInteger(depth)||depth<1)throw Error('Expected chain 97');
   const head=Number(BigInt(await provider.send('eth_blockNumber',[])));
-  const blockTag=head-depth;
+  if(!Number.isSafeInteger(head)||head<depth)throw Error('Invalid snapshot height');
+  return readRoundAt(provider,abi,launcher,pins,head-depth);
+}
+
+// Callers that select a fixed height must establish their own confirmation
+// depth. This function validates the full state at that one canonical block.
+export async function readRoundAt(provider,abi,launcher,pins,blockTag){
+  if(await provider.send('eth_chainId',[])!=='0x61'||pins?.chainId!==97||!Number.isSafeInteger(blockTag)||blockTag<0)throw Error('Expected chain 97');
   const block=await provider.getBlock(blockTag);
   if(!block?.hash)throw Error('Missing snapshot block');
   const portal=new Contract(PORTAL,['function getLauncher(address) view returns (address)'],provider);
@@ -60,4 +67,19 @@ export async function readRound(provider,abi,launcher,pins,depth=12){
   const latest=await provider.send('eth_getBlockByNumber',['0x'+blockTag.toString(16),false]);
   if(latest?.hash!==block.hash || await provider.send('eth_chainId',[])!=='0x61')throw Error('Snapshot orphaned');
   return snapshot;
+}
+
+// Compare the entire public snapshot at one common block. Matching RPCs may be
+// jointly operated or equally dishonest; this is not a state proof or finality.
+export async function readMatchedRound(primary,secondary,abi,launcher,pins,depth=12){
+  if(!secondary||secondary===primary||!Number.isSafeInteger(depth)||depth<1)throw Error('Expected two round sources');
+  const heads=await Promise.all([primary,secondary].map(async p=>Number(BigInt(await p.send('eth_blockNumber',[])))));
+  if(heads.some(head=>!Number.isSafeInteger(head)||head<depth))throw Error('Invalid snapshot height');
+  const height=Math.min(...heads)-depth;
+  const [first,second]=await Promise.all([readRoundAt(primary,abi,launcher,pins,height),readRoundAt(secondary,abi,launcher,pins,height)]);
+  const encode=value=>JSON.stringify(value,(_,v)=>typeof v==='bigint'?String(v):v);
+  if(encode(first)!==encode(second))throw Error('Round sources disagree');
+  const blocks=await Promise.all([primary,secondary].map(p=>p.getBlock(height)));
+  if(blocks.some(block=>!block||block.hash!==first.hash)||await primary.send('eth_chainId',[])!=='0x61'||await secondary.send('eth_chainId',[])!=='0x61')throw Error('Round snapshot changed');
+  return first;
 }

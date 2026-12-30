@@ -7,9 +7,9 @@ import {resolve,join} from 'node:path';
 import * as age from 'age-encryption';
 import {JsonRpcProvider,Wallet,Interface,Transaction,getAddress,keccak256} from 'ethers';
 import abi from '../contracts/Convene.abi.json' with {type:'json'};
-import {readRound} from '../packages/sdk/src/snapshot.js';
+import {readMatchedRound} from '../packages/sdk/src/snapshot.js';
 import {policyData} from '../packages/sdk/src/protocol.js';
-import {readPaymentHistory} from '../packages/sdk/src/payment-history.js';
+import {readMatchedPaymentHistory} from '../packages/sdk/src/payment-history.js';
 import {DurableDispatch,acquireRunLock,loadEncryptedJson} from './lib/durable-dispatch.js';
 import {planRecovery,validateRecoveryCall,buildRecoveryCall} from './lib/recovery-plan.js';
 
@@ -19,7 +19,7 @@ async function main(){
  if(process.argv.length!==3||!url||!/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+\/?$/.test(url))throw Error('Expected local fork and private run directory');
  const stat=await lstat(dir);if(!stat.isDirectory()||stat.uid!==process.getuid()||(stat.mode&0o077))throw Error('Unsafe recovery directory');
  const release=await acquireRunLock(join(dir,'recovery.lock'));
- const p=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1});p.pollingInterval=300;
+ const p=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1}),q=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1});p.pollingInterval=300;
  try{
   const info=await p.send('anvil_nodeInfo',[]);
   if(await p.send('eth_chainId',[])!=='0x61'||Number(info?.environment?.chainId)!==97||!info?.forkConfig?.forkUrl)throw Error('Expected chain-97 Anvil fork');
@@ -36,13 +36,15 @@ async function main(){
   });
   const pins=JSON.parse((await privateFile(join(dir,'manifest.json'))).toString('utf8'));
   if(pins.chainId!==97||!Number.isSafeInteger(pins.creationBlock)||pins.creationBlock<0)throw Error('Invalid manifest');
-  let snapshot=await readRound(p,abi,pins.launcher,pins,1);
+  let snapshot=await readMatchedRound(p,q,abi,pins.launcher,pins,1);
   if(pins.creationBlock>snapshot.height)throw Error('Invalid creation block');
   const iface=new Interface(abi),event=iface.getEvent('Configured');
   const configured=await p.getLogs({address:snapshot.launcher,fromBlock:pins.creationBlock,toBlock:pins.creationBlock,topics:[event.topicHash]});
   if(configured.length!==1)throw Error('Round creation event missing');
   const log=configured[0],parsed=iface.parseLog(log),creationBlock=await p.getBlock(pins.creationBlock);
   if(!parsed||log.removed||creationBlock?.hash!==log.blockHash||parsed.args.policy!==snapshot.policy||getAddress(parsed.args.creator)!==snapshot.creator||keccak256(parsed.args.data)!==keccak256(policyData(snapshot)))throw Error('Round creation mismatch');
+  const other=await q.getLogs({address:snapshot.launcher,fromBlock:pins.creationBlock,toBlock:pins.creationBlock,topics:[event.topicHash]});
+  if(other.length!==1||other[0].removed||other[0].blockHash!==log.blockHash||other[0].transactionHash!==log.transactionHash||other[0].index!==log.index||other[0].data!==log.data||JSON.stringify(other[0].topics)!==JSON.stringify(log.topics))throw Error('Creation sources disagree');
   const journalPath=join(dir,'recovery-journal.json');let plans=[];
   let journal;
   try{journal=JSON.parse((await privateFile(journalPath)).toString('utf8'));}catch(error){if(error.code!=='ENOENT')throw error;journal={chainId:97,transactions:[]};}
@@ -73,11 +75,11 @@ async function main(){
    await dispatch.step('cancel',wallet,async()=>({to:snapshot.launcher,data:iface.encodeFunctionData('cancelExpired'),value:0n}));
    // The next snapshot uses one-block depth; mining is permitted only on this
    // isolated Anvil fork, never on a public Testnet RPC.
-   await p.send('evm_mine',[]);snapshot=await readRound(p,abi,pins.launcher,pins,1);
+   await p.send('evm_mine',[]);snapshot=await readMatchedRound(p,q,abi,pins.launcher,pins,1);
    if(snapshot.phase!==5)throw Error('Cancellation did not finalize');
   }
   if(snapshot.phase!==4&&snapshot.phase!==5)throw Error('Round is not terminal');
-  const markers=await readPaymentHistory(p,{launcher:snapshot.launcher,startBlock:pins.creationBlock,height:snapshot.height,hash:snapshot.hash});
+  const markers=await readMatchedPaymentHistory(p,q,{launcher:snapshot.launcher,startBlock:pins.creationBlock,height:snapshot.height,hash:snapshot.hash});
   plans=planRecovery(snapshot,entries,expiry,markers);
   if(journal.transactions.some(row=>row.label!=='cancel'&&!plans.some(plan=>plan.label===row.label&&plan.params)))throw Error('Journal does not match recovery material');
   const totals={confirmed:0,observedPaid:0,notReady:0};
@@ -87,7 +89,7 @@ async function main(){
    if(plan.status==='observed-paid'&&!recorded){totals.observedPaid++;continue;}
    await dispatch.step(plan.label,wallet,()=>buildRecoveryCall(plan,snapshot.launcher,snapshot.timestamp));totals.confirmed++;
   }
-  console.log(JSON.stringify({environment:'local chain-97 fork only',...totals,broadcastToPublicChain:false}));
- }finally{p.destroy();await release();}
+  console.log(JSON.stringify({environment:'local chain-97 fork only',...totals,comparisonSources:'two clients of the same fork; not independent',broadcastToPublicChain:false}));
+ }finally{p.destroy();q.destroy();await release();}
 }
 main().catch(()=>{console.error('Recovery stopped. Preserve the private directory and reconcile its journal and the chain before retrying.');process.exitCode=1;});

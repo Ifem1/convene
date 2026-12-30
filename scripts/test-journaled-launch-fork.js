@@ -106,7 +106,8 @@ try{
  try{await step('launch',sender,launchRequest);}catch(error){if(!/not confirmed successfully/.test(error.message))throw error;interrupted=true;}
  if(!interrupted||!droppedLaunch)throw Error('Launch interruption was not observed');
  const beforeRestart=JSON.parse(await readFile(journalPath,'utf8')),launchEntry=beforeRestart.transactions.at(-1);
- if(launchEntry?.label!=='launch'||launchEntry.state!=='prepared'||!(await p.getTransactionReceipt(launchEntry.hash)))throw Error('Missing prepared launch');
+ if(launchEntry?.label!=='launch'||launchEntry.state!=='prepared')throw Error('Missing prepared launch');
+ const acceptedLaunch=await p.waitForTransaction(launchEntry.hash,1,30000);if(!acceptedLaunch||acceptedLaunch.status!==1)throw Error('Fork launch was not mined');
  await releaseJourney();releaseJourney=undefined;
  const resumeProcess=spawn(process.execPath,['scripts/resume-launch-fork.js',dir],{env:{...process.env,CONVENE_ANVIL_RPC:url},stdio:['ignore','pipe','ignore']});
  let resumeOutput='';resumeProcess.stdout.on('data',chunk=>{resumeOutput+=chunk;});
@@ -127,7 +128,7 @@ try{
  stage='lost acknowledgement';const first=await child(true);if(first.status===0)throw Error('Fault injection was not observed');
  const firstJournal=JSON.parse(await readFile(join(dir,'recovery-journal.json')));
  if(await round.phase()!==4n||firstJournal.transactions.length!==1||firstJournal.transactions[0].state!=='prepared')throw Error('Missing prepared recovery');
- const firstHash=firstJournal.transactions[0].hash,firstReceipt=await p.getTransactionReceipt(firstHash);
+ const firstHash=firstJournal.transactions[0].hash,firstReceipt=await p.waitForTransaction(firstHash,1,30000);
  if(!firstReceipt||firstReceipt.status!==1)throw Error('Synthetic first refund not mined');
  await p.send('evm_mine',[]);
  stage='resume refund and claims';const resumed=await child(false);if(resumed.status!==0)throw Error('Recovery failed');
@@ -146,7 +147,7 @@ try{
   syntheticActorsSameHost:true,nativeDeposits:6,legacyDeposits:3,enrolledSeats:8,replacements:1,canonicalDecisions:8,actualFlapCodeOnFork:true,
   acceptedQuoteWei:String(5n*unit),legacyLockedWei:String(3n*legacyUnit),allocationClaims:8,replacementRefunds:1,simulatedLostAcknowledgement:true,
   journeyTransactions:journeyJournal.transactions.length,policySpecificAllowlist:true,launchAcknowledgementLost:true,launchProcessRestarted:true,exactLaunchReused:true,trusteeAttestationImpersonated:true,
-  resumedExactFirstTransaction:true,idempotentRestart:true,broadcastToPublicChain:false},null,2)+'\n');
+  resumedExactFirstTransaction:true,idempotentRestart:true,matchedRecoverySnapshotAndPayments:true,comparisonSources:'two clients of the same fork; not independent',broadcastToPublicChain:false},null,2)+'\n');
  console.log('PASS: journaled fork Flap launch and private recovery survived interrupted broadcasts');
 }catch(error){const detail=String(error.info?.error?.message??'');const reason=/missing trie node/i.test(detail)?'upstream fork state was pruned':(error.shortMessage??error.message);console.error('Synthetic fork test failed during '+stage+': '+reason);process.exitCode=1;}
 finally{if(releaseJourney)await releaseJourney();p.destroy();await rm(dir,{recursive:true,force:true});}

@@ -1,0 +1,8 @@
+{
+  "scenario": "synthetic closed-round recovery; spent note rejected",
+  "chainId": 97,
+  "continuous": true,
+  "recording": "evidence/video/recovery-auto-readonly.webm",
+  "broadcast": false,
+  "independentUser": false
+}
