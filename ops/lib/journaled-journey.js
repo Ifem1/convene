@@ -7,7 +7,7 @@ import {DurableDispatch} from './durable-dispatch.js';
 import {IntentStore} from './intent-store.js';
 
 export class JournaledJourney{
- constructor({provider,identity,recipient,runDir,journalPath,journal,authorize,confirmations=2,gasPriceCap,gasLimitCap,checkBudget}){
+ constructor({provider,identity,recipient,runDir,journalPath,journal,authorize,confirmations=2,gasPriceCap,gasLimitCap,checkBudget,checkHistory}){
   if(typeof authorize!=='function')throw Error('Missing journey authorization');
   this.journal=journal;this.busy=false;
   this.intents=new IntentStore({dir:runDir,identity,recipient,validate:authorize});
@@ -16,6 +16,7 @@ export class JournaledJourney{
   if(gasPriceCap!==undefined)options.gasPriceCap=gasPriceCap;
   if(gasLimitCap!==undefined)options.gasLimitCap=gasLimitCap;
   if(checkBudget!==undefined)options.checkBudget=checkBudget;
+  if(checkHistory!==undefined)options.checkHistory=checkHistory;
   this.dispatch=new DurableDispatch(options);
  }
  async step(label,wallet,build){

@@ -31,10 +31,10 @@ export async function acquireRunLock(path){
 }
 
 export class DurableDispatch{
- constructor({provider,identity,recipient,runDir,journalPath,journal,gasPriceCap=1000000000n,gasLimitCap=9000000n,confirmations=2,checkTransaction,checkBudget}){
-  if(!provider||!identity||!recipient||!runDir||!journalPath||!journal||journal.chainId!==97||!Array.isArray(journal.transactions)||typeof checkTransaction!=='function'||(checkBudget!==undefined&&typeof checkBudget!=='function')||gasPriceCap<=0n||gasLimitCap<=0n||!Number.isSafeInteger(confirmations)||confirmations<1)throw Error('Invalid dispatch configuration');
+ constructor({provider,identity,recipient,runDir,journalPath,journal,gasPriceCap=1000000000n,gasLimitCap=9000000n,confirmations=2,checkTransaction,checkBudget,checkHistory}){
+  if(!provider||!identity||!recipient||!runDir||!journalPath||!journal||journal.chainId!==97||!Array.isArray(journal.transactions)||typeof checkTransaction!=='function'||(checkBudget!==undefined&&typeof checkBudget!=='function')||(checkHistory!==undefined&&typeof checkHistory!=='function')||gasPriceCap<=0n||gasLimitCap<=0n||!Number.isSafeInteger(confirmations)||confirmations<1)throw Error('Invalid dispatch configuration');
   if(new Set(journal.transactions.map(entry=>entry.label)).size!==journal.transactions.length||new Set(journal.transactions.map(entry=>entry.hash)).size!==journal.transactions.length)throw Error('Duplicate journal entries');
-  Object.assign(this,{provider,identity,recipient,runDir,journalPath,journal,gasPriceCap,gasLimitCap,confirmations,checkTransaction,checkBudget});this.busy=false;
+  Object.assign(this,{provider,identity,recipient,runDir,journalPath,journal,gasPriceCap,gasLimitCap,confirmations,checkTransaction,checkBudget,checkHistory});this.busy=false;
  }
  async save(){await atomicJson(this.journalPath,this.journal);}
  async checkFinalized(entry){
@@ -63,6 +63,7 @@ export class DurableDispatch{
    if(prior.state!=='confirmed')throw Error('Invalid journal entry');
    await this.checkFinalized(prior);
   }
+  if(this.checkHistory)await this.checkHistory(entry?.hash);
   if(entry){
    if(!/^0x[0-9a-f]{64}$/.test(entry.hash)||entry.file!=='signed-'+entry.hash.slice(2)+'.age'||!['prepared','confirmed','reverted'].includes(entry.state))throw Error('Invalid journal entry');
    raw=await decryptedRead(join(this.runDir,entry.file),this.identity);
@@ -94,6 +95,7 @@ export class DurableDispatch{
   // The exact signed bytes and hash were stored before this dispatch. A retry
   // can only rebroadcast those same bytes, never create a new nonce silently.
   if(this.checkBudget)await this.checkBudget(raw);
+  if(this.checkHistory)await this.checkHistory(entry.hash);
   try{await p.broadcastTransaction(raw);}catch{}
   const receipt=await p.waitForTransaction(entry.hash,this.confirmations,180000);
   if(!receipt||receipt.hash!==entry.hash||![0,1].includes(receipt.status))throw Error('Transaction not confirmed successfully');

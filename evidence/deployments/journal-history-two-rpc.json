@@ -1,0 +1,15 @@
+{
+  "chainId": 97,
+  "source": "previously public same-host synthetic cancellation journey",
+  "sources": [
+    "PublicNode",
+    "BNB Testnet data-seed"
+  ],
+  "anchorBlock": 151946720,
+  "anchorHash": "0xd3b5e2f43b1d580184720df306dd6b91401dc4118fa0d9a1bf7bd84439541cdf",
+  "confirmed": 22,
+  "prepared": 0,
+  "broadcast": false,
+  "signedTransactionCreated": false,
+  "limitations": "The endpoints are not verified independently operated; common omission, dishonest state and deep reorganizations remain possible."
+}

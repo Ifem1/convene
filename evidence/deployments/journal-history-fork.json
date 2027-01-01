@@ -1,0 +1,15 @@
+{
+  "chainId": 97,
+  "environment": "local Anvil fork; synthetic balances and keys",
+  "forkBlock": 151946901,
+  "encryptedIntentRestored": true,
+  "simulatedLostAcknowledgement": true,
+  "signedTransactionRestored": true,
+  "budgetAppliedAcrossJournals": true,
+  "historyCheckedAcrossJournals": true,
+  "historyRejectedOrphan": true,
+  "historySources": "two clients of the same fork; not independent",
+  "overBudgetRejected": true,
+  "orphanedReceiptBlocked": true,
+  "broadcastToPublicChain": false
+}

@@ -112,3 +112,15 @@ test('budget validation blocks a signed candidate before persistence or broadcas
  const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:join(dir,'j.json'),journal,checkTransaction:()=>{},checkBudget:async()=>{throw Error('budget exceeded');}});
  try{await assert.rejects(dispatch.step('deposit',wallet,async()=>({to:'0x0000000000000000000000000000000000000001',value:1n})),/budget exceeded/);assert.equal(sent,false);assert.equal(journal.transactions.length,0);}finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('cross-journal history blocks signing and blocks a prepared rebroadcast after a change',async()=>{
+ const dir=mkdtempSync(join(root,'dispatch-')),identity=await age.generateIdentity(),recipient=await age.identityToRecipient(identity),wallet=Wallet.createRandom(),journal={chainId:97,transactions:[]};let sent=0,blocked=true;
+ const provider={send:async method=>method==='eth_chainId'?'0x61':'0x1',estimateGas:async()=>21000n,getTransactionCount:async()=>0,broadcastTransaction:async()=>{sent++;},waitForTransaction:async()=>null};
+ const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:join(dir,'j.json'),journal,checkTransaction:()=>{},checkHistory:async()=>{if(blocked)throw Error('history changed');}});
+ const build=async()=>({to:'0x0000000000000000000000000000000000000001'});
+ try{
+  await assert.rejects(dispatch.step('step',wallet,build),/history changed/);assert.equal(journal.transactions.length,0);assert.equal(sent,0);
+  blocked=false;await assert.rejects(dispatch.step('step',wallet,build),/not confirmed/);assert.equal(sent,1);
+  blocked=true;await assert.rejects(dispatch.step('step',wallet,build),/history changed/);assert.equal(sent,1);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
