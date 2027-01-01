@@ -12,7 +12,10 @@ const receipts=JSON.parse(await readFile('evidence/deployments/testnet-contracts
 const ZERO='0x0000000000000000000000000000000000000000',SLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
 try{
  if(await p.send('eth_chainId',[])!=='0x61'||pins.chainId!==97||receipts.chainId!==97)throw Error('Wrong chain');
- const block=await p.getBlock('latest');if(!block?.hash)throw Error('Missing block');const blockTag=block.number;
+ const requested=process.env.CONVENE_PREFLIGHT_BLOCK;
+ if(requested!==undefined&&!/^(0|[1-9][0-9]*)$/.test(requested))throw Error('Invalid preflight block');
+ const height=requested===undefined?'latest':Number(requested);if(typeof height==='number'&&!Number.isSafeInteger(height))throw Error('Invalid preflight block');
+ const block=await p.getBlock(height);if(!block?.hash)throw Error('Missing block');const blockTag=block.number;
  const code=await Promise.all(Object.entries(pins.runtime).map(async([address,expected])=>{
   const actual=await p.getCode(address,blockTag);if(actual==='0x'||keccak256(actual)!==expected)throw Error('Runtime pin mismatch');return address;
  }));
