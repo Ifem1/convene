@@ -105,3 +105,10 @@ test('an orphaned prerequisite blocks rebroadcast of a prepared successor',async
   assert.equal(broadcasts,2);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('budget validation blocks a signed candidate before persistence or broadcast',async()=>{
+ const dir=mkdtempSync(join(root,'dispatch-')),identity=await age.generateIdentity(),recipient=await age.identityToRecipient(identity),wallet=Wallet.createRandom(),journal={chainId:97,transactions:[]};let sent=false;
+ const provider={send:async method=>method==='eth_chainId'?'0x61':'0x1',estimateGas:async()=>21000n,getTransactionCount:async()=>0,broadcastTransaction:async()=>{sent=true;}};
+ const dispatch=new DurableDispatch({provider,identity,recipient,runDir:dir,journalPath:join(dir,'j.json'),journal,checkTransaction:()=>{},checkBudget:async()=>{throw Error('budget exceeded');}});
+ try{await assert.rejects(dispatch.step('deposit',wallet,async()=>({to:'0x0000000000000000000000000000000000000001',value:1n})),/budget exceeded/);assert.equal(sent,false);assert.equal(journal.transactions.length,0);}finally{rmSync(dir,{recursive:true,force:true});}
+});

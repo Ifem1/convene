@@ -14,3 +14,5 @@
 - Local role material is separate from the repository and excluded from artifacts. The temporary decryption identity is on the same computer. A compromised host can access both. Durable owner custody and key rotation remain release gates.
 
 For a security issue, share a minimal synthetic reproduction privately with the repository owner. Do not include wallet secrets, note openings or personal data. Establish a monitored private disclosure channel and incident process before any funded public deployment.
+
+The optional local transaction budget charges worst-case native value and gas across the two supplied journals. Its safety depends on a single shared lock, complete preserved journals and exclusive control of the dedicated signing accounts. It does not detect outside transactions or provide independent authorization, and it is not currently a live-launch gate. See `DEPLOYMENT.md` for the operating limits and fork evidence.

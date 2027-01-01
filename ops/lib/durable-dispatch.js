@@ -31,10 +31,10 @@ export async function acquireRunLock(path){
 }
 
 export class DurableDispatch{
- constructor({provider,identity,recipient,runDir,journalPath,journal,gasPriceCap=1000000000n,gasLimitCap=9000000n,confirmations=2,checkTransaction}){
-  if(!provider||!identity||!recipient||!runDir||!journalPath||!journal||journal.chainId!==97||!Array.isArray(journal.transactions)||typeof checkTransaction!=='function'||gasPriceCap<=0n||gasLimitCap<=0n||!Number.isSafeInteger(confirmations)||confirmations<1)throw Error('Invalid dispatch configuration');
+ constructor({provider,identity,recipient,runDir,journalPath,journal,gasPriceCap=1000000000n,gasLimitCap=9000000n,confirmations=2,checkTransaction,checkBudget}){
+  if(!provider||!identity||!recipient||!runDir||!journalPath||!journal||journal.chainId!==97||!Array.isArray(journal.transactions)||typeof checkTransaction!=='function'||(checkBudget!==undefined&&typeof checkBudget!=='function')||gasPriceCap<=0n||gasLimitCap<=0n||!Number.isSafeInteger(confirmations)||confirmations<1)throw Error('Invalid dispatch configuration');
   if(new Set(journal.transactions.map(entry=>entry.label)).size!==journal.transactions.length||new Set(journal.transactions.map(entry=>entry.hash)).size!==journal.transactions.length)throw Error('Duplicate journal entries');
-  Object.assign(this,{provider,identity,recipient,runDir,journalPath,journal,gasPriceCap,gasLimitCap,confirmations,checkTransaction});this.busy=false;
+  Object.assign(this,{provider,identity,recipient,runDir,journalPath,journal,gasPriceCap,gasLimitCap,confirmations,checkTransaction,checkBudget});this.busy=false;
  }
  async save(){await atomicJson(this.journalPath,this.journal);}
  async checkFinalized(entry){
@@ -82,6 +82,7 @@ export class DurableDispatch{
    raw=await wallet.signTransaction({chainId:97,type:0,nonce,gasPrice,gasLimit,to,data,value});
    const parsed=Transaction.from(raw);
    if(parsed.chainId!==97n||parsed.from!==from||parsed.to!==to||parsed.data!==data||parsed.value!==value||parsed.nonce!==nonce||parsed.gasPrice!==gasPrice||parsed.gasLimit!==gasLimit)throw Error('Signed transaction mismatch');
+   if(this.checkBudget)await this.checkBudget(raw);
    const file='signed-'+parsed.hash.slice(2)+'.age';await encryptedWrite(join(this.runDir,file),raw,this.recipient);
    entry={label,hash:parsed.hash,file,state:'prepared'};this.journal.transactions.push(entry);await this.save();
   }
@@ -92,6 +93,7 @@ export class DurableDispatch{
   }
   // The exact signed bytes and hash were stored before this dispatch. A retry
   // can only rebroadcast those same bytes, never create a new nonce silently.
+  if(this.checkBudget)await this.checkBudget(raw);
   try{await p.broadcastTransaction(raw);}catch{}
   const receipt=await p.waitForTransaction(entry.hash,this.confirmations,180000);
   if(!receipt||receipt.hash!==entry.hash||![0,1].includes(receipt.status))throw Error('Transaction not confirmed successfully');
