@@ -1,7 +1,7 @@
 {
   "chainId": 97,
   "environment": "local Anvil fork",
-  "forkBlock": 151454794,
+  "forkBlock": 151889093,
   "syntheticActorsSameHost": true,
   "nativeDeposits": 6,
   "legacyDeposits": 3,
@@ -16,6 +16,7 @@
   "simulatedLostAcknowledgement": true,
   "journeyTransactions": 32,
   "policySpecificAllowlist": true,
+  "sharedLockBlockedConcurrentRecovery": true,
   "launchAcknowledgementLost": true,
   "launchProcessRestarted": true,
   "exactLaunchReused": true,

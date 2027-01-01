@@ -15,7 +15,7 @@ async function main(){
  const dir=resolve(process.argv[2]??''),url=process.env.CONVENE_ANVIL_RPC;
  if(process.argv.length!==3||!url||!/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+\/?$/.test(url))throw Error('Expected local fork');
  const status=await lstat(dir);if(!status.isDirectory()||status.uid!==process.getuid()||(status.mode&0o077))throw Error('Unsafe private directory');
- const release=await acquireRunLock(join(dir,'journey.lock')),p=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1});p.pollingInterval=250;
+ const release=await acquireRunLock(join(dir,'run.lock')),p=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1});p.pollingInterval=250;
  try{
   const info=await p.send('anvil_nodeInfo',[]);
   if(await p.send('eth_chainId',[])!=='0x61'||Number(info?.environment?.chainId)!==97||!info?.forkConfig?.forkUrl)throw Error('Expected chain-97 fork');

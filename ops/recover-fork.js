@@ -18,7 +18,7 @@ async function main(){
  const dir=resolve(process.argv[2]??''),url=process.env.CONVENE_ANVIL_RPC;
  if(process.argv.length!==3||!url||!/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+\/?$/.test(url))throw Error('Expected local fork and private run directory');
  const stat=await lstat(dir);if(!stat.isDirectory()||stat.uid!==process.getuid()||(stat.mode&0o077))throw Error('Unsafe recovery directory');
- const release=await acquireRunLock(join(dir,'recovery.lock'));
+ const release=await acquireRunLock(join(dir,'run.lock'));
  const p=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1}),q=new JsonRpcProvider(url,97,{staticNetwork:true,cacheTimeout:-1});p.pollingInterval=300;
  try{
   const info=await p.send('anvil_nodeInfo',[]);
