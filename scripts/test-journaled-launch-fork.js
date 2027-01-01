@@ -13,6 +13,7 @@ import {proveLocal} from '../packages/sdk/src/local-prover.js';
 import {saveEncryptedJson,acquireRunLock} from '../ops/lib/durable-dispatch.js';
 import {JournaledJourney} from '../ops/lib/journaled-journey.js';
 import {syntheticAuthorizer} from '../ops/lib/synthetic-authorization.js';
+import {createJournalBudgetChecker} from '../ops/lib/transaction-budget.js';
 
 const url=process.env.CONVENE_ANVIL_RPC;
 if(!url||!/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+\/?$/.test(url))throw Error('Expected local fork');
@@ -42,16 +43,21 @@ try{
  const roles=[0,0,1,2,2,3,3,3,0],notes=roles.map((role,i)=>createNote(policy,role===3?1:0,i===2?[2,0,0,0]:[0,1,0,0],0n));notes[8].salt=notes[0].salt;
  const identity=await age.generateIdentity();await writeFile(join(dir,'identity'),identity,{mode:0o600,flag:'wx'});
  const recipient=await age.identityToRecipient(identity);
- await saveEncryptedJson(join(dir,'material.age'),{version:1,chainId:97,signerKey:sender.privateKey,issuerKey:issuer.privateKey,config,expiry:String(expiry),entries:notes.map((note,i)=>({note,recipient:receivers[i]}))},recipient);
+ const budgetPolicy={chainId:97,totalMaximumCostWei:'5000000000000000000',senders:[{address:sender.address,maximumCostWei:'4000000000000000000'},{address:issuer.address,maximumCostWei:'1000000000000000000'}]};
+ await saveEncryptedJson(join(dir,'material.age'),{version:1,chainId:97,signerKey:sender.privateKey,issuerKey:issuer.privateKey,config,budgetPolicy,expiry:String(expiry),entries:notes.map((note,i)=>({note,recipient:receivers[i]}))},recipient);
  releaseJourney=await acquireRunLock(join(dir,'run.lock'));
  const allowed=new Map(),iface=new Interface(abi),launchSelector=iface.getFunction('executeLaunch').selector,journalPath=join(dir,'journey-journal.json');let authenticatedFrozen;
+ const emptyJournal={chainId:97,transactions:[]};
+ await writeFile(journalPath,JSON.stringify(emptyJournal),{mode:0o600,flag:'wx'});
+ await writeFile(join(dir,'recovery-journal.json'),JSON.stringify(emptyJournal),{mode:0o600,flag:'wx'});
+ const checkBudget=createJournalBudgetChecker({runDir:dir,journalNames:['journey-journal.json','recovery-journal.json'],identity,policy:budgetPolicy});
  const authorize=(label,tx)=>{const expected=allowed.get(label);if(!expected||tx.chainId!==97||tx.from!==expected.from||tx.to!==expected.to||tx.data!==expected.data||tx.value!==expected.value)throw Error('Unauthorized synthetic journey intent');
   syntheticAuthorizer({factory:deployment.factory,launcher,creator:sender.address,config,notes,expiry,frozen:authenticatedFrozen})(label,tx);};
  let droppedLaunch=false;
  const faultProvider={send:p.send.bind(p),estimateGas:p.estimateGas.bind(p),getTransactionCount:p.getTransactionCount.bind(p),getTransactionReceipt:p.getTransactionReceipt.bind(p),getBlock:p.getBlock.bind(p),getBlockNumber:p.getBlockNumber.bind(p),
   broadcastTransaction:async raw=>{const result=await p.broadcastTransaction(raw),tx=Transaction.from(raw);if(!droppedLaunch&&tx.to===getAddress(launcher)&&tx.data.slice(0,10)===launchSelector){droppedLaunch=true;throw Error('Synthetic launch acknowledgement lost');}return result;},
   waitForTransaction:async(...args)=>droppedLaunch?null:p.waitForTransaction(...args)};
- const options={provider:faultProvider,identity,recipient,runDir:dir,journalPath,authorize,confirmations:1,gasLimitCap:12000000n};
+ const options={provider:faultProvider,identity,recipient,runDir:dir,journalPath,authorize,checkBudget,confirmations:1,gasLimitCap:12000000n};
  let journeyJournal={chainId:97,transactions:[]},journey=new JournaledJourney({...options,journal:journeyJournal});
  const step=async(label,wallet,request)=>{
   const expected={from:wallet.address,to:getAddress(request.to),data:(request.data??'0x').toLowerCase(),value:String(BigInt(request.value??0))};allowed.set(label,expected);
@@ -70,7 +76,7 @@ try{
  };
  // A recovery process must not start while the journey owns the same run lock.
  const concurrent=await child(false);if(concurrent.status===0)throw Error('Concurrent recovery was not blocked');
- try{await readFile(join(dir,'recovery-journal.json'));throw Error('Concurrent recovery created a journal');}catch(error){if(error.code!=='ENOENT')throw error;}
+ const lockedRecovery=JSON.parse(await readFile(join(dir,'recovery-journal.json')));if(lockedRecovery.transactions.length!==0)throw Error('Concurrent recovery modified its journal');
  stage='funding';await (await round.connect(trustee).attestLegacy(config.authority)).wait();
  await step('issuer-root',issuer,await round.connect(issuer).publishRoot.populateTransaction(issuerRoot));
  await step('wrap-legacy',sender,await wbnb.deposit.populateTransaction({value:3n*legacyUnit}));
@@ -149,7 +155,7 @@ try{
  await writeFile('evidence/deployments/journaled-launch-recovery-fork.json',JSON.stringify({chainId:97,environment:'local Anvil fork',forkBlock:info.forkConfig.forkBlockNumber,
   syntheticActorsSameHost:true,nativeDeposits:6,legacyDeposits:3,enrolledSeats:8,replacements:1,canonicalDecisions:8,actualFlapCodeOnFork:true,
   acceptedQuoteWei:String(5n*unit),legacyLockedWei:String(3n*legacyUnit),allocationClaims:8,replacementRefunds:1,simulatedLostAcknowledgement:true,
-  journeyTransactions:journeyJournal.transactions.length,policySpecificAllowlist:true,sharedLockBlockedConcurrentRecovery:true,launchAcknowledgementLost:true,launchProcessRestarted:true,exactLaunchReused:true,trusteeAttestationImpersonated:true,
+  journeyTransactions:journeyJournal.transactions.length,policySpecificAllowlist:true,sharedLockBlockedConcurrentRecovery:true,budgetCheckedAcrossBothJournals:true,launchAcknowledgementLost:true,launchProcessRestarted:true,exactLaunchReused:true,trusteeAttestationImpersonated:true,
   resumedExactFirstTransaction:true,idempotentRestart:true,matchedRecoverySnapshotAndPayments:true,comparisonSources:'two clients of the same fork; not independent',broadcastToPublicChain:false},null,2)+'\n');
  console.log('PASS: journaled fork Flap launch and private recovery survived interrupted broadcasts');
 }catch(error){const detail=String(error.info?.error?.message??'');const reason=/missing trie node/i.test(detail)?'upstream fork state was pruned':(error.shortMessage??error.message);console.error('Synthetic fork test failed during '+stage+': '+reason);process.exitCode=1;}

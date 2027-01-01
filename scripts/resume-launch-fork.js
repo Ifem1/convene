@@ -9,6 +9,7 @@ import {readRound} from '../packages/sdk/src/snapshot.js';
 import {acquireRunLock,loadEncryptedJson} from '../ops/lib/durable-dispatch.js';
 import {JournaledJourney} from '../ops/lib/journaled-journey.js';
 import {syntheticAuthorizer} from '../ops/lib/synthetic-authorization.js';
+import {createJournalBudgetChecker} from '../ops/lib/transaction-budget.js';
 
 async function privateFile(path){const s=await lstat(path);if(!s.isFile()||s.uid!==process.getuid()||(s.mode&0o077))throw Error('Unsafe private file');return readFile(path);}
 async function main(){
@@ -22,7 +23,7 @@ async function main(){
   const identity=(await privateFile(join(dir,'identity'))).toString('utf8'),recipient=await age.identityToRecipient(identity);
   await privateFile(join(dir,'material.age'));await privateFile(join(dir,'launch-allowlist.age'));
   const material=await loadEncryptedJson(join(dir,'material.age'),identity),saved=await loadEncryptedJson(join(dir,'launch-allowlist.age'),identity);
-  if(material.version!==1||material.chainId!==97||!Array.isArray(saved)||new Set(saved.map(row=>row[0])).size!==saved.length)throw Error('Invalid saved material');
+  if(material.version!==1||material.chainId!==97||!material.budgetPolicy||!Array.isArray(saved)||new Set(saved.map(row=>row[0])).size!==saved.length)throw Error('Invalid saved material');
   const wallet=new Wallet(material.signerKey,p),allowed=new Map(saved),pins=JSON.parse((await privateFile(join(dir,'manifest.json'))).toString('utf8'));
   if(pins.chainId!==97)throw Error('Wrong manifest chain');
   const journalPath=join(dir,'journey-journal.json'),journal=JSON.parse((await privateFile(journalPath)).toString('utf8'));
@@ -42,7 +43,8 @@ async function main(){
   });
   const semantic=syntheticAuthorizer({factory:pins.factory,launcher:pins.launcher,creator:wallet.address,config:material.config,notes,expiry:BigInt(material.expiry),frozen:snapshot.frozen});
   const authorize=(label,item)=>{const expected=allowed.get(label);if(!expected||item.chainId!==97||item.from!==expected.from||item.to!==expected.to||item.data!==expected.data||item.value!==expected.value)throw Error('Unauthorized synthetic intent');semantic(label,item);};
-  const journey=new JournaledJourney({provider:p,identity,recipient,runDir:dir,journalPath,journal,authorize,confirmations:1,gasLimitCap:12000000n});
+  const checkBudget=createJournalBudgetChecker({runDir:dir,journalNames:['journey-journal.json','recovery-journal.json'],identity,policy:material.budgetPolicy});
+  const journey=new JournaledJourney({provider:p,identity,recipient,runDir:dir,journalPath,journal,authorize,checkBudget,confirmations:1,gasLimitCap:12000000n});
   const receipt=await journey.step('launch',wallet,async()=>{throw Error('Launch intent must already exist');});
   if(receipt.hash!==last.hash||await round.phase()!==4n)throw Error('Launch resume failed');
   console.log(JSON.stringify({resumed:true,launchHashMatched:true,broadcastToPublicChain:false}));

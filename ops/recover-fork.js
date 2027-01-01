@@ -12,6 +12,7 @@ import {policyData} from '../packages/sdk/src/protocol.js';
 import {readMatchedPaymentHistory} from '../packages/sdk/src/payment-history.js';
 import {DurableDispatch,acquireRunLock,loadEncryptedJson} from './lib/durable-dispatch.js';
 import {planRecovery,validateRecoveryCall,buildRecoveryCall} from './lib/recovery-plan.js';
+import {createJournalBudgetChecker} from './lib/transaction-budget.js';
 
 async function privateFile(path){const s=await lstat(path);if(!s.isFile()||s.uid!==process.getuid()||(s.mode&0o077))throw Error('Unsafe recovery file permissions');return readFile(path);}
 async function main(){
@@ -58,7 +59,10 @@ async function main(){
     broadcastTransaction:async raw=>{const result=await p.broadcastTransaction(raw);if(!lost&&Transaction.from(raw).data.slice(0,10)!==cancelSelector){lost=true;throw Error('Synthetic lost acknowledgement');}return result;},
     waitForTransaction:async(...args)=>lost?null:p.waitForTransaction(...args)};
   }
-  const dispatch=new DurableDispatch({provider:dispatchProvider,identity,recipient,runDir:dir,journalPath,journal,confirmations:1,
+  // Older standalone fork scenarios have no journey journal or budget. When a
+  // test supplies a policy, require both journals and check each dispatch.
+  const checkBudget=material.budgetPolicy===undefined?undefined:createJournalBudgetChecker({runDir:dir,journalNames:['journey-journal.json','recovery-journal.json'],identity,policy:material.budgetPolicy});
+  const dispatch=new DurableDispatch({provider:dispatchProvider,identity,recipient,runDir:dir,journalPath,journal,checkBudget,confirmations:1,
    checkTransaction:(label,tx)=>{
     if(label==='cancel'){
      if(getAddress(tx.from)!==wallet.address||getAddress(tx.to)!==snapshot.launcher||BigInt(tx.value)!==0n||tx.data!==iface.encodeFunctionData('cancelExpired'))throw Error('Unexpected cancellation');

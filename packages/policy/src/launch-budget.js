@@ -10,5 +10,6 @@ export function syntheticSuccessBudget({priceUsdWad,multiplierBps,deployerBalanc
  const unit=ceil(minQuote,5n),accepted=unit*5n,legacy=3n*WAD/1000n;
  const peak=unit*6n+legacy;
  return {minQuoteWei:minQuote,unitWei:unit,acceptedWei:accepted,legacyCollateralWei:legacy,peakWei:peak,
-  remainingWei:peak>deployerBalanceWei?peak-deployerBalanceWei:0n};
+  fundingShortfallWei:peak>deployerBalanceWei?peak-deployerBalanceWei:0n,
+  balanceAbovePeakBeforeGasWei:deployerBalanceWei>peak?deployerBalanceWei-peak:0n};
 }
