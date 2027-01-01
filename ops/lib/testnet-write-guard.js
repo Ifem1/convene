@@ -27,6 +27,6 @@ export function assessTestnetRawTransaction(raw,journal,policy){
  if(!rule||tx.value>rule.maxValue||(tx.data==='0x'?!rule.allowEmptyData:tx.data.length<10||!rule.selectors.includes(tx.data.slice(0,10).toLowerCase())))throw Error('Transaction outside write policy');
  const matching=journal.transactions.filter(entry=>entry?.hash===tx.hash);
  if(matching.length!==1||matching[0].state!=='prepared'||journal.transactions.filter(entry=>entry?.state==='prepared').length!==1)throw Error('Transaction is not uniquely journaled');
- return {hash:tx.hash,from:tx.from,maximumCost:tx.value+tx.gasLimit*tx.gasPrice,minimumBalance};
+ return {hash:tx.hash,from:tx.from,nonce:tx.nonce,maximumCost:tx.value+tx.gasLimit*tx.gasPrice,minimumBalance};
 }
 export function validateTestnetRawTransaction(raw,journal,policy){return assessTestnetRawTransaction(raw,journal,policy).hash;}

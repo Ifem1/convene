@@ -11,8 +11,8 @@ const validId=id=>id===null||typeof id==='string'||(Number.isSafeInteger(id)&&id
 function validRequest(row){return row&&typeof row==='object'&&!Array.isArray(row)&&row.jsonrpc==='2.0'&&validId(row.id)&&typeof row.method==='string'&&Array.isArray(row.params);}
 const failure=id=>({jsonrpc:'2.0',id:validId(id)?id:null,error:{code:-32000,message:'Request rejected by local guard'}});
 
-export function createGuardedRpcServer({forward,verifyChain,loadState,checkBalance}){
- if(typeof forward!=='function'||typeof verifyChain!=='function'||typeof loadState!=='function'||typeof checkBalance!=='function')throw Error('Invalid transport configuration');
+export function createGuardedRpcServer({forward,verifyChain,loadState,checkBalance,checkNonce}){
+ if(typeof forward!=='function'||typeof verifyChain!=='function'||typeof loadState!=='function'||typeof checkBalance!=='function'||typeof checkNonce!=='function')throw Error('Invalid transport configuration');
  return createServer((req,res)=>{
   if(req.method!=='POST'||req.url!=='/'){res.writeHead(404);res.end();return;}
   let size=0,parts=[],tooLarge=false;
@@ -30,6 +30,7 @@ export function createGuardedRpcServer({forward,verifyChain,loadState,checkBalan
       if(body.params.length!==1||typeof body.params[0]!=='string'||!await verifyChain())throw Error('Invalid write');
       const {journal,policy}=await loadState(),assessment=assessTestnetRawTransaction(body.params[0],journal,policy),balance=await checkBalance(assessment.from);
       if(typeof balance!=='bigint'||balance<assessment.maximumCost+assessment.minimumBalance)throw Error('Insufficient balance margin');
+      if(!await checkNonce(assessment))throw Error('Unreconciled nonce');
      }else if(!READS.has(body.method))throw Error('Invalid method');
     }
     const response=await forward(body);

@@ -23,7 +23,7 @@ try{
  try{
   const chain=await p.send('eth_chainId',[]),genesis=await p.getBlock(0);
   if(chain!=='0x61'||genesis?.hash!=='0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34')throw Error('Wrong Testnet');
-  await writeFile('evidence/deployments/testnet-rpc-guard-readonly.json',JSON.stringify({chainId:97,genesis:genesis.hash,upstream:'BNB Testnet data-seed',loopbackOnly:true,syntheticEmptyJournal:true,signedTransactionCreated:false,broadcast:false},null,2)+'\n');
+  await writeFile('evidence/deployments/testnet-rpc-guard-readonly.json',JSON.stringify({chainId:97,genesis:genesis.hash,upstreams:['BNB Testnet data-seed','PublicNode'],bothGenesisVerifiedAtStartup:true,loopbackOnly:true,syntheticEmptyJournal:true,signedTransactionCreated:false,broadcast:false},null,2)+'\n');
   console.log('PASS: scoped loopback transport read the BSC Testnet chain and genesis; no transaction was created');
  }finally{p.destroy();}
 }finally{

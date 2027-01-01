@@ -1,0 +1,23 @@
+{
+  "chainId": 97,
+  "address": "0x1D3e74FB0E098070270B5a975F80Cce0e5AEd9BE",
+  "sources": [
+    "PublicNode",
+    "BNB Testnet data-seed"
+  ],
+  "observations": [
+    {
+      "latest": "0x2b",
+      "pending": "0x2b"
+    },
+    {
+      "latest": "0x2b",
+      "pending": "0x2b"
+    }
+  ],
+  "state": "available",
+  "syntheticHashOnly": true,
+  "signedTransactionCreated": false,
+  "broadcast": false,
+  "limitations": "Pending pools are not complete and provider independence is not established."
+}

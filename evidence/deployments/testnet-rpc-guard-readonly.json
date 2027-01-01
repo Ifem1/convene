@@ -1,7 +1,11 @@
 {
   "chainId": 97,
   "genesis": "0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34",
-  "upstream": "BNB Testnet data-seed",
+  "upstreams": [
+    "BNB Testnet data-seed",
+    "PublicNode"
+  ],
+  "bothGenesisVerifiedAtStartup": true,
   "loopbackOnly": true,
   "syntheticEmptyJournal": true,
   "signedTransactionCreated": false,
