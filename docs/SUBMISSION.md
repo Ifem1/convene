@@ -1,0 +1,11 @@
+# Submission preparation — draft, not submitted
+
+**Working title:** Convene — launch when the right people are in.
+
+A funding target alone does not show whether a founding group has the builders, liquidity providers and contributors its participants require. Convene is an experimental privacy-first coordination pilot for Flap Pool Launch on BNB Smart Chain Testnet. Participants can set private conditions, the cohort evaluates decisions pass by pass, and a missing required proof can lead to cancellation and recovery. The current pilot supports at most eight seats.
+
+**What the evidence establishes:** two synthetic public Testnet rounds were registered and later cancelled with refunds; one included proof-bound enrollment and consented replacement. A local fork used genuine Flap contract code to exercise a successful launch, replacement, claims and recovery with simulated balances and a trustee impersonated on the same host. The browser proof studio verifies synthetic examples. See the [judge guide](JUDGE_GUIDE.md) and [requirement matrix](../REPORT.md).
+
+**What remains open:** no successful public Testnet token launch, independent custody, independent privacy/security audit or human usability study has been established. The public-chain record reveals transaction senders, roles, amounts, timing and other metadata; conditions are intended to remain private subject to documented assumptions. Small cohorts limit privacy. The live launch/recovery coordinator and owner-controlled handover remain unfinished.
+
+**Links to prepare:** [work branch](https://github.com/Ifem1/convene/tree/work), [research preview](https://convene-research-preview.vercel.app/), [Flap documentation](https://docs.flap.sh/en/flap/v2/developers/pool-launch/build-on-pool-launch), [public receipt reconciliation](../evidence/deployments/testnet-replacement-abort-verified.json), [local fork evidence](../evidence/deployments/journaled-launch-recovery-fork.json). An introductory X post and a reviewed video must be published by the owner or another authorized person; draft content is in [MARKETING.md](MARKETING.md). Confirm current competition rules and URLs before submission. Do not claim an application, post or video has been submitted.

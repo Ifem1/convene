@@ -1,0 +1,197 @@
+{
+  "scenario": "fictional local reference model; not a proof or launch",
+  "browser": "156.0.8078.79",
+  "independentHumanTest": false,
+  "results": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 651,
+        "height": 800
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 700,
+        "height": 900
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 900,
+        "height": 800
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "initialFundingEach": 8,
+      "missingGroupActive": [
+        8,
+        6,
+        0
+      ],
+      "readyGroupActive": [
+        8,
+        8,
+        8
+      ],
+      "keyboardAndReplay": true,
+      "noUnexpectedRequests": true
+    }
+  ]
+}

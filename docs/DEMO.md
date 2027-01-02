@@ -1,0 +1,9 @@
+# Demonstration plan
+
+Open with the fictional equal-funding comparison: both groups start with eight units, but the second lacks a builder. Reveal the two simultaneous-removal passes. The display is a local plaintext reference model, not evidence of a private proof, a real deposit or launch authorization.
+
+Then show the proof studio and the evidence page. Clearly identify (1) the recorded public Testnet consented replacement, withheld-decision cancellation and refunds, and (2) the separate local fork using real Flap contract code with simulated balances, same-host actors and an impersonated trustee. Conclude with what is public, the need for participants to return for decisions, recovery-file responsibility and the outstanding live coordinator and public launch.
+
+`scripts/record-readiness-demo.cjs` records one continuous synthetic browser session locally, without a wallet or public transaction, under `.scratch/readiness-demo/`. A private draft combines that recording with generated narration and captions. The recording is not a successful public launch or an independent user study. Captions and generated narration require a human playback and wording review before any submission; do not publish it automatically.
+
+The local review export is a 156-second 1280×720 H.264/AAC draft built from the first 156 seconds of the continuous synthetic recording, with Sound-generated narration and draft captions. The footage is played at its recorded speed. It shows the comparison and evidence screens; it does not show a newly completed proof or a public launch. The recording and review exports are kept outside the public repository until authorized. File decoding, duration and non-silent audio were checked, but audio playback and word-by-word caption synchronization could not be independently listened to in this environment. Treat it as a draft requiring playback review, not a final competition video.

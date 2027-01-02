@@ -1,0 +1,7 @@
+# Product validation
+
+`scripts/compare-readiness.js` evaluates nine fixed fictional cohorts whose expected outcomes are recorded in the script before execution. A funding-only baseline checks an eight-unit floor. The reference model also evaluates the synthetic participant conditions and the same public funding floor and role minima. The current result is in [readiness-comparison.json](../evidence/readiness-comparison.json): five cases agree and four funding-only decisions miss the example requirements. These deliberately bounded examples show a mechanism, not a real-world error rate, a user study or evidence of demand. The cases below the floor illustrate when both approaches agree. Decisions per pass are counted as coordination interactions, not measured transaction latency.
+
+`node scripts/test-comparison-browser.cjs` exercises the same-funding comparison, cascade, keyboard controls and replay at ten desktop and mobile widths with reduced motion; it also checks the evidence page and rejects unexpected network requests. The result is [comparison-browser.json](../evidence/comparison-browser.json). This is automated same-host testing, not independent participants, a screen-reader audit or a WCAG certification.
+
+`npm test`, `npm run build`, `node scripts/test-accessibility.cjs`, and the existing browser/fork tests provide the regression checks described in [DEPLOYMENT.md](../DEPLOYMENT.md). Distinguish public Testnet receipts from local fork and browser-only tests. No successful public Testnet token launch has been established.

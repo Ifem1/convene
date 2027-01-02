@@ -1,0 +1,117 @@
+{
+  "method": "synthetic fixed scenarios; funding-only threshold versus reference clearing plus public minima",
+  "baseline": "initial funding >= 8 units",
+  "qualification": "Examples are not representative of users, adoption, independently administered participants, proof performance or a production launch. Conditions are deliberately public synthetic inputs.",
+  "scenarios": [
+    {
+      "id": "eight-ready",
+      "fundedSeats": 8,
+      "fundingUnits": 8,
+      "baseline": true,
+      "ready": true,
+      "expectedBaseline": true,
+      "expectedReady": true,
+      "acceptedSeats": 8,
+      "passes": 1,
+      "decisionInteractions": 8
+    },
+    {
+      "id": "eight-no-builder",
+      "fundedSeats": 8,
+      "fundingUnits": 8,
+      "baseline": true,
+      "ready": false,
+      "expectedBaseline": true,
+      "expectedReady": false,
+      "acceptedSeats": 0,
+      "passes": 2,
+      "decisionInteractions": 14
+    },
+    {
+      "id": "eight-one-liquidity",
+      "fundedSeats": 8,
+      "fundingUnits": 8,
+      "baseline": true,
+      "ready": false,
+      "expectedBaseline": true,
+      "expectedReady": false,
+      "acceptedSeats": 0,
+      "passes": 2,
+      "decisionInteractions": 9
+    },
+    {
+      "id": "eight-no-liquidity",
+      "fundedSeats": 8,
+      "fundingUnits": 8,
+      "baseline": true,
+      "ready": false,
+      "expectedBaseline": true,
+      "expectedReady": false,
+      "acceptedSeats": 0,
+      "passes": 1,
+      "decisionInteractions": 8
+    },
+    {
+      "id": "eight-one-demanding",
+      "fundedSeats": 8,
+      "fundingUnits": 8,
+      "baseline": true,
+      "ready": false,
+      "expectedBaseline": true,
+      "expectedReady": false,
+      "acceptedSeats": 7,
+      "passes": 2,
+      "decisionInteractions": 15
+    },
+    {
+      "id": "seven-ready-but-below-floor",
+      "fundedSeats": 7,
+      "fundingUnits": 7,
+      "baseline": false,
+      "ready": false,
+      "expectedBaseline": false,
+      "expectedReady": false,
+      "acceptedSeats": 7,
+      "passes": 1,
+      "decisionInteractions": 7
+    },
+    {
+      "id": "six-ready-but-below-floor",
+      "fundedSeats": 6,
+      "fundingUnits": 6,
+      "baseline": false,
+      "ready": false,
+      "expectedBaseline": false,
+      "expectedReady": false,
+      "acceptedSeats": 6,
+      "passes": 1,
+      "decisionInteractions": 6
+    },
+    {
+      "id": "four-ready-but-below-floor",
+      "fundedSeats": 4,
+      "fundingUnits": 4,
+      "baseline": false,
+      "ready": false,
+      "expectedBaseline": false,
+      "expectedReady": false,
+      "acceptedSeats": 4,
+      "passes": 1,
+      "decisionInteractions": 4
+    },
+    {
+      "id": "eight-extra-liquidity",
+      "fundedSeats": 8,
+      "fundingUnits": 8,
+      "baseline": true,
+      "ready": true,
+      "expectedBaseline": true,
+      "expectedReady": true,
+      "acceptedSeats": 8,
+      "passes": 1,
+      "decisionInteractions": 8
+    }
+  ],
+  "agreed": 5,
+  "baselineMissedRequirements": 4
+}
