@@ -34,6 +34,7 @@ jobs:
           node scripts/test-proof-browser.cjs
           node scripts/test-studio.cjs
           node scripts/test-comparison-browser.cjs
+          node scripts/test-journeys-browser.cjs
           node scripts/test-recovery-browser.cjs
           node scripts/test-accessibility.cjs
           node scripts/test-deposit-browser.cjs

@@ -1,0 +1,27 @@
+{
+  "origin": "https://convene-research-preview.vercel.app/",
+  "browser": "156.0.8078.79",
+  "cleanContexts": true,
+  "syntheticOnly": true,
+  "broadcast": false,
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "comparisonAndReplay": true,
+      "evidenceLabel": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "comparisonAndReplay": true,
+      "evidenceLabel": true,
+      "noOverflow": true
+    }
+  ]
+}

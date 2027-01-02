@@ -3,3 +3,4 @@
 .panel input[type="checkbox"]{width:18px;height:18px;vertical-align:middle;margin:0 8px 0 0}
 
 #entry-list li{overflow-wrap:anywhere;margin:12px 0;line-height:1.5}
+.journey-guide{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin:24px 0;padding:24px 28px;background:#edf3e5;border:1px solid #d4dfc9;border-radius:12px}.journey-guide h2{font-family:var(--serif);font-size:25px;font-weight:400;letter-spacing:-.025em;margin:8px 0}.journey-guide p{color:#66716a;font-size:13px;line-height:1.7;max-width:600px;margin:0}.journey-guide nav{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:13px}.journey-guide nav a{font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.journey-guide nav a:focus-visible{outline:3px solid #a5c842;outline-offset:4px}@media(max-width:650px){.journey-guide{grid-template-columns:1fr;gap:20px;padding:20px}.journey-guide h2{font-size:23px}}

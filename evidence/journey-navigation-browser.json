@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic navigation; no wallet or transaction",
+  "browser": "156.0.8078.79",
+  "independentHumanTest": false,
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "routes": 6,
+      "noUnexpectedRequests": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "routes": 6,
+      "noUnexpectedRequests": true
+    }
+  ]
+}
