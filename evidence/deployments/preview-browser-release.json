@@ -12,6 +12,7 @@
       },
       "comparisonAndReplay": true,
       "evidenceLabel": true,
+      "guidedNavigation": true,
       "noOverflow": true
     },
     {
@@ -21,6 +22,7 @@
       },
       "comparisonAndReplay": true,
       "evidenceLabel": true,
+      "guidedNavigation": true,
       "noOverflow": true
     }
   ]

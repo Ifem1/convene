@@ -38,8 +38,8 @@
     },
     {
       "file": "create.html",
-      "size": 4768,
-      "sha256": "83a5ae104635556d268ba66724211ad441e24d105996f201b7e05634de3eb57b"
+      "size": 5297,
+      "sha256": "4647dfa3e3231bc468cb239dcbe09c941be5f83bffd91e445b8cdad0b4cd7aeb"
     },
     {
       "file": "create.js",
@@ -53,8 +53,8 @@
     },
     {
       "file": "credential.html",
-      "size": 4170,
-      "sha256": "2e00e5cc97fda3eba3b23132335e1c03f9719d29c59abf44ae028c27f226ba44"
+      "size": 4666,
+      "sha256": "cad67a01e782da30b19327c32d68dab0b392b79b9d552e5c27a3704480f6edb6"
     },
     {
       "file": "credential.js",
@@ -68,8 +68,8 @@
     },
     {
       "file": "deposit.html",
-      "size": 3729,
-      "sha256": "2ef7678ac6480ae79a9a00caf9638e70fa9362252e8c1e9e3ced77888922ca33"
+      "size": 4286,
+      "sha256": "f17b9b1dc81a19f3edf7bb7da7737b7eb83fced4977e4af16a2a9a2cc644b284"
     },
     {
       "file": "deposit.js",
@@ -133,8 +133,8 @@
     },
     {
       "file": "manage.html",
-      "size": 2422,
-      "sha256": "00fd6a07b233681f4b2ba8b0e3cebd52b1b23f20a231658d7bd73f2cbecec22d"
+      "size": 2955,
+      "sha256": "c51b879e4170087c3aacf7f6513cdafe427d17fb7662a53cfc2d2dae96df1cd5"
     },
     {
       "file": "manage.js",
@@ -173,8 +173,8 @@
     },
     {
       "file": "recovery.html",
-      "size": 5981,
-      "sha256": "b493707dc3b8bc16404a6cf9d72473e8848a5dac2abcf690be8dc5bbd1b40e98"
+      "size": 6497,
+      "sha256": "6a1ab5d139fd35484ead0afadef857635cf91ec23324f0f2354a98e7d34e210d"
     },
     {
       "file": "recovery.js",
@@ -193,8 +193,8 @@
     },
     {
       "file": "replace.html",
-      "size": 7057,
-      "sha256": "734b4d1a3250f2075d3785f47d07c24cce2fa530bff6c6d8560f68dc9110830c"
+      "size": 7577,
+      "sha256": "edf01901f0882ca3c91202ec160e6e3814bd1872bdaf392364bc2ce0be2f1cfe"
     },
     {
       "file": "replace.js",
@@ -218,8 +218,8 @@
     },
     {
       "file": "studio.css",
-      "size": 4248,
-      "sha256": "8d46920252d7a1c5a7cfc3149f6875a6238d7f1e49533ee8e54bb93dd21f8df2"
+      "size": 5024,
+      "sha256": "0bfd1e037e4d269ccd6ceff48cf1ddf1ea287140edf7d3e5a64ccce702f8e82a"
     },
     {
       "file": "studio.html",
