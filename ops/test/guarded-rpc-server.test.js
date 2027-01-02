@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
+import {request as httpRequest} from 'node:http';
 import {Wallet,Transaction} from 'ethers';
 import {createGuardedRpcServer} from '../lib/guarded-rpc-server.js';
 
@@ -16,6 +17,16 @@ test('local RPC guard rejects unjournaled, wrong-chain and batched writes before
  const rpc=(method,params=[])=>({jsonrpc:'2.0',id:7,method,params});
  try{
   assert.equal((await request(rpc('eth_chainId'))).result,'accepted');assert.equal(forwarded,1);
+  const forbidden=async headers=>fetch(url,{method:'POST',headers,body:JSON.stringify(rpc('eth_chainId'))});
+  assert.equal((await forbidden({'Content-Type':'text/plain'})).status,403);
+  assert.equal((await forbidden({'Content-Type':'application/json','Origin':'https://example.org'})).status,403);
+  assert.equal((await forbidden({'Content-Type':'application/json','Sec-Fetch-Site':'cross-site'})).status,403);
+  const hostStatus=await new Promise((resolve,reject)=>{
+   const req=httpRequest(url,{method:'POST',headers:{'Content-Type':'application/json','Host':'attacker.example'}},res=>{res.resume();resolve(res.statusCode);});
+   req.on('error',reject);req.end(JSON.stringify(rpc('eth_chainId')));
+  });
+  assert.equal(hostStatus,403);
+  assert.equal(forwarded,1);
   assert((await request(rpc('eth_sendTransaction',[{}]))).error);assert.equal(forwarded,1);
   assert((await request([rpc('eth_chainId'),rpc('eth_sendRawTransaction',[raw])])).error);assert.equal(forwarded,1);
   assert((await request(rpc('eth_sendRawTransaction',[wrong]))).error);assert.equal(forwarded,1);
@@ -25,6 +36,6 @@ test('local RPC guard rejects unjournaled, wrong-chain and batched writes before
   journal={chainId:97,transactions:[{hash,state:'prepared'}]};
   nonceOk=false;assert((await request(rpc('eth_sendRawTransaction',[raw]))).error);assert.equal(forwarded,1);nonceOk=true;
   assert.equal((await request(rpc('eth_sendRawTransaction',[raw]))).result,'accepted');assert.equal(forwarded,2);
-  const oversized=await fetch(url,{method:'POST',body:'x'.repeat(2_000_001)});assert.equal(oversized.status,413);assert.equal(forwarded,2);
+  const oversized=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:'x'.repeat(2_000_001)});assert.equal(oversized.status,413);assert.equal(forwarded,2);
  }finally{server.close();await once(server,'close');}
 });

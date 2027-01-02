@@ -15,6 +15,16 @@ export function createGuardedRpcServer({forward,verifyChain,loadState,checkBalan
  if(typeof forward!=='function'||typeof verifyChain!=='function'||typeof loadState!=='function'||typeof checkBalance!=='function'||typeof checkNonce!=='function')throw Error('Invalid transport configuration');
  return createServer((req,res)=>{
   if(req.method!=='POST'||req.url!=='/'){res.writeHead(404);res.end();return;}
+  // A browser can send a cross-origin "simple" POST without a CORS preflight.
+  // This local-only RPC is for native clients, not web pages: reject browser
+  // origins and non-loopback Host headers as well as non-JSON content types.
+  // These checks do not authenticate other processes on the same machine.
+  const host=req.headers.host;
+  if(typeof host!=='string'||!/^127\.0\.0\.1(?::[0-9]{1,5})?$/.test(host)||
+     req.headers.origin!==undefined||req.headers['sec-fetch-site']!==undefined||
+     typeof req.headers['content-type']!=='string'||!/^application\/json(?:\s*;\s*charset\s*=\s*utf-8)?\s*$/i.test(req.headers['content-type'])){
+   res.writeHead(403,{'Cache-Control':'no-store'});res.end();return;
+  }
   let size=0,parts=[],tooLarge=false;
   req.on('data',chunk=>{size+=chunk.length;if(size>2_000_000){tooLarge=true;parts=[];}else if(!tooLarge)parts.push(chunk);});
   req.on('end',async()=>{
